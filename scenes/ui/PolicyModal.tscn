@@ -1,0 +1,101 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Theme" path="res://themes/war_room_theme.tres" id="1_theme"]
+[ext_resource type="Script" path="res://scripts/ui/policy_modal.gd" id="2_script"]
+
+[node name="PolicyModal" type="PanelContainer"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 48.0
+offset_top = 44.0
+offset_right = -48.0
+offset_bottom = -44.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_theme")
+script = ExtResource("2_script")
+
+[node name="VBox" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Header" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+alignment = 1
+
+[node name="Title" type="Label" parent="VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.89, 0.773, 0.494, 1)
+theme_override_font_size = 18
+text = "IDEOLOGY & NATIONAL POLICIES"
+
+[node name="CloseButton" type="Button" parent="VBox/Header"]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+text = "✕"
+
+[node name="IdeoPanel" type="PanelContainer" parent="VBox"]
+layout_mode = 2
+
+[node name="IdeoRow" type="HBoxContainer" parent="VBox/IdeoPanel"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="IdeoText" type="VBoxContainer" parent="VBox/IdeoPanel/IdeoRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="IdeoTitle" type="Label" parent="VBox/IdeoPanel/IdeoRow/IdeoText"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.84, 0.54, 1)
+theme_override_font_size = 15
+text = "IDEOLOGY: AUTOCRACY"
+
+[node name="IdeoDesc" type="Label" parent="VBox/IdeoPanel/IdeoRow/IdeoText"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.79, 0.84, 1)
+theme_override_font_size = 12
+text = "Passive bonuses."
+autowrap_mode = 3
+
+[node name="Meters" type="VBoxContainer" parent="VBox/IdeoPanel/IdeoRow"]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="StabLabel" type="Label" parent="VBox/IdeoPanel/IdeoRow/Meters"]
+layout_mode = 2
+theme_override_font_size = 11
+text = "STABILITY: 78%"
+
+[node name="StabBar" type="ProgressBar" parent="VBox/IdeoPanel/IdeoRow/Meters"]
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+value = 78.0
+show_percentage = false
+
+[node name="ExhLabel" type="Label" parent="VBox/IdeoPanel/IdeoRow/Meters"]
+layout_mode = 2
+theme_override_font_size = 11
+text = "WAR EXHAUSTION: 0%"
+
+[node name="ExhBar" type="ProgressBar" parent="VBox/IdeoPanel/IdeoRow/Meters"]
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+show_percentage = false
+
+[node name="Scroll" type="ScrollContainer" parent="VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="PoliciesGrid" type="GridContainer" parent="VBox/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 12
+columns = 2

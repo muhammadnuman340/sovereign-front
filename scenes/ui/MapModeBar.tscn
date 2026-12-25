@@ -1,0 +1,56 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Theme" path="res://themes/war_room_theme.tres" id="1_theme"]
+[ext_resource type="Script" path="res://scripts/ui/map_mode_bar.gd" id="2_script"]
+
+[node name="MapModeBar" type="VBoxContainer"]
+custom_minimum_size = Vector2(138, 0)
+mouse_filter = 2
+theme = ExtResource("1_theme")
+theme_override_constants/separation = 8
+script = ExtResource("2_script")
+
+[node name="BarPanel" type="PanelContainer" parent="."]
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="BarPanel"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Title" type="Label" parent="BarPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.89, 0.773, 0.494, 1)
+theme_override_font_size = 10
+text = "MAP MODES"
+horizontal_alignment = 1
+
+[node name="ModesList" type="VBoxContainer" parent="BarPanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="HSeparator" type="HSeparator" parent="BarPanel/VBox"]
+layout_mode = 2
+
+[node name="FogButton" type="Button" parent="BarPanel/VBox"]
+custom_minimum_size = Vector2(114, 48)
+layout_mode = 2
+theme_override_font_size = 12
+text = "Fog: ON"
+
+[node name="LegendPanel" type="PanelContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="LegendVBox" type="VBoxContainer" parent="LegendPanel"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="LegendTitle" type="Label" parent="LegendPanel/LegendVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.773, 0.627, 0.349, 1)
+theme_override_font_size = 9
+text = "POLITICAL LEGEND"
+
+[node name="LegendRows" type="VBoxContainer" parent="LegendPanel/LegendVBox"]
+layout_mode = 2
+theme_override_constants/separation = 2

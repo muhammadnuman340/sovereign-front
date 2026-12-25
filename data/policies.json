@@ -1,0 +1,130 @@
+{
+	"schema_version": "1.0.0",
+	"ideologies": {
+		"autocracy": {
+			"id": "autocracy",
+			"name": "Autocracy",
+			"description": "Centralized high command cuts army upkeep and accelerates mobilization under fire.",
+			"modifiers": {
+				"upkeep_discount": 0.10,
+				"manpower_regen_bonus": 0.10,
+				"war_exhaustion_gain_mult": 0.85,
+				"alliance_acceptance": -10
+			}
+		},
+		"republic": {
+			"id": "republic",
+			"name": "Republic",
+			"description": "Civic institutions boost tax efficiency, scientific output, and democratic stability.",
+			"modifiers": {
+				"tax_bonus": 0.10,
+				"research_bonus": 0.12,
+				"stability_per_turn": 0.01,
+				"alliance_acceptance": 10
+			}
+		},
+		"empire": {
+			"id": "empire",
+			"name": "Empire",
+			"description": "Imperial infrastructure fuels larger standing treasuries and deep manpower reserves.",
+			"modifiers": {
+				"tax_bonus": 0.08,
+				"manpower_regen_bonus": 0.12,
+				"upkeep_discount": 0.05,
+				"alliance_acceptance": 0
+			}
+		},
+		"coalition": {
+			"id": "coalition",
+			"name": "Coalition",
+			"description": "Mercantile pacts improve diplomacy, alliance acceptance, and steady commercial revenue.",
+			"modifiers": {
+				"tax_bonus": 0.12,
+				"alliance_acceptance": 20,
+				"research_bonus": 0.08,
+				"war_exhaustion_gain_mult": 1.05
+			}
+		}
+	},
+	"policies": [
+		{
+			"id": "propaganda_campaign",
+			"name": "Propaganda Campaign",
+			"description": "State broadcasts bolster public morale and steadily reduce war exhaustion.",
+			"cost_treasury": 55,
+			"cost_stability": 0.0,
+			"duration_turns": 6,
+			"cooldown_turns": 8,
+			"modifiers": {
+				"war_exhaustion_per_turn": -0.04,
+				"stability_per_turn": 0.015
+			}
+		},
+		{
+			"id": "war_tax_relief",
+			"name": "War Tax Relief",
+			"description": "Suspend punitive wartime levies to calm restless provinces and recover stability.",
+			"cost_treasury": 40,
+			"cost_stability": 0.0,
+			"duration_turns": 5,
+			"cooldown_turns": 8,
+			"modifiers": {
+				"tax_bonus": -0.10,
+				"stability_per_turn": 0.03,
+				"unrest_per_turn": -0.08
+			}
+		},
+		{
+			"id": "mass_conscription",
+			"name": "Mass Conscription",
+			"description": "Call up reserve cohorts across every province at the cost of domestic unease.",
+			"cost_treasury": 50,
+			"cost_stability": 0.06,
+			"duration_turns": 6,
+			"cooldown_turns": 10,
+			"modifiers": {
+				"manpower_regen_bonus": 0.40,
+				"war_exhaustion_per_turn": 0.02
+			}
+		},
+		{
+			"id": "martial_law",
+			"name": "Martial Law",
+			"description": "Deploy military police across occupied zones, halting partisan unrest and attrition.",
+			"cost_treasury": 65,
+			"cost_stability": 0.04,
+			"duration_turns": 6,
+			"cooldown_turns": 9,
+			"modifiers": {
+				"unrest_per_turn": -0.12,
+				"prevent_partisans": 1.0
+			}
+		},
+		{
+			"id": "industrial_mobilization",
+			"name": "Industrial Mobilization",
+			"description": "Convert civilian factories to war production, boosting tax and research output.",
+			"cost_treasury": 75,
+			"cost_stability": 0.05,
+			"duration_turns": 6,
+			"cooldown_turns": 10,
+			"modifiers": {
+				"tax_bonus": 0.20,
+				"research_bonus": 0.25
+			}
+		},
+		{
+			"id": "diplomatic_corps",
+			"name": "Diplomatic Corps",
+			"description": "Fund permanent envoys abroad to smooth relations and strengthen alliance offers.",
+			"cost_treasury": 45,
+			"cost_stability": 0.0,
+			"duration_turns": 6,
+			"cooldown_turns": 8,
+			"modifiers": {
+				"alliance_acceptance": 15,
+				"relations_per_turn": 3
+			}
+		}
+	]
+}

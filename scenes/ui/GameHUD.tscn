@@ -1,0 +1,210 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Theme" path="res://themes/war_room_theme.tres" id="1_theme"]
+[ext_resource type="Script" path="res://scripts/ui/game_hud.gd" id="2_hud"]
+[ext_resource type="Script" path="res://scripts/ui/flag_badge.gd" id="3_flag"]
+
+[node name="GameHUD" type="VBoxContainer"]
+size_flags_horizontal = 3
+mouse_filter = 2
+theme = ExtResource("1_theme")
+theme_override_constants/separation = 8
+script = ExtResource("2_hud")
+
+[node name="TopBar" type="PanelContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TopRow" type="HBoxContainer" parent="TopBar"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="FlagBadge" type="Control" parent="TopBar/TopRow"]
+custom_minimum_size = Vector2(48, 32)
+layout_mode = 2
+size_flags_vertical = 4
+script = ExtResource("3_flag")
+
+[node name="NationBox" type="VBoxContainer" parent="TopBar/TopRow"]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="NationName" type="Label" parent="TopBar/TopRow/NationBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.89, 0.773, 0.494, 1)
+theme_override_font_size = 13
+text = "KINGDOM OF VALORIA"
+
+[node name="DateLabel" type="Label" parent="TopBar/TopRow/NationBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.604, 0.651, 0.71, 1)
+theme_override_font_size = 11
+text = "JAN 1936  •  TURN 1"
+
+[node name="TreasuryBox" type="VBoxContainer" parent="TopBar/TopRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="Caption" type="Label" parent="TopBar/TopRow/TreasuryBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.773, 0.627, 0.349, 1)
+theme_override_font_size = 10
+text = "TREASURY"
+
+[node name="Value" type="Label" parent="TopBar/TopRow/TreasuryBox"]
+layout_mode = 2
+theme_override_font_size = 13
+text = "460 (+0)"
+
+[node name="ManpowerBox" type="VBoxContainer" parent="TopBar/TopRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="Caption" type="Label" parent="TopBar/TopRow/ManpowerBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.773, 0.627, 0.349, 1)
+theme_override_font_size = 10
+text = "MANPOWER"
+
+[node name="Value" type="Label" parent="TopBar/TopRow/ManpowerBox"]
+layout_mode = 2
+theme_override_font_size = 13
+text = "72.0K (+0)"
+
+[node name="StabilityBox" type="VBoxContainer" parent="TopBar/TopRow"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Caption" type="Label" parent="TopBar/TopRow/StabilityBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.773, 0.627, 0.349, 1)
+theme_override_font_size = 10
+text = "STAB"
+
+[node name="Value" type="Label" parent="TopBar/TopRow/StabilityBox"]
+layout_mode = 2
+theme_override_font_size = 13
+text = "78%"
+
+[node name="ExhaustionBox" type="VBoxContainer" parent="TopBar/TopRow"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Caption" type="Label" parent="TopBar/TopRow/ExhaustionBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.773, 0.627, 0.349, 1)
+theme_override_font_size = 10
+text = "EXH"
+
+[node name="Value" type="Label" parent="TopBar/TopRow/ExhaustionBox"]
+layout_mode = 2
+theme_override_font_size = 13
+text = "0%"
+
+[node name="ResetButton" type="Button" parent="TopBar/TopRow"]
+custom_minimum_size = Vector2(76, 48)
+layout_mode = 2
+text = "Reset"
+
+[node name="EndTurnButton" type="Button" parent="TopBar/TopRow"]
+custom_minimum_size = Vector2(152, 48)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.85, 0.56, 1)
+text = "END TURN"
+
+[node name="SubRow" type="HBoxContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="TechButton" type="Button" parent="SubRow"]
+custom_minimum_size = Vector2(108, 48)
+layout_mode = 2
+text = "Tech"
+
+[node name="PolicyButton" type="Button" parent="SubRow"]
+custom_minimum_size = Vector2(108, 48)
+layout_mode = 2
+text = "Policies"
+
+[node name="DiplomacyButton" type="Button" parent="SubRow"]
+custom_minimum_size = Vector2(124, 48)
+layout_mode = 2
+text = "Diplomacy"
+
+[node name="LedgerButton" type="Button" parent="SubRow"]
+custom_minimum_size = Vector2(96, 48)
+layout_mode = 2
+text = "Ledger"
+
+[node name="BattleReportPill" type="Button" parent="SubRow"]
+visible = false
+custom_minimum_size = Vector2(168, 48)
+layout_mode = 2
+text = "⚔ 0 Battles"
+
+[node name="TargetingBar" type="PanelContainer" parent="SubRow"]
+visible = false
+layout_mode = 2
+
+[node name="TargetRow" type="HBoxContainer" parent="SubRow/TargetingBar"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="TargetLabel" type="Label" parent="SubRow/TargetingBar/TargetRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.84, 0.48, 1)
+theme_override_font_size = 12
+text = "Tap highlighted target"
+
+[node name="CancelTargetButton" type="Button" parent="SubRow/TargetingBar/TargetRow"]
+custom_minimum_size = Vector2(88, 48)
+layout_mode = 2
+text = "Cancel"
+
+[node name="StatusToast" type="Label" parent="SubRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.95, 0.86, 0.62, 1)
+theme_override_font_size = 12
+horizontal_alignment = 2
+
+[node name="BattleReportDrawer" type="PanelContainer" parent="."]
+visible = false
+custom_minimum_size = Vector2(0, 170)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="DrawerVBox" type="VBoxContainer" parent="BattleReportDrawer"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="DrawerHeader" type="HBoxContainer" parent="BattleReportDrawer/DrawerVBox"]
+layout_mode = 2
+
+[node name="DrawerTitle" type="Label" parent="BattleReportDrawer/DrawerVBox/DrawerHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.89, 0.773, 0.494, 1)
+theme_override_font_size = 13
+text = "LAST TURN BATTLE REPORTS"
+
+[node name="CloseDrawerButton" type="Button" parent="BattleReportDrawer/DrawerVBox/DrawerHeader"]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+text = "✕"
+
+[node name="ReportScroll" type="ScrollContainer" parent="BattleReportDrawer/DrawerVBox"]
+custom_minimum_size = Vector2(0, 108)
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="ReportList" type="VBoxContainer" parent="BattleReportDrawer/DrawerVBox/ReportScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6

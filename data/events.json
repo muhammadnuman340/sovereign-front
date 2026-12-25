@@ -1,0 +1,280 @@
+{
+	"schema_version": "1.0.0",
+	"events": [
+		{
+			"id": "border_incident",
+			"title": "Border Incident",
+			"description": "Armed patrols exchanged fire along the frontier overnight. Local commanders await orders from the War Room.",
+			"triggers": { "min_turn": 2, "random_chance": 0.35, "once_per_campaign": true },
+			"choices": [
+				{
+					"label": "Escalate Patrols",
+					"flavor": "Show resolve at the frontier.",
+					"effects": { "manpower": -800, "stability": 0.04, "relations_delta": -15 }
+				},
+				{
+					"label": "Issue Formal Protest",
+					"flavor": "Keep the border calm for now.",
+					"effects": { "treasury": -30, "relations_delta": 10, "war_exhaustion": -0.02 }
+				}
+			]
+		},
+		{
+			"id": "industrial_boom",
+			"title": "Industrial Boom",
+			"description": "Record steel output across our core mills has produced a surplus of capital and munitions.",
+			"triggers": { "min_turn": 2, "min_provinces": 5, "random_chance": 0.35, "once_per_campaign": true },
+			"choices": [
+				{
+					"label": "Tax the Surplus",
+					"flavor": "Channel profits directly into the treasury.",
+					"effects": { "treasury": 150, "stability": -0.02 }
+				},
+				{
+					"label": "Fund Engineering Labs",
+					"flavor": "Accelerate current research.",
+					"effects": { "treasury": 40, "research_progress": 20 }
+				},
+				{
+					"label": "Share With Workers",
+					"flavor": "Lift national morale.",
+					"effects": { "treasury": 60, "stability": 0.07 }
+				}
+			]
+		},
+		{
+			"id": "generals_ultimatum",
+			"title": "General's Ultimatum",
+			"description": "Senior officers demand an emergency armored formation and greater influence over state funds.",
+			"triggers": { "min_turn": 3, "at_war": true, "random_chance": 0.30, "once_per_campaign": true },
+			"choices": [
+				{
+					"label": "Commission Armor",
+					"flavor": "Deploy an armored regiment at the capital.",
+					"effects": { "treasury": -90, "spawn_regiment": "armor", "stability": -0.04 }
+				},
+				{
+					"label": "Refuse Demands",
+					"flavor": "Assert civilian authority.",
+					"effects": { "stability": 0.06, "war_exhaustion": 0.03 }
+				}
+			]
+		},
+		{
+			"id": "trade_embargo",
+			"title": "Trade Embargo",
+			"description": "Foreign syndicates have restricted strategic imports, straining treasury receipts.",
+			"triggers": { "min_turn": 3, "random_chance": 0.28, "once_per_campaign": true },
+			"choices": [
+				{
+					"label": "Subsidize Merchants",
+					"flavor": "Absorb short-term losses to protect trade.",
+					"effects": { "treasury": -75, "stability": 0.03, "relations_delta": 8 }
+				},
+				{
+					"label": "Enact Tariffs",
+					"flavor": "Retaliate with customs duties.",
+					"effects": { "treasury": 85, "relations_delta": -12 }
+				}
+			]
+		},
+		{
+			"id": "partisan_uprising",
+			"title": "Partisan Uprising",
+			"description": "Saboteurs in contested zones have cut rail bridges and ambushed supply convoys.",
+			"triggers": { "min_turn": 3, "at_war": true, "min_war_exhaustion": 0.02, "random_chance": 0.30, "once_per_campaign": true },
+			"choices": [
+				{
+					"label": "Deploy Garrisons",
+					"flavor": "Crush the cell by force.",
+					"effects": { "manpower": -1200, "war_exhaustion": 0.02, "stability": 0.03 }
+				},
+				{
+					"label": "Grant Local Autonomy",
+					"flavor": "Diffuse resentment with concessions.",
+					"effects": { "treasury": -60, "war_exhaustion": -0.05 }
+				}
+			]
+		},
+		{
+			"id": "alliance_crisis",
+			"title": "Alliance Crisis",
+			"description": "Diplomatic leaks have rattled foreign capitals, threatening our standing abroad.",
+			"triggers": { "min_turn": 4, "random_chance": 0.25, "once_per_campaign": true },
+			"choices": [
+				{
+					"label": "Send Special Envoys",
+					"flavor": "Repair trust across neighboring capitals.",
+					"effects": { "treasury": -55, "relations_delta": 20 }
+				},
+				{
+					"label": "Stand Alone",
+					"flavor": "Focus inward and save treasury.",
+					"effects": { "stability": 0.05, "relations_delta": -10 }
+				}
+			]
+		},
+		{
+			"id": "naval_mutiny",
+			"title": "Naval Mutiny",
+			"description": "Sailors aboard dockyard cruisers refuse to sail without back pay and improved rations.",
+			"triggers": { "min_turn": 4, "random_chance": 0.24, "once_per_campaign": true },
+			"choices": [
+				{
+					"label": "Settle Back Pay",
+					"flavor": "Restore fleet discipline peacefully.",
+					"effects": { "treasury": -70, "stability": 0.04 }
+				},
+				{
+					"label": "Court-Martial Leaders",
+					"flavor": "Enforce iron order.",
+					"effects": { "manpower": -500, "stability": -0.06, "war_exhaustion": 0.03 }
+				}
+			]
+		},
+		{
+			"id": "scientific_breakthrough",
+			"title": "Scientific Breakthrough",
+			"description": "University physicists have delivered an unexpected leap in industrial metallurgy and optics.",
+			"triggers": { "min_turn": 2, "random_chance": 0.30, "once_per_campaign": true },
+			"choices": [
+				{
+					"label": "Apply to Active Tech",
+					"flavor": "Accelerate research immediately.",
+					"effects": { "research_progress": 30 }
+				},
+				{
+					"label": "License Patents Abroad",
+					"flavor": "Monetize the discovery.",
+					"effects": { "treasury": 120, "research_progress": 10 }
+				}
+			]
+		},
+		{
+			"id": "refugee_wave",
+			"title": "Refugee Wave",
+			"description": "Displaced families from contested borderlands seek shelter and work inside our territory.",
+			"triggers": { "min_turn": 3, "random_chance": 0.26, "once_per_campaign": true },
+			"choices": [
+				{
+					"label": "Open Relief Camps",
+					"flavor": "Integrate new workers into the economy.",
+					"effects": { "treasury": -50, "manpower": 2500, "stability": -0.02 }
+				},
+				{
+					"label": "Turn Them Back",
+					"flavor": "Preserve order along the frontier.",
+					"effects": { "stability": 0.04, "relations_delta": -8 }
+				}
+			]
+		},
+		{
+			"id": "spy_ring_uncovered",
+			"title": "Spy Ring Uncovered",
+			"description": "Counter-intelligence has arrested a foreign courier carrying cipher books near the rail hub.",
+			"triggers": { "min_turn": 3, "random_chance": 0.28, "once_per_campaign": true },
+			"choices": [
+				{
+					"label": "Turn the Agent",
+					"flavor": "Feed false battle plans and steal tech secrets.",
+					"effects": { "research_progress": 18, "treasury": -25 }
+				},
+				{
+					"label": "Public Trial",
+					"flavor": "Rally citizens behind the flag.",
+					"effects": { "stability": 0.06, "relations_delta": -15 }
+				}
+			]
+		},
+		{
+			"id": "wartime_profiteering",
+			"title": "Wartime Profiteering",
+			"description": "Armaments contractors are inflating shell prices while frontline divisions endure shortages.",
+			"triggers": { "min_turn": 4, "at_war": true, "random_chance": 0.28, "once_per_campaign": true },
+			"choices": [
+				{
+					"label": "Seize Excess Profits",
+					"flavor": "Refill the war chest and boost morale.",
+					"effects": { "treasury": 140, "stability": 0.05 }
+				},
+				{
+					"label": "Quiet Fine",
+					"flavor": "Avoid disrupting factory schedules.",
+					"effects": { "treasury": 65, "war_exhaustion": 0.02 }
+				}
+			]
+		},
+		{
+			"id": "agricultural_harvest",
+			"title": "Bumper Harvest",
+			"description": "Favorable rains produced overflowing granaries and a surge of healthy recruits.",
+			"triggers": { "min_turn": 2, "random_chance": 0.30, "once_per_campaign": true },
+			"choices": [
+				{
+					"label": "Export Grain",
+					"flavor": "Trade surplus food for bullion.",
+					"effects": { "treasury": 110 }
+				},
+				{
+					"label": "Expand Reserves",
+					"flavor": "Increase manpower and ease unrest.",
+					"effects": { "manpower": 3000, "stability": 0.05, "war_exhaustion": -0.04 }
+				}
+			]
+		},
+		{
+			"id": "colonial_dispute",
+			"title": "Maritime Dispute",
+			"description": "Rival freighters have claimed salvage and fishing rights inside contested coastal waters.",
+			"triggers": { "min_turn": 5, "random_chance": 0.25, "once_per_campaign": true },
+			"choices": [
+				{
+					"label": "Enforce Claim",
+					"flavor": "Collect maritime dues.",
+					"effects": { "treasury": 95, "relations_delta": -14 }
+				},
+				{
+					"label": "Negotiate Accord",
+					"flavor": "De-escalate tensions at sea.",
+					"effects": { "relations_delta": 16, "stability": 0.02 }
+				}
+			]
+		},
+		{
+			"id": "press_censorship",
+			"title": "Press Censorship Debate",
+			"description": "Newspaper editors demand permission to publish uncensored casualty reports from the front.",
+			"triggers": { "min_turn": 4, "at_war": true, "random_chance": 0.26, "once_per_campaign": true },
+			"choices": [
+				{
+					"label": "Clamp Down",
+					"flavor": "Maintain strict control over public sentiment.",
+					"effects": { "war_exhaustion": -0.06, "stability": -0.05 }
+				},
+				{
+					"label": "Permit Free Press",
+					"flavor": "Earn public trust in governance.",
+					"effects": { "stability": 0.07, "war_exhaustion": 0.03 }
+				}
+			]
+		},
+		{
+			"id": "peace_movement",
+			"title": "National Peace Movement",
+			"description": "Crowds gather before parliament demanding swift negotiations to end the bloodshed.",
+			"triggers": { "min_turn": 5, "at_war": true, "min_war_exhaustion": 0.04, "random_chance": 0.30, "once_per_campaign": true },
+			"choices": [
+				{
+					"label": "Promise Honorable Peace",
+					"flavor": "Calm the streets while preparing diplomacy.",
+					"effects": { "war_exhaustion": -0.08, "stability": 0.05, "relations_delta": 10 }
+				},
+				{
+					"label": "Rally for Victory",
+					"flavor": "Call up fresh infantry volunteers at the capital.",
+					"effects": { "spawn_regiment": "infantry", "stability": -0.04, "war_exhaustion": 0.04 }
+				}
+			]
+		}
+	]
+}

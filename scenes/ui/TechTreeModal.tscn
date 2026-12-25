@@ -1,0 +1,92 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Theme" path="res://themes/war_room_theme.tres" id="1_theme"]
+[ext_resource type="Script" path="res://scripts/ui/tech_tree_modal.gd" id="2_script"]
+[ext_resource type="Script" path="res://scripts/ui/tech_graph_canvas.gd" id="3_canvas"]
+
+[node name="TechTreeModal" type="PanelContainer"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 36.0
+offset_top = 36.0
+offset_right = -36.0
+offset_bottom = -36.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_theme")
+script = ExtResource("2_script")
+
+[node name="VBox" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Header" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="Title" type="Label" parent="VBox/Header"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.89, 0.773, 0.494, 1)
+theme_override_font_size = 18
+text = "RESEARCH & DOCTRINE TREE"
+
+[node name="RPLabel" type="Label" parent="VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.604, 0.651, 0.71, 1)
+theme_override_font_size = 12
+text = "OUTPUT: 10.0 RP / TURN"
+
+[node name="CloseButton" type="Button" parent="VBox/Header"]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+text = "✕"
+
+[node name="ActiveBanner" type="PanelContainer" parent="VBox"]
+layout_mode = 2
+
+[node name="ActiveRow" type="HBoxContainer" parent="VBox/ActiveBanner"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="ActiveLabel" type="Label" parent="VBox/ActiveBanner/ActiveRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_size = 13
+text = "No active research"
+
+[node name="ActiveBar" type="ProgressBar" parent="VBox/ActiveBanner/ActiveRow"]
+custom_minimum_size = Vector2(220, 20)
+layout_mode = 2
+size_flags_vertical = 4
+show_percentage = false
+
+[node name="Scroll" type="ScrollContainer" parent="VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="GraphArea" type="Control" parent="VBox/Scroll"]
+custom_minimum_size = Vector2(1200, 500)
+layout_mode = 2
+
+[node name="Connectors" type="Control" parent="VBox/Scroll/GraphArea"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_canvas")
+
+[node name="Nodes" type="Control" parent="VBox/Scroll/GraphArea"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2

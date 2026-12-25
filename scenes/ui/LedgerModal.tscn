@@ -1,0 +1,137 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Theme" path="res://themes/war_room_theme.tres" id="1_theme"]
+[ext_resource type="Script" path="res://scripts/ui/ledger_modal.gd" id="2_script"]
+[ext_resource type="Script" path="res://scripts/ui/ledger_chart.gd" id="3_chart"]
+
+[node name="LedgerModal" type="PanelContainer"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 48.0
+offset_top = 44.0
+offset_right = -48.0
+offset_bottom = -44.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_theme")
+script = ExtResource("2_script")
+
+[node name="VBox" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Header" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+alignment = 1
+
+[node name="Title" type="Label" parent="VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.89, 0.773, 0.494, 1)
+theme_override_font_size = 18
+text = "CAMPAIGN LEDGER & ARCHIVES"
+
+[node name="CloseButton" type="Button" parent="VBox/Header"]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+text = "✕"
+
+[node name="TabsRow" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="PowersTab" type="Button" parent="VBox/TabsRow"]
+custom_minimum_size = Vector2(150, 48)
+layout_mode = 2
+text = "World Powers"
+
+[node name="GraphsTab" type="Button" parent="VBox/TabsRow"]
+custom_minimum_size = Vector2(150, 48)
+layout_mode = 2
+text = "Graphs"
+
+[node name="HSeparator" type="HSeparator" parent="VBox"]
+layout_mode = 2
+
+[node name="PowersPane" type="VBoxContainer" parent="VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 6
+
+[node name="HeaderRow" type="HBoxContainer" parent="VBox/PowersPane"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="SortName" type="Button" parent="VBox/PowersPane/HeaderRow"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Nation ↕"
+
+[node name="SortProvs" type="Button" parent="VBox/PowersPane/HeaderRow"]
+custom_minimum_size = Vector2(100, 48)
+layout_mode = 2
+text = "Provs ↕"
+
+[node name="SortArmy" type="Button" parent="VBox/PowersPane/HeaderRow"]
+custom_minimum_size = Vector2(110, 48)
+layout_mode = 2
+text = "Army ↕"
+
+[node name="SortTreasury" type="Button" parent="VBox/PowersPane/HeaderRow"]
+custom_minimum_size = Vector2(110, 48)
+layout_mode = 2
+text = "Treasury ↕"
+
+[node name="SortTechs" type="Button" parent="VBox/PowersPane/HeaderRow"]
+custom_minimum_size = Vector2(90, 48)
+layout_mode = 2
+text = "Techs ↕"
+
+[node name="StatusHeader" type="Label" parent="VBox/PowersPane/HeaderRow"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+text = "Status"
+horizontal_alignment = 1
+
+[node name="Scroll" type="ScrollContainer" parent="VBox/PowersPane"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="RowsList" type="VBoxContainer" parent="VBox/PowersPane/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="GraphsPane" type="VBoxContainer" parent="VBox"]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+
+[node name="MetricRow" type="HBoxContainer" parent="VBox/GraphsPane"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TerritoryBtn" type="Button" parent="VBox/GraphsPane/MetricRow"]
+custom_minimum_size = Vector2(140, 48)
+layout_mode = 2
+text = "Territory"
+
+[node name="ArmyBtn" type="Button" parent="VBox/GraphsPane/MetricRow"]
+custom_minimum_size = Vector2(150, 48)
+layout_mode = 2
+text = "Army Strength"
+
+[node name="TreasuryBtn" type="Button" parent="VBox/GraphsPane/MetricRow"]
+custom_minimum_size = Vector2(140, 48)
+layout_mode = 2
+text = "Treasury"
+
+[node name="Chart" type="Control" parent="VBox/GraphsPane"]
+layout_mode = 2
+size_flags_vertical = 3
+script = ExtResource("3_chart")

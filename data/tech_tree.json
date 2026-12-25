@@ -1,0 +1,171 @@
+{
+	"schema_version": "1.0.0",
+	"branches": [
+		{ "id": "military", "name": "Military Doctrine" },
+		{ "id": "industrial", "name": "Industrial Economy" },
+		{ "id": "naval", "name": "Naval & Amphibious" },
+		{ "id": "aviation", "name": "Aviation" }
+	],
+	"technologies": [
+		{
+			"id": "trench_warfare",
+			"branch": "military",
+			"tier": 1,
+			"name": "Trench Warfare",
+			"description": "Layered earthworks and interlocking fire lanes strengthen stationary defenders.",
+			"prereqs": [],
+			"cost_rp": 30,
+			"modifiers": { "max_entrench_bonus": 0.10 }
+		},
+		{
+			"id": "blitzkrieg",
+			"branch": "military",
+			"tier": 2,
+			"name": "Blitzkrieg",
+			"description": "Concentrated armored spearheads shatter static frontlines before reserves arrive.",
+			"prereqs": ["trench_warfare"],
+			"cost_rp": 45,
+			"modifiers": { "armor_breakthrough_bonus": 0.20 }
+		},
+		{
+			"id": "combined_arms",
+			"branch": "military",
+			"tier": 3,
+			"name": "Combined Arms",
+			"description": "Synchronized infantry, armor, and heavy artillery dismantle fortified bastions.",
+			"prereqs": ["blitzkrieg"],
+			"cost_rp": 65,
+			"modifiers": { "artillery_fort_damage_bonus": 0.25 }
+		},
+		{
+			"id": "elite_logistics",
+			"branch": "military",
+			"tier": 4,
+			"name": "Elite Logistics",
+			"description": "Standardized quartermaster corps sharply reduce standing army upkeep.",
+			"prereqs": ["combined_arms"],
+			"cost_rp": 85,
+			"modifiers": { "upkeep_discount": 0.15 }
+		},
+		{
+			"id": "mechanized_farming",
+			"branch": "industrial",
+			"tier": 1,
+			"name": "Mechanized Farming",
+			"description": "Tractors and industrial fertilizers free rural labor for national conscription.",
+			"prereqs": [],
+			"cost_rp": 30,
+			"modifiers": { "manpower_regen_bonus": 0.20 }
+		},
+		{
+			"id": "heavy_industry",
+			"branch": "industrial",
+			"tier": 2,
+			"name": "Heavy Industry",
+			"description": "Steel mills and munitions foundries dramatically boost national tax revenue.",
+			"prereqs": ["mechanized_farming"],
+			"cost_rp": 45,
+			"modifiers": { "tax_bonus": 0.20 }
+		},
+		{
+			"id": "war_bonds",
+			"branch": "industrial",
+			"tier": 3,
+			"name": "War Bonds",
+			"description": "Patriotic sovereign debt instruments unlock emergency wartime revenue.",
+			"prereqs": ["heavy_industry"],
+			"cost_rp": 65,
+			"modifiers": { "wartime_tax_bonus": 0.25 }
+		},
+		{
+			"id": "efficient_supply",
+			"branch": "industrial",
+			"tier": 4,
+			"name": "Efficient Supply",
+			"description": "Motorized depots raise supply capacity across every controlled province.",
+			"prereqs": ["war_bonds"],
+			"cost_rp": 85,
+			"modifiers": { "supply_limit_bonus": 2.0 }
+		},
+		{
+			"id": "ironclads",
+			"branch": "naval",
+			"tier": 1,
+			"name": "Ironclads",
+			"description": "Armored hulls and rifled broadsides boost fleet attack and defense power.",
+			"prereqs": [],
+			"cost_rp": 30,
+			"modifiers": { "fleet_power_bonus": 0.20 }
+		},
+		{
+			"id": "landing_craft",
+			"branch": "naval",
+			"tier": 2,
+			"name": "Landing Craft",
+			"description": "Shallow-draft assault barges halve unsupported amphibious landing penalties.",
+			"prereqs": ["ironclads"],
+			"cost_rp": 45,
+			"modifiers": { "amphibious_penalty_scale": 0.50 }
+		},
+		{
+			"id": "naval_blockade",
+			"branch": "naval",
+			"tier": 3,
+			"name": "Naval Blockade",
+			"description": "Close-in cruiser cordons choke an extra 30% tax from blockaded enemy coasts.",
+			"prereqs": ["landing_craft"],
+			"cost_rp": 65,
+			"modifiers": { "blockade_tax_penalty_bonus": 0.30 }
+		},
+		{
+			"id": "blue_water_navy",
+			"branch": "naval",
+			"tier": 4,
+			"name": "Blue-Water Navy",
+			"description": "Modular drydocks and fleet oilers lower recurring naval upkeep by 20%.",
+			"prereqs": ["naval_blockade"],
+			"cost_rp": 85,
+			"modifiers": { "fleet_upkeep_discount": 0.20 }
+		},
+		{
+			"id": "recon_planes",
+			"branch": "aviation",
+			"tier": 1,
+			"name": "Recon Planes",
+			"description": "Long-range scout squadrons extend operational air mission range by 1 hop.",
+			"prereqs": [],
+			"cost_rp": 30,
+			"modifiers": { "air_range_bonus": 1.0 }
+		},
+		{
+			"id": "dive_bombers",
+			"branch": "aviation",
+			"tier": 2,
+			"name": "Dive Bombers",
+			"description": "Precision ground-attack wings deliver an extra +10% ground support bonus.",
+			"prereqs": ["recon_planes"],
+			"cost_rp": 45,
+			"modifiers": { "ground_support_bonus": 0.10 }
+		},
+		{
+			"id": "radar_defense",
+			"branch": "aviation",
+			"tier": 3,
+			"name": "Radar Defense",
+			"description": "Early-warning radio nets blunt enemy ground support effectiveness by 35%.",
+			"prereqs": ["dive_bombers"],
+			"cost_rp": 65,
+			"modifiers": { "enemy_air_support_reduction": 0.35 }
+		},
+		{
+			"id": "air_doctrine",
+			"branch": "aviation",
+			"tier": 4,
+			"name": "Air Doctrine",
+			"description": "Integrated wing tactics increase air superiority combat strength by 20%.",
+			"prereqs": ["radar_defense"],
+			"cost_rp": 85,
+			"modifiers": { "air_superiority_bonus": 0.20 }
+		}
+	]
+}

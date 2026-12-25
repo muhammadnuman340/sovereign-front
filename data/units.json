@@ -1,0 +1,112 @@
+{
+	"schema_version": "1.0.0",
+	"units": {
+		"infantry": {
+			"name": "Infantry",
+			"domain": "land",
+			"cost_treasury": 45,
+			"cost_manpower": 1500,
+			"strength_per_unit": 1500,
+			"upkeep": 3,
+			"attack": 10.0,
+			"defense": 13.0,
+			"breakthrough": 0.0,
+			"fort_damage": 0.0,
+			"movement": 1,
+			"air_range": 0
+		},
+		"armor": {
+			"name": "Armor",
+			"domain": "land",
+			"cost_treasury": 110,
+			"cost_manpower": 750,
+			"strength_per_unit": 750,
+			"upkeep": 7,
+			"attack": 22.0,
+			"defense": 14.0,
+			"breakthrough": 0.25,
+			"fort_damage": 0.15,
+			"movement": 1,
+			"air_range": 0
+		},
+		"artillery": {
+			"name": "Artillery",
+			"domain": "land",
+			"cost_treasury": 85,
+			"cost_manpower": 600,
+			"strength_per_unit": 600,
+			"upkeep": 5,
+			"attack": 16.0,
+			"defense": 9.0,
+			"breakthrough": 0.05,
+			"fort_damage": 0.45,
+			"movement": 1,
+			"air_range": 0
+		},
+		"fleet": {
+			"name": "Fleet",
+			"domain": "naval",
+			"cost_treasury": 140,
+			"cost_manpower": 1200,
+			"strength_per_unit": 5,
+			"upkeep": 9,
+			"attack": 18.0,
+			"defense": 18.0,
+			"breakthrough": 0.0,
+			"fort_damage": 0.0,
+			"movement": 1,
+			"air_range": 0
+		},
+		"air_wing": {
+			"name": "Air Wing",
+			"domain": "air",
+			"cost_treasury": 125,
+			"cost_manpower": 500,
+			"strength_per_unit": 25,
+			"upkeep": 8,
+			"attack": 15.0,
+			"defense": 15.0,
+			"breakthrough": 0.0,
+			"fort_damage": 0.10,
+			"movement": 0,
+			"air_range": 3
+		}
+	},
+	"buildings": {
+		"industry": {
+			"name": "Industry",
+			"max_level": 5,
+			"base_cost": 70,
+			"cost_step": 45,
+			"coastal_only": false
+		},
+		"fort": {
+			"name": "Fort",
+			"max_level": 5,
+			"base_cost": 60,
+			"cost_step": 40,
+			"coastal_only": false
+		},
+		"infra": {
+			"name": "Infrastructure",
+			"max_level": 5,
+			"base_cost": 55,
+			"cost_step": 35,
+			"coastal_only": false
+		},
+		"port": {
+			"name": "Port",
+			"max_level": 5,
+			"base_cost": 65,
+			"cost_step": 40,
+			"coastal_only": true
+		},
+		"airbase": {
+			"name": "Airbase",
+			"max_level": 5,
+			"base_cost": 75,
+			"cost_step": 45,
+			"coastal_only": false
+		}
+	}
+}

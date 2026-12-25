@@ -1,0 +1,96 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Theme" path="res://themes/war_room_theme.tres" id="1_theme"]
+[ext_resource type="Script" path="res://scripts/ui/peace_conference_modal.gd" id="2_script"]
+
+[node name="PeaceConferenceModal" type="PanelContainer"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 88.0
+offset_top = 56.0
+offset_right = -88.0
+offset_bottom = -56.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_theme")
+script = ExtResource("2_script")
+
+[node name="VBox" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Header" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+alignment = 1
+
+[node name="Title" type="Label" parent="VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.89, 0.773, 0.494, 1)
+theme_override_font_size = 18
+text = "PEACE CONFERENCE"
+
+[node name="CloseButton" type="Button" parent="VBox/Header"]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+text = "✕"
+
+[node name="BudgetPanel" type="PanelContainer" parent="VBox"]
+layout_mode = 2
+
+[node name="BudgetRow" type="HBoxContainer" parent="VBox/BudgetPanel"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="BudgetLabel" type="Label" parent="VBox/BudgetPanel/BudgetRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_size = 13
+text = "WAR SCORE BUDGET: 0 / 0 WS"
+
+[node name="BudgetBar" type="ProgressBar" parent="VBox/BudgetPanel/BudgetRow"]
+custom_minimum_size = Vector2(240, 20)
+layout_mode = 2
+size_flags_vertical = 4
+show_percentage = false
+
+[node name="Scroll" type="ScrollContainer" parent="VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="ProvincesList" type="VBoxContainer" parent="VBox/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="DemandsRow" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="ReparationsCheck" type="CheckBox" parent="VBox/DemandsRow"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "War Reparations (15% Tax / 12T • 20 WS)"
+
+[node name="VassalizeCheck" type="CheckBox" parent="VBox/DemandsRow"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "Force Vassalization (60 WS)"
+
+[node name="ActionsRow" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 2
+
+[node name="WhitePeaceButton" type="Button" parent="VBox/ActionsRow"]
+custom_minimum_size = Vector2(148, 48)
+layout_mode = 2
+text = "White Peace"
+
+[node name="SignButton" type="Button" parent="VBox/ActionsRow"]
+custom_minimum_size = Vector2(180, 48)
+layout_mode = 2
+text = "Sign Peace Treaty"

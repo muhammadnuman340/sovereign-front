@@ -1,0 +1,40 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/map/world_map.gd" id="1_world_map"]
+[ext_resource type="Shader" path="res://shaders/cartographic_map.gdshader" id="2_map_shader"]
+[ext_resource type="Script" path="res://scripts/map/order_arrows_layer.gd" id="3_orders"]
+[ext_resource type="Script" path="res://scripts/map/battle_fx_layer.gd" id="4_fx"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_map"]
+shader = ExtResource("2_map_shader")
+shader_parameter/selected_province_id = -1
+shader_parameter/hovered_province_id = -1
+shader_parameter/time = 0.0
+shader_parameter/zoom_level = 1.0
+
+[node name="WorldMap" type="Node2D"]
+script = ExtResource("1_world_map")
+
+[node name="MapSprite" type="Sprite2D" parent="."]
+texture_filter = 1
+material = SubResource("ShaderMaterial_map")
+centered = false
+
+[node name="MapCamera" type="Camera2D" parent="."]
+position = Vector2(1024, 512)
+enabled = true
+process_callback = 1
+
+[node name="OrderArrowsLayer" type="Node2D" parent="."]
+script = ExtResource("3_orders")
+
+[node name="LabelsLayer" type="Node2D" parent="."]
+
+[node name="NationLabels" type="Node2D" parent="LabelsLayer"]
+
+[node name="ProvinceMarkers" type="Node2D" parent="LabelsLayer"]
+
+[node name="UnitsLayer" type="Node2D" parent="."]
+
+[node name="BattleFXLayer" type="Node2D" parent="."]
+script = ExtResource("4_fx")

@@ -1,0 +1,142 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/main_controller.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://scenes/WorldMap.tscn" id="2_world_map"]
+[ext_resource type="Theme" path="res://themes/war_room_theme.tres" id="3_theme"]
+[ext_resource type="Script" path="res://scripts/ui/safe_area_margin.gd" id="4_safe_area"]
+[ext_resource type="PackedScene" path="res://scenes/ui/GameHUD.tscn" id="5_game_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/ProvinceInspector.tscn" id="6_inspector"]
+[ext_resource type="PackedScene" path="res://scenes/ui/TechTreeModal.tscn" id="7_tech"]
+[ext_resource type="PackedScene" path="res://scenes/ui/PolicyModal.tscn" id="8_policy"]
+[ext_resource type="PackedScene" path="res://scenes/ui/DiplomacyModal.tscn" id="9_dip"]
+[ext_resource type="PackedScene" path="res://scenes/ui/PeaceConferenceModal.tscn" id="10_peace"]
+[ext_resource type="PackedScene" path="res://scenes/ui/EventPopup.tscn" id="11_event"]
+[ext_resource type="PackedScene" path="res://scenes/ui/MapModeBar.tscn" id="12_modes"]
+[ext_resource type="PackedScene" path="res://scenes/ui/LedgerModal.tscn" id="13_ledger"]
+
+[node name="Main" type="Node"]
+script = ExtResource("1_main")
+
+[node name="WorldMap" parent="." instance=ExtResource("2_world_map")]
+
+[node name="HUD" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="SafeArea" type="MarginContainer" parent="HUD"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("3_theme")
+script = ExtResource("4_safe_area")
+base_margin_px = 12
+
+[node name="RootLayout" type="VBoxContainer" parent="HUD/SafeArea"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="GameHUD" parent="HUD/SafeArea/RootLayout" instance=ExtResource("5_game_hud")]
+layout_mode = 2
+
+[node name="MidArea" type="HBoxContainer" parent="HUD/SafeArea/RootLayout"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="MapSpacer" type="Control" parent="HUD/SafeArea/RootLayout/MidArea"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="MapModeBar" parent="HUD/SafeArea/RootLayout/MidArea" instance=ExtResource("12_modes")]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="HintBanner" type="PanelContainer" parent="HUD/SafeArea/RootLayout"]
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+
+[node name="HintLabel" type="Label" parent="HUD/SafeArea/RootLayout/HintBanner"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.929, 0.886, 0.784, 0.9)
+theme_override_font_size = 12
+text = "Tap any province or sea zone to command  •  Drag to pan  •  Pinch / scroll to zoom  •  Double-tap to focus"
+
+[node name="ProvinceInspector" parent="HUD/SafeArea/RootLayout" instance=ExtResource("6_inspector")]
+visible = false
+layout_mode = 2
+
+[node name="ModalsLayer" type="CanvasLayer" parent="."]
+layer = 20
+
+[node name="ModalRoot" type="Control" parent="ModalsLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("3_theme")
+
+[node name="TechTreeModal" parent="ModalsLayer/ModalRoot" instance=ExtResource("7_tech")]
+
+[node name="PolicyModal" parent="ModalsLayer/ModalRoot" instance=ExtResource("8_policy")]
+
+[node name="DiplomacyModal" parent="ModalsLayer/ModalRoot" instance=ExtResource("9_dip")]
+
+[node name="PeaceConferenceModal" parent="ModalsLayer/ModalRoot" instance=ExtResource("10_peace")]
+
+[node name="LedgerModal" parent="ModalsLayer/ModalRoot" instance=ExtResource("13_ledger")]
+
+[node name="EventPopup" parent="ModalsLayer/ModalRoot" instance=ExtResource("11_event")]
+
+[node name="WarConfirmDialog" type="PanelContainer" parent="ModalsLayer/ModalRoot"]
+visible = false
+custom_minimum_size = Vector2(460, 190)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -230.0
+offset_top = -95.0
+offset_right = 230.0
+offset_bottom = 95.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="ModalsLayer/ModalRoot/WarConfirmDialog"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="ModalsLayer/ModalRoot/WarConfirmDialog/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.44, 0.36, 1)
+theme_override_font_size = 18
+text = "DECLARE WAR?"
+
+[node name="Message" type="Label" parent="ModalsLayer/ModalRoot/WarConfirmDialog/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_size = 13
+text = "Entering this province requires declaring war."
+autowrap_mode = 3
+
+[node name="Buttons" type="HBoxContainer" parent="ModalsLayer/ModalRoot/WarConfirmDialog/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 2
+
+[node name="CancelWarBtn" type="Button" parent="ModalsLayer/ModalRoot/WarConfirmDialog/VBox/Buttons"]
+custom_minimum_size = Vector2(110, 48)
+layout_mode = 2
+text = "Cancel"
+
+[node name="ConfirmWarBtn" type="Button" parent="ModalsLayer/ModalRoot/WarConfirmDialog/VBox/Buttons"]
+custom_minimum_size = Vector2(150, 48)
+layout_mode = 2
+text = "Declare War & Move"

@@ -1,0 +1,219 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Theme" path="res://themes/war_room_theme.tres" id="1_theme"]
+[ext_resource type="Script" path="res://scripts/ui/province_inspector.gd" id="2_inspector"]
+[ext_resource type="Script" path="res://scripts/ui/flag_badge.gd" id="3_flag"]
+
+[node name="ProvinceInspector" type="PanelContainer"]
+custom_minimum_size = Vector2(0, 212)
+size_flags_horizontal = 3
+theme = ExtResource("1_theme")
+script = ExtResource("2_inspector")
+
+[node name="VBox" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="HeaderRow" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="FlagBadge" type="Control" parent="VBox/HeaderRow"]
+custom_minimum_size = Vector2(48, 32)
+layout_mode = 2
+size_flags_vertical = 4
+script = ExtResource("3_flag")
+
+[node name="TitleBox" type="VBoxContainer" parent="VBox/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="ProvinceTitle" type="Label" parent="VBox/HeaderRow/TitleBox"]
+layout_mode = 2
+theme_override_font_size = 17
+text = "PROVINCE"
+
+[node name="ProvinceSubtitle" type="Label" parent="VBox/HeaderRow/TitleBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.604, 0.651, 0.71, 1)
+theme_override_font_size = 11
+text = "ID #0"
+
+[node name="StatusBadge" type="Label" parent="VBox/HeaderRow"]
+layout_mode = 2
+theme_override_font_size = 12
+text = "IN SUPPLY"
+
+[node name="FocusButton" type="Button" parent="VBox/HeaderRow"]
+custom_minimum_size = Vector2(84, 48)
+layout_mode = 2
+text = "Focus"
+
+[node name="CloseButton" type="Button" parent="VBox/HeaderRow"]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+text = "✕"
+
+[node name="TabsRow" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="OverviewTab" type="Button" parent="VBox/TabsRow"]
+custom_minimum_size = Vector2(116, 48)
+layout_mode = 2
+text = "Overview"
+
+[node name="RecruitTab" type="Button" parent="VBox/TabsRow"]
+custom_minimum_size = Vector2(116, 48)
+layout_mode = 2
+text = "Recruit"
+
+[node name="BuildTab" type="Button" parent="VBox/TabsRow"]
+custom_minimum_size = Vector2(116, 48)
+layout_mode = 2
+text = "Build"
+
+[node name="OrdersTab" type="Button" parent="VBox/TabsRow"]
+custom_minimum_size = Vector2(116, 48)
+layout_mode = 2
+text = "Orders"
+
+[node name="HSeparator" type="HSeparator" parent="VBox"]
+layout_mode = 2
+
+[node name="OverviewPane" type="VBoxContainer" parent="VBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="StatsGrid" type="HBoxContainer" parent="VBox/OverviewPane"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="OwnerBox" type="VBoxContainer" parent="VBox/OverviewPane/StatsGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 1
+
+[node name="Caption" type="Label" parent="VBox/OverviewPane/StatsGrid/OwnerBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.773, 0.627, 0.349, 1)
+theme_override_font_size = 10
+text = "OWNER"
+
+[node name="Value" type="Label" parent="VBox/OverviewPane/StatsGrid/OwnerBox"]
+layout_mode = 2
+theme_override_font_size = 13
+text = "—"
+
+[node name="OccupierBox" type="VBoxContainer" parent="VBox/OverviewPane/StatsGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 1
+
+[node name="Caption" type="Label" parent="VBox/OverviewPane/StatsGrid/OccupierBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.773, 0.627, 0.349, 1)
+theme_override_font_size = 10
+text = "CONTROLLER"
+
+[node name="Value" type="Label" parent="VBox/OverviewPane/StatsGrid/OccupierBox"]
+layout_mode = 2
+theme_override_font_size = 13
+text = "—"
+
+[node name="TerrainBox" type="VBoxContainer" parent="VBox/OverviewPane/StatsGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 1
+
+[node name="Caption" type="Label" parent="VBox/OverviewPane/StatsGrid/TerrainBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.773, 0.627, 0.349, 1)
+theme_override_font_size = 10
+text = "TERRAIN"
+
+[node name="Value" type="Label" parent="VBox/OverviewPane/StatsGrid/TerrainBox"]
+layout_mode = 2
+theme_override_font_size = 13
+text = "—"
+
+[node name="CoastalBox" type="VBoxContainer" parent="VBox/OverviewPane/StatsGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 1
+
+[node name="Caption" type="Label" parent="VBox/OverviewPane/StatsGrid/CoastalBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.773, 0.627, 0.349, 1)
+theme_override_font_size = 10
+text = "ACCESS"
+
+[node name="Value" type="Label" parent="VBox/OverviewPane/StatsGrid/CoastalBox"]
+layout_mode = 2
+theme_override_font_size = 13
+text = "—"
+
+[node name="SupplyBox" type="VBoxContainer" parent="VBox/OverviewPane/StatsGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 1
+
+[node name="Caption" type="Label" parent="VBox/OverviewPane/StatsGrid/SupplyBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.773, 0.627, 0.349, 1)
+theme_override_font_size = 10
+text = "SUPPLY"
+
+[node name="Value" type="Label" parent="VBox/OverviewPane/StatsGrid/SupplyBox"]
+layout_mode = 2
+theme_override_font_size = 13
+text = "—"
+
+[node name="BuildingsBox" type="VBoxContainer" parent="VBox/OverviewPane/StatsGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 1
+
+[node name="Caption" type="Label" parent="VBox/OverviewPane/StatsGrid/BuildingsBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.773, 0.627, 0.349, 1)
+theme_override_font_size = 10
+text = "BUILDINGS"
+
+[node name="Value" type="Label" parent="VBox/OverviewPane/StatsGrid/BuildingsBox"]
+layout_mode = 2
+theme_override_font_size = 12
+text = "—"
+
+[node name="GarrisonLabel" type="Label" parent="VBox/OverviewPane"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.84, 0.86, 0.90, 1)
+theme_override_font_size = 12
+text = "Garrison: None"
+
+[node name="NeighborsScroll" type="ScrollContainer" parent="VBox/OverviewPane"]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+horizontal_scroll_mode = 2
+vertical_scroll_mode = 0
+
+[node name="NeighborsRow" type="HBoxContainer" parent="VBox/OverviewPane/NeighborsScroll"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="RecruitPane" type="HBoxContainer" parent="VBox"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="BuildPane" type="HBoxContainer" parent="VBox"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="OrdersPane" type="VBoxContainer" parent="VBox"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 8
