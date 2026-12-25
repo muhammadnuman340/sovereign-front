@@ -3,6 +3,9 @@ extends Node2D
 ## Pro mobile map camera, gesture controller, GPU palette sync, O(1) picking,
 ## dynamic LOD labels, unit counters, order arrows, 1-tap targeting, and battle FX.
 
+signal editor_province_painted(province_id: int)
+signal editor_province_tapped(province_id: int)
+
 const TAP_DRAG_THRESHOLD_PX: float = 12.0
 const DOUBLE_TAP_WINDOW_MS: int = 350
 const DOUBLE_TAP_DIST_PX: float = 36.0
@@ -11,6 +14,12 @@ const MAX_ZOOM: float = 4.2
 const ZOOM_STEP_WHEEL: float = 1.15
 const INERTIA_DECAY: float = 7.5
 const FOCUS_LERP_SPEED: float = 8.5
+
+@export var attract_mode: bool = false
+@export var editor_mode: bool = false
+var editor_paint_enabled: bool = false
+var _editor_last_painted_id: int = -1
+var _mouse_pan_button_down: bool = false
 
 @onready var _map_sprite: Sprite2D = $MapSprite
 @onready var _camera: Camera2D = $MapCamera
@@ -172,11 +181,18 @@ func refresh_palette() -> void:
 	_palette_texture.update(_palette_image)
 
 
+func rebuild_labels() -> void:
+	if _world == null:
+		return
+	_build_lod_labels()
+	_update_lod_visuals(_camera.zoom.x)
+
+
 func rebuild_unit_counters() -> void:
 	for child: Node in _units_layer.get_children():
 		child.queue_free()
 	_unit_counter_nodes.clear()
-	if _world == null:
+	if _world == null or attract_mode or editor_mode:
 		return
 
 	var inv_scale: float = clampf(1.0 / maxf(_camera.zoom.x * 0.85, 0.68), 0.38, 1.12)
@@ -312,6 +328,24 @@ func reset_camera() -> void:
 func _process(delta: float) -> void:
 	_elapsed_time += delta
 
+	if attract_mode:
+		var target_z: float = clampf(maxf(_min_zoom * 1.18, 0.85), _min_zoom, 1.35)
+		_camera.zoom = Vector2(target_z, target_z)
+		var vp_size: Vector2 = get_viewport_rect().size
+		var half_view: Vector2 = (vp_size * 0.5) / target_z
+		var max_ox: float = maxf(0.0, (_map_size.x * 0.5) - half_view.x - 20.0)
+		var max_oy: float = maxf(0.0, (_map_size.y * 0.5) - half_view.y - 20.0)
+		_camera.position = Vector2(
+			_map_size.x * 0.5 + sin(_elapsed_time * 0.14) * max_ox,
+			_map_size.y * 0.5 + sin(_elapsed_time * 0.09 + 0.8) * max_oy
+		)
+		_clamp_camera()
+		_notify_zoom_if_changed()
+		if _shader_mat != null:
+			_shader_mat.set_shader_parameter("time", _elapsed_time)
+			_shader_mat.set_shader_parameter("zoom_level", _camera.zoom.x)
+		return
+
 	if _focus_active:
 		var t: float = 1.0 - exp(-FOCUS_LERP_SPEED * delta)
 		var next_z: float = lerpf(_camera.zoom.x, _focus_target_zoom, t)
@@ -323,7 +357,7 @@ func _process(delta: float) -> void:
 			_camera.zoom = Vector2(_focus_target_zoom, _focus_target_zoom)
 			_clamp_camera()
 			_focus_active = false
-	elif (not _mouse_down) and (not _pinch_active) and _active_touches.is_empty():
+	elif (not _mouse_down) and (not _mouse_pan_button_down) and (not _pinch_active) and _active_touches.is_empty():
 		if _pan_velocity.length_squared() > 4.0:
 			_camera.position += _pan_velocity * delta
 			_pan_velocity *= exp(-INERTIA_DECAY * delta)
@@ -351,6 +385,8 @@ func _process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if attract_mode:
+		return
 	if event is InputEventScreenTouch:
 		_handle_screen_touch(event as InputEventScreenTouch)
 	elif event is InputEventScreenDrag:
@@ -373,6 +409,9 @@ func _handle_screen_touch(ev: InputEventScreenTouch) -> void:
 			_single_touch_last_pos = ev.position
 			_single_touch_dragged = false
 			_pinch_active = false
+			if editor_mode and editor_paint_enabled:
+				_editor_last_painted_id = -1
+				_try_editor_paint_at(ev.position)
 		elif _active_touches.size() >= 2:
 			_single_touch_dragged = true
 			_begin_pinch()
@@ -387,6 +426,9 @@ func _handle_screen_touch(ev: InputEventScreenTouch) -> void:
 				_single_touch_last_pos = _active_touches[rem_idx] as Vector2
 				_single_touch_dragged = true
 				break
+		if editor_mode and editor_paint_enabled:
+			_editor_last_painted_id = -1
+			return
 		if was_single_tap:
 			_process_tap(ev.position)
 
@@ -404,6 +446,10 @@ func _handle_screen_drag(ev: InputEventScreenDrag) -> void:
 		return
 
 	if ev.index == _single_touch_index:
+		if editor_mode and editor_paint_enabled:
+			_try_editor_paint_at(ev.position)
+			_single_touch_last_pos = ev.position
+			return
 		var dist: float = ev.position.distance_to(_single_touch_start_pos)
 		if dist >= TAP_DRAG_THRESHOLD_PX:
 			_single_touch_dragged = true
@@ -455,6 +501,11 @@ func _handle_mouse_button(ev: InputEventMouseButton) -> void:
 		_zoom_at_screen_pos(_camera.zoom.x * ZOOM_STEP_WHEEL, ev.position)
 	elif ev.button_index == MOUSE_BUTTON_WHEEL_DOWN and ev.pressed:
 		_zoom_at_screen_pos(_camera.zoom.x / ZOOM_STEP_WHEEL, ev.position)
+	elif ev.button_index == MOUSE_BUTTON_MIDDLE or (ev.button_index == MOUSE_BUTTON_RIGHT and editor_mode):
+		_mouse_pan_button_down = ev.pressed
+		_mouse_last_pos = ev.position
+		_focus_active = false
+		_pan_velocity = Vector2.ZERO
 	elif ev.button_index == MOUSE_BUTTON_LEFT:
 		if ev.pressed:
 			_mouse_down = true
@@ -463,16 +514,30 @@ func _handle_mouse_button(ev: InputEventMouseButton) -> void:
 			_mouse_last_pos = ev.position
 			_focus_active = false
 			_pan_velocity = Vector2.ZERO
+			if editor_mode and editor_paint_enabled:
+				_editor_last_painted_id = -1
+				_try_editor_paint_at(ev.position)
 		else:
-			if _mouse_down and (not _mouse_dragged):
+			if _mouse_down and (not _mouse_dragged) and (not (editor_mode and editor_paint_enabled)):
 				_process_tap(ev.position)
 			_mouse_down = false
+			_editor_last_painted_id = -1
 	elif ev.button_index == MOUSE_BUTTON_RIGHT and ev.pressed and _targeting_active:
 		EventBus.order_targeting_cancelled.emit()
 
 
 func _handle_mouse_motion(ev: InputEventMouseMotion) -> void:
+	if _mouse_pan_button_down:
+		var delta_pan: Vector2 = ev.position - _mouse_last_pos
+		_camera.position += -delta_pan / _camera.zoom.x
+		_clamp_camera()
+		_mouse_last_pos = ev.position
+		return
 	if _mouse_down:
+		if editor_mode and editor_paint_enabled:
+			_try_editor_paint_at(ev.position)
+			_mouse_last_pos = ev.position
+			return
 		if ev.position.distance_to(_mouse_start_pos) >= TAP_DRAG_THRESHOLD_PX:
 			_mouse_dragged = true
 		if _mouse_dragged:
@@ -489,7 +554,16 @@ func _handle_mouse_motion(ev: InputEventMouseMotion) -> void:
 			_hovered_province_id = h_id
 			if _shader_mat != null:
 				_shader_mat.set_shader_parameter("hovered_province_id", _hovered_province_id)
-			EventBus.province_hovered.emit(_hovered_province_id)
+			if not editor_mode:
+				EventBus.province_hovered.emit(_hovered_province_id)
+
+
+func _try_editor_paint_at(screen_pos: Vector2) -> void:
+	var w_pos: Vector2 = _screen_to_world(screen_pos)
+	var p_id: int = get_province_id_at_world_pos(w_pos)
+	if p_id > 0 and p_id != _editor_last_painted_id:
+		_editor_last_painted_id = p_id
+		editor_province_painted.emit(p_id)
 
 
 func _zoom_at_screen_pos(target_zoom: float, screen_pos: Vector2) -> void:
@@ -505,6 +579,11 @@ func _zoom_at_screen_pos(target_zoom: float, screen_pos: Vector2) -> void:
 func _process_tap(screen_pos: Vector2) -> void:
 	var world_pos: Vector2 = _screen_to_world(screen_pos)
 	var p_id: int = get_province_id_at_world_pos(world_pos)
+
+	if editor_mode:
+		if p_id > 0:
+			editor_province_tapped.emit(p_id)
+		return
 
 	if _targeting_active:
 		if p_id > 0 and _targeting_valid_ids.has(p_id):

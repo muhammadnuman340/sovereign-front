@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=18 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/main_controller.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://scenes/WorldMap.tscn" id="2_world_map"]
@@ -13,6 +13,10 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/EventPopup.tscn" id="11_event"]
 [ext_resource type="PackedScene" path="res://scenes/ui/MapModeBar.tscn" id="12_modes"]
 [ext_resource type="PackedScene" path="res://scenes/ui/LedgerModal.tscn" id="13_ledger"]
+[ext_resource type="PackedScene" path="res://scenes/ui/PauseMenuModal.tscn" id="14_pause"]
+[ext_resource type="PackedScene" path="res://scenes/ui/SaveLoadModal.tscn" id="15_saveload"]
+[ext_resource type="PackedScene" path="res://scenes/ui/SettingsModal.tscn" id="16_settings"]
+[ext_resource type="PackedScene" path="res://scenes/ui/OnboardingOverlay.tscn" id="17_onboard"]
 
 [node name="Main" type="Node"]
 script = ExtResource("1_main")
@@ -64,7 +68,7 @@ mouse_filter = 2
 layout_mode = 2
 theme_override_colors/font_color = Color(0.929, 0.886, 0.784, 0.9)
 theme_override_font_size = 12
-text = "Tap any province or sea zone to command  •  Drag to pan  •  Pinch / scroll to zoom  •  Double-tap to focus"
+text = "Tap any province or sea zone to command  |  Drag to pan  |  Pinch / scroll to zoom  |  Double-tap to focus"
 
 [node name="ProvinceInspector" parent="HUD/SafeArea/RootLayout" instance=ExtResource("6_inspector")]
 visible = false
@@ -82,6 +86,8 @@ grow_vertical = 2
 mouse_filter = 2
 theme = ExtResource("3_theme")
 
+[node name="OnboardingOverlay" parent="ModalsLayer/ModalRoot" instance=ExtResource("17_onboard")]
+
 [node name="TechTreeModal" parent="ModalsLayer/ModalRoot" instance=ExtResource("7_tech")]
 
 [node name="PolicyModal" parent="ModalsLayer/ModalRoot" instance=ExtResource("8_policy")]
@@ -93,6 +99,12 @@ theme = ExtResource("3_theme")
 [node name="LedgerModal" parent="ModalsLayer/ModalRoot" instance=ExtResource("13_ledger")]
 
 [node name="EventPopup" parent="ModalsLayer/ModalRoot" instance=ExtResource("11_event")]
+
+[node name="PauseMenuModal" parent="ModalsLayer/ModalRoot" instance=ExtResource("14_pause")]
+
+[node name="SaveLoadModal" parent="ModalsLayer/ModalRoot" instance=ExtResource("15_saveload")]
+
+[node name="SettingsModal" parent="ModalsLayer/ModalRoot" instance=ExtResource("16_settings")]
 
 [node name="WarConfirmDialog" type="PanelContainer" parent="ModalsLayer/ModalRoot"]
 visible = false
@@ -140,3 +152,56 @@ text = "Cancel"
 custom_minimum_size = Vector2(150, 48)
 layout_mode = 2
 text = "Declare War & Move"
+
+[node name="AIPeaceOfferDialog" type="PanelContainer" parent="ModalsLayer/ModalRoot"]
+visible = false
+custom_minimum_size = Vector2(520, 210)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -260.0
+offset_top = -105.0
+offset_right = 260.0
+offset_bottom = 105.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="ModalsLayer/ModalRoot/AIPeaceOfferDialog"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="ModalsLayer/ModalRoot/AIPeaceOfferDialog/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.89, 0.773, 0.494, 1)
+theme_override_font_size = 18
+text = "INCOMING PEACE PROPOSAL"
+
+[node name="Message" type="Label" parent="ModalsLayer/ModalRoot/AIPeaceOfferDialog/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_size = 13
+text = "An enemy nation seeks to negotiate peace."
+autowrap_mode = 3
+
+[node name="Buttons" type="HBoxContainer" parent="ModalsLayer/ModalRoot/AIPeaceOfferDialog/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 2
+
+[node name="DeclineBtn" type="Button" parent="ModalsLayer/ModalRoot/AIPeaceOfferDialog/VBox/Buttons"]
+custom_minimum_size = Vector2(110, 48)
+layout_mode = 2
+text = "Decline"
+
+[node name="ConferenceBtn" type="Button" parent="ModalsLayer/ModalRoot/AIPeaceOfferDialog/VBox/Buttons"]
+custom_minimum_size = Vector2(150, 48)
+layout_mode = 2
+text = "Peace Conference"
+
+[node name="AcceptWhiteBtn" type="Button" parent="ModalsLayer/ModalRoot/AIPeaceOfferDialog/VBox/Buttons"]
+custom_minimum_size = Vector2(140, 48)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.85, 0.56, 1)
+text = "White Peace"

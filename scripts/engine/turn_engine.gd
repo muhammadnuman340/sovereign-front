@@ -220,8 +220,8 @@ static func execute_turn(world: WorldState) -> Array[Dictionary]:
 		var nat: NationData = world.get_nation(nat_id)
 		if nat == null:
 			continue
-		nat.treasury += nat.last_net_treasury
-		nat.manpower += nat.last_net_manpower
+		nat.treasury = clampi(nat.treasury + nat.last_net_treasury, -50000, 9999999)
+		nat.manpower = maxi(0, nat.manpower + nat.last_net_manpower)
 		if nat.treasury < 0:
 			_apply_bankruptcy_attrition(world, nat_id)
 
@@ -248,7 +248,7 @@ static func execute_turn(world: WorldState) -> Array[Dictionary]:
 
 	SupplyEngine.recompute_all_supply(world)
 
-	# Phase 6: Supply attrition, Entrenchment, Reinforcement, Policies/Unrest, Diplomacy & Events.
+	# Phase 6: Supply attrition, Entrenchment, Reinforcement, Cleanup, Policies/Unrest, Diplomacy & Events.
 	for key: Variant in world.armies.keys().duplicate():
 		if not world.armies.has(key):
 			continue
@@ -267,6 +267,7 @@ static func execute_turn(world: WorldState) -> Array[Dictionary]:
 				army.entrenchment = mini(3, army.entrenchment + 1)
 			_reinforce_army(world, army)
 
+	_cleanup_eliminated_and_orphans(world)
 	PolicyEngine.process_turn_policies_and_unrest(world)
 
 	world.turn_number += 1
@@ -276,13 +277,128 @@ static func execute_turn(world: WorldState) -> Array[Dictionary]:
 		world.year += 1
 
 	DiplomacyEngine.process_turn_diplomacy(world)
-	EventEngine.evaluate_triggers_for_nation(world, world.player_nation_id)
+	if world.player_nation_id != "":
+		EventEngine.evaluate_triggers_for_nation(world, world.player_nation_id)
 
 	world.battle_reports = reports
 	compute_economy_preview(world)
 	FogEngine.compute_visibility(world, world.player_nation_id)
 	world.record_history_snapshot()
 	return reports
+
+
+static func _cleanup_eliminated_and_orphans(world: WorldState) -> void:
+	var owned_cnt: Dictionary = {}
+	var ctrl_cnt: Dictionary = {}
+	for nat_id: String in world.ordered_nation_ids:
+		owned_cnt[nat_id] = 0
+		ctrl_cnt[nat_id] = 0
+
+	for p_id: int in world.ordered_province_ids:
+		var prov: ProvinceData = world.get_province(p_id)
+		if prov == null or prov.is_sea:
+			continue
+		if owned_cnt.has(prov.owner_id):
+			owned_cnt[prov.owner_id] = int(owned_cnt[prov.owner_id]) + 1
+		if ctrl_cnt.has(prov.controller_id):
+			ctrl_cnt[prov.controller_id] = int(ctrl_cnt[prov.controller_id]) + 1
+
+	var eliminated: Dictionary = {}
+	for nat_id: String in world.ordered_nation_ids:
+		var nat: NationData = world.get_nation(nat_id)
+		if nat == null:
+			continue
+		if is_nan(nat.stability) or is_inf(nat.stability):
+			nat.stability = 0.5
+		if is_nan(nat.war_exhaustion) or is_inf(nat.war_exhaustion):
+			nat.war_exhaustion = 0.0
+		if is_nan(nat.tech_progress) or is_inf(nat.tech_progress):
+			nat.tech_progress = 0.0
+		if is_nan(nat.research_points_per_turn) or is_inf(nat.research_points_per_turn):
+			nat.research_points_per_turn = 10.0
+		nat.stability = clampf(nat.stability, 0.0, 1.0)
+		nat.war_exhaustion = clampf(nat.war_exhaustion, 0.0, 1.0)
+		nat.treasury = clampi(nat.treasury, -50000, 9999999)
+		nat.manpower = maxi(0, nat.manpower)
+
+		if int(owned_cnt.get(nat_id, 0)) == 0 and int(ctrl_cnt.get(nat_id, 0)) == 0:
+			eliminated[nat_id] = true
+			nat.capital_id = -1
+
+	if not eliminated.is_empty():
+		var k_i: int = world.pending_orders.size() - 1
+		while k_i >= 0:
+			if eliminated.has(world.pending_orders[k_i].nation_id):
+				world.pending_orders.remove_at(k_i)
+			k_i -= 1
+		var po_i: int = world.pending_peace_offers.size() - 1
+		while po_i >= 0:
+			if eliminated.has(String(world.pending_peace_offers[po_i].get("nation_id", ""))):
+				world.pending_peace_offers.remove_at(po_i)
+			po_i -= 1
+		for dk: Variant in world.diplomacy.keys():
+			var parts: PackedStringArray = String(dk).split("|")
+			if parts.size() == 2 and (eliminated.has(parts[0]) or eliminated.has(parts[1])):
+				var rec: Dictionary = world.diplomacy[dk] as Dictionary
+				if String(rec.get("status", "")) == DiplomacyEngine.STATUS_AT_WAR:
+					rec["status"] = DiplomacyEngine.STATUS_NEUTRAL
+					rec["war_start_turn"] = 0
+					rec["battles_won"] = {}
+				rec["reparations"] = {}
+
+	# Erase orphaned or dead-nation armies.
+	for key: Variant in world.armies.keys().duplicate():
+		var army: ArmyData = world.armies[key] as ArmyData
+		if army == null or army.get_total_strength() <= 0 or eliminated.has(army.nation_id) or (not world.nations.has(army.nation_id)):
+			world.armies.erase(key)
+			continue
+		var ap: ProvinceData = world.get_province(army.province_id)
+		if ap == null or ap.is_sea:
+			world.armies.erase(key)
+
+	# Erase orphaned or dead-nation fleets.
+	for key: Variant in world.fleets.keys().duplicate():
+		var fleet: FleetData = world.fleets[key] as FleetData
+		if fleet == null or fleet.ships <= 0 or eliminated.has(fleet.nation_id) or (not world.nations.has(fleet.nation_id)):
+			world.fleets.erase(key)
+			continue
+		var fp: ProvinceData = world.get_province(fleet.sea_zone_id)
+		if fp == null or (not fp.is_sea):
+			world.fleets.erase(key)
+
+	# Erase or relocate orphaned/displaced air wings.
+	for key: Variant in world.air_wings.keys().duplicate():
+		var wing: AirWingData = world.air_wings[key] as AirWingData
+		if wing == null or wing.aircraft <= 0 or eliminated.has(wing.nation_id) or (not world.nations.has(wing.nation_id)):
+			world.air_wings.erase(key)
+			continue
+		var bp: ProvinceData = world.get_province(wing.base_province_id)
+		if bp == null or bp.is_sea or bp.controller_id != wing.nation_id:
+			var relocated: int = _find_air_wing_fallback_base(world, wing.nation_id)
+			if relocated > 0:
+				wing.base_province_id = relocated
+				wing.target_province_id = -1
+			else:
+				world.air_wings.erase(key)
+
+
+static func _find_air_wing_fallback_base(world: WorldState, nation_id: String) -> int:
+	var fallback_ctrl: int = -1
+	var nat: NationData = world.get_nation(nation_id)
+	if nat != null and nat.capital_id > 0:
+		var cap: ProvinceData = world.get_province(nat.capital_id)
+		if cap != null and (not cap.is_sea) and cap.controller_id == nation_id:
+			if cap.airbase_lvl >= 1:
+				return cap.id
+			fallback_ctrl = cap.id
+	for p_id: int in world.ordered_province_ids:
+		var p: ProvinceData = world.get_province(p_id)
+		if p != null and (not p.is_sea) and p.controller_id == nation_id:
+			if p.airbase_lvl >= 1:
+				return p.id
+			if fallback_ctrl == -1:
+				fallback_ctrl = p.id
+	return fallback_ctrl
 
 
 static func _resolve_air_missions(world: WorldState, reports: Array[Dictionary]) -> Dictionary:

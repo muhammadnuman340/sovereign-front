@@ -69,6 +69,87 @@ static func discover_mods() -> Array[Dictionary]:
 	return mods
 
 
+static func discover_scenarios() -> Dictionary:
+	var scenarios: Array[Dictionary] = [{
+		"id": "default",
+		"title": "Shattered Crowns — 1936",
+		"author": "Core Campaign",
+		"description": "Default 10-nation 1936 grand strategy scenario.",
+		"mod_id": "",
+		"active_mods": PackedStringArray(),
+	}]
+	var warnings: Array[String] = []
+	if not DirAccess.dir_exists_absolute(MODS_ROOT):
+		return {"scenarios": scenarios, "warnings": warnings}
+	var dir: DirAccess = DirAccess.open(MODS_ROOT)
+	if dir == null:
+		return {"scenarios": scenarios, "warnings": warnings}
+	dir.list_dir_begin()
+	var entry: String = dir.get_next()
+	while entry != "":
+		if dir.current_is_dir() and (not entry.begins_with(".")):
+			var scen_path: String = "%s/%s/scenario.json" % [MODS_ROOT, entry]
+			if not FileAccess.file_exists(scen_path):
+				scen_path = "%s/%s/scenarios/default/scenario.json" % [MODS_ROOT, entry]
+			if FileAccess.file_exists(scen_path):
+				var f: FileAccess = FileAccess.open(scen_path, FileAccess.READ)
+				if f == null:
+					warnings.append("Skipped invalid mod '%s': unreadable scenario.json" % entry)
+				else:
+					var text: String = f.get_as_text()
+					f.close()
+					var json: JSON = JSON.new()
+					if json.parse(text) != OK or (not (json.data is Dictionary)):
+						warnings.append("Skipped invalid mod '%s': malformed JSON" % entry)
+					else:
+						var doc: Dictionary = json.data as Dictionary
+						var valid_err: String = _validate_scenario_mod_doc(doc)
+						if valid_err != "":
+							warnings.append("Skipped invalid mod '%s': %s" % [entry, valid_err])
+						else:
+							var meta_title: String = String(doc.get("name", entry))
+							var meta_author: String = "Community Mod"
+							var meta_desc: String = "Custom scenario loaded from user://mods/%s" % entry
+							var meta_path: String = "%s/%s/mod_meta.json" % [MODS_ROOT, entry]
+							if FileAccess.file_exists(meta_path):
+								var mf: FileAccess = FileAccess.open(meta_path, FileAccess.READ)
+								if mf != null:
+									var mj: JSON = JSON.new()
+									if mj.parse(mf.get_as_text()) == OK and (mj.data is Dictionary):
+										var md: Dictionary = mj.data as Dictionary
+										meta_title = String(md.get("title", meta_title))
+										meta_author = String(md.get("author", meta_author))
+										meta_desc = String(md.get("description", meta_desc))
+									mf.close()
+							scenarios.append({
+								"id": "default",
+								"title": meta_title,
+								"author": meta_author,
+								"description": meta_desc,
+								"mod_id": entry,
+								"active_mods": PackedStringArray([entry]),
+							})
+		entry = dir.get_next()
+	dir.list_dir_end()
+	return {"scenarios": scenarios, "warnings": warnings}
+
+
+static func _validate_scenario_mod_doc(doc: Dictionary) -> String:
+	var raw_nations: Variant = doc.get("nations", null)
+	if not (raw_nations is Array) or (raw_nations as Array).is_empty():
+		return "missing non-empty nations array"
+	for item: Variant in (raw_nations as Array):
+		if not (item is Dictionary):
+			return "invalid nation entry"
+		var nd: Dictionary = item as Dictionary
+		if String(nd.get("id", "")).strip_edges() == "":
+			return "nation missing id"
+		var raw_p: Variant = nd.get("starting_provinces", null)
+		if not (raw_p is Array) or (raw_p as Array).is_empty():
+			return "nation '%s' has no starting provinces" % String(nd.get("id", "?"))
+	return ""
+
+
 static func load_json_dict(path: String) -> Dictionary:
 	if not FileAccess.file_exists(path):
 		push_error("DataLoader: Missing JSON file at %s" % path)
@@ -193,10 +274,34 @@ static func load_world_state(
 						DiplomacyEngine.declare_war(world, occ_id, prov.owner_id)
 					world.set_occupier(p_id, occ_id)
 
+	var raw_dip_init: Variant = scen_doc.get("starting_diplomacy", [])
+	if raw_dip_init is Array:
+		for item: Variant in (raw_dip_init as Array):
+			if item is Dictionary:
+				var dd: Dictionary = item as Dictionary
+				var a_id: String = String(dd.get("a", ""))
+				var b_id: String = String(dd.get("b", ""))
+				var st: String = String(dd.get("status", DiplomacyEngine.STATUS_NEUTRAL))
+				if a_id == "" or b_id == "" or a_id == b_id:
+					continue
+				if not world.nations.has(a_id) or (not world.nations.has(b_id)):
+					continue
+				if st == DiplomacyEngine.STATUS_AT_WAR:
+					DiplomacyEngine.declare_war(world, a_id, b_id)
+				elif st == DiplomacyEngine.STATUS_ALLIED:
+					var rec: Dictionary = DiplomacyEngine.get_relation_record(world, a_id, b_id)
+					rec["status"] = DiplomacyEngine.STATUS_ALLIED
+					rec["relations"] = maxi(int(rec.get("relations", 0)), 60)
+
 	if not world.nations.has(world.player_nation_id) and (not world.ordered_nation_ids.is_empty()):
 		world.player_nation_id = world.ordered_nation_ids[0]
 
-	_seed_starting_infrastructure_and_forces(world)
+	var custom_armies: Dictionary = {}
+	var raw_sa: Variant = scen_doc.get("starting_armies", {})
+	if raw_sa is Dictionary:
+		custom_armies = raw_sa as Dictionary
+
+	_seed_starting_infrastructure_and_forces(world, custom_armies)
 	world.ai_enabled = true
 	SupplyEngine.recompute_all_supply(world)
 	for nat_id: String in world.ordered_nation_ids:
@@ -214,11 +319,151 @@ static func load_world(
 	return load_world_state(scenario_id, active_mods)
 
 
-static func _seed_starting_infrastructure_and_forces(world: WorldState) -> void:
+static func validate_and_export_scenario_mod(
+	world: WorldState,
+	slug: String,
+	meta: Dictionary,
+	diplomacy_pairs: Array[Dictionary],
+	starting_armies: Dictionary,
+	mods_root: String = MODS_ROOT
+) -> Dictionary:
+	var errors: Array[String] = []
+	if world == null:
+		return {"ok": false, "slug": "", "path": "", "errors": ["World state is null."]}
+
+	var clean_slug: String = _sanitize_slug(slug)
+	var owned_by_nation: Dictionary = {}
+	for nat_id: String in world.ordered_nation_ids:
+		owned_by_nation[nat_id] = []
+
+	for p_id: int in world.ordered_province_ids:
+		var prov: ProvinceData = world.get_province(p_id)
+		if prov == null or prov.is_sea:
+			continue
+		if owned_by_nation.has(prov.owner_id):
+			(owned_by_nation[prov.owner_id] as Array).append(p_id)
+
+	var nations_arr: Array[Dictionary] = []
 	for nat_id: String in world.ordered_nation_ids:
 		var nat: NationData = world.get_nation(nat_id)
 		if nat == null:
 			continue
+		var p_list: Array = owned_by_nation.get(nat_id, []) as Array
+		if p_list.is_empty():
+			errors.append("Nation '%s' must own at least 1 land province." % nat.name)
+			continue
+		var cap: ProvinceData = world.get_province(nat.capital_id)
+		if cap == null or cap.is_sea or cap.owner_id != nat_id:
+			errors.append("Nation '%s' needs a valid capital province it owns." % nat.name)
+			continue
+
+		var f_colors: Array[String] = []
+		for ch: String in nat.flag_colors:
+			f_colors.append(ch)
+		if f_colors.is_empty():
+			f_colors = [nat.color_hex, "#EDE2C8", "#1E2531"]
+
+		var sorted_provs: Array[int] = []
+		for pid_v: Variant in p_list:
+			sorted_provs.append(int(pid_v))
+		sorted_provs.sort()
+
+		nations_arr.append({
+			"id": nat.id,
+			"name": nat.name,
+			"adjective": nat.adjective if nat.adjective != "" else nat.name,
+			"color_hex": nat.color_hex,
+			"ideology": PolicyEngine.normalize_ideology(nat.ideology),
+			"capital_id": nat.capital_id,
+			"treasury": maxi(0, nat.treasury),
+			"manpower": maxi(0, nat.manpower),
+			"starting_provinces": sorted_provs,
+			"flag_pattern": nat.flag_pattern if nat.flag_pattern != "" else "tricolor_v",
+			"flag_colors": f_colors,
+		})
+
+	if nations_arr.is_empty():
+		errors.append("Scenario must contain at least one valid nation.")
+
+	if not errors.is_empty():
+		return {"ok": false, "slug": clean_slug, "path": "", "errors": errors}
+
+	var dir_path: String = "%s/%s" % [mods_root, clean_slug]
+	var mk_err: Error = DirAccess.make_dir_recursive_absolute(dir_path)
+	if mk_err != OK and (not DirAccess.dir_exists_absolute(dir_path)):
+		return {"ok": false, "slug": clean_slug, "path": dir_path, "errors": ["Failed creating mod directory: %s" % dir_path]}
+
+	var title_str: String = String(meta.get("title", clean_slug.replace("_", " ").capitalize())).strip_edges()
+	if title_str == "":
+		title_str = clean_slug.replace("_", " ").capitalize()
+
+	var scenario_doc: Dictionary = {
+		"schema_version": "1.0.0",
+		"scenario_id": "default",
+		"name": title_str,
+		"start_turn": 1,
+		"start_year": world.year,
+		"start_month": world.month,
+		"player_nation_id": nations_arr[0]["id"],
+		"nations": nations_arr,
+		"active_occupations": [],
+		"starting_diplomacy": diplomacy_pairs,
+		"starting_armies": starting_armies,
+	}
+	var mod_meta_doc: Dictionary = {
+		"schema_version": "1.0.0",
+		"slug": clean_slug,
+		"title": title_str,
+		"author": String(meta.get("author", "Player Editor")),
+		"description": String(meta.get("description", "Custom scenario created in Sovereign Front Scenario Editor.")),
+	}
+
+	var scen_path: String = "%s/scenario.json" % dir_path
+	var sf: FileAccess = FileAccess.open(scen_path, FileAccess.WRITE)
+	if sf == null:
+		return {"ok": false, "slug": clean_slug, "path": dir_path, "errors": ["Cannot write %s" % scen_path]}
+	sf.store_string(JSON.stringify(scenario_doc, "\t", true))
+	sf.flush()
+	sf.close()
+
+	var meta_path: String = "%s/mod_meta.json" % dir_path
+	var mf: FileAccess = FileAccess.open(meta_path, FileAccess.WRITE)
+	if mf == null:
+		return {"ok": false, "slug": clean_slug, "path": dir_path, "errors": ["Cannot write %s" % meta_path]}
+	mf.store_string(JSON.stringify(mod_meta_doc, "\t", true))
+	mf.flush()
+	mf.close()
+
+	return {"ok": true, "slug": clean_slug, "path": dir_path, "scenario_path": scen_path, "errors": []}
+
+
+static func _sanitize_slug(raw: String) -> String:
+	var s: String = raw.strip_edges().to_lower()
+	var out: String = ""
+	for i: int in range(s.length()):
+		var ch: String = s.substr(i, 1)
+		if (ch >= "a" and ch <= "z") or (ch >= "0" and ch <= "9") or ch == "_" or ch == "-":
+			out += ch
+		elif ch == " ":
+			out += "_"
+	while out.contains("__"):
+		out = out.replace("__", "_")
+	out = out.strip_edges()
+	if out == "":
+		return "custom_scenario"
+	return out
+
+
+static func _seed_starting_infrastructure_and_forces(world: WorldState, custom_armies: Dictionary = {}) -> void:
+	for nat_id: String in world.ordered_nation_ids:
+		var nat: NationData = world.get_nation(nat_id)
+		if nat == null:
+			continue
+		var has_custom: bool = custom_armies.has(nat_id) and (custom_armies[nat_id] is Dictionary)
+		var custom_cfg: Dictionary = (custom_armies[nat_id] as Dictionary) if has_custom else {}
+		var cap_regs: int = int(custom_cfg.get("capital_regiments", 2)) if has_custom else 2
+		var border_regs: int = int(custom_cfg.get("border_regiments", 2)) if has_custom else 2
+
 		var cap: ProvinceData = world.get_province(nat.capital_id)
 		if cap != null and (not cap.is_sea):
 			cap.industry_lvl = 2
@@ -228,16 +473,17 @@ static func _seed_starting_infrastructure_and_forces(world: WorldState) -> void:
 			if cap.is_coastal:
 				cap.port_lvl = 1
 
-			var cap_army: ArmyData = ArmyData.new()
-			cap_army.id = world.allocate_uid("arm")
-			cap_army.nation_id = nat_id
-			cap_army.province_id = cap.id
-			cap_army.add_regiment("infantry", 3000)
-			if nat_id == world.player_nation_id or nat_id in ["solaria", "iron_pact", "aurelia"]:
-				cap_army.add_regiment("armor", 750)
-				cap_army.add_regiment("artillery", 600)
-			cap_army.entrenchment = 1
-			world.armies[cap_army.id] = cap_army
+			if cap_regs > 0:
+				var cap_army: ArmyData = ArmyData.new()
+				cap_army.id = world.allocate_uid("arm")
+				cap_army.nation_id = nat_id
+				cap_army.province_id = cap.id
+				cap_army.add_regiment("infantry", cap_regs * 1500)
+				if nat_id == world.player_nation_id or nat_id in ["solaria", "iron_pact", "aurelia"]:
+					cap_army.add_regiment("armor", 750)
+					cap_army.add_regiment("artillery", 600)
+				cap_army.entrenchment = 1
+				world.armies[cap_army.id] = cap_army
 
 			if nat_id == world.player_nation_id or nat_id in ["solaria", "iron_pact", "aurelia"]:
 				var wing: AirWingData = AirWingData.new()
@@ -248,12 +494,12 @@ static func _seed_starting_infrastructure_and_forces(world: WorldState) -> void:
 				world.air_wings[wing.id] = wing
 
 		var front_id: int = _find_border_province(world, nat_id, nat.capital_id)
-		if front_id > 0:
+		if front_id > 0 and border_regs > 0:
 			var front_army: ArmyData = ArmyData.new()
 			front_army.id = world.allocate_uid("arm")
 			front_army.nation_id = nat_id
 			front_army.province_id = front_id
-			front_army.add_regiment("infantry", 3000)
+			front_army.add_regiment("infantry", border_regs * 1500)
 			if nat_id == world.player_nation_id:
 				front_army.add_regiment("artillery", 600)
 			world.armies[front_army.id] = front_army

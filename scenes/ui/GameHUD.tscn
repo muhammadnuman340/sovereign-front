@@ -17,7 +17,7 @@ size_flags_horizontal = 3
 
 [node name="TopRow" type="HBoxContainer" parent="TopBar"]
 layout_mode = 2
-theme_override_constants/separation = 12
+theme_override_constants/separation = 10
 alignment = 1
 
 [node name="FlagBadge" type="Control" parent="TopBar/TopRow"]
@@ -27,7 +27,7 @@ size_flags_vertical = 4
 script = ExtResource("3_flag")
 
 [node name="NationBox" type="VBoxContainer" parent="TopBar/TopRow"]
-custom_minimum_size = Vector2(180, 0)
+custom_minimum_size = Vector2(160, 0)
 layout_mode = 2
 theme_override_constants/separation = 0
 
@@ -106,12 +106,17 @@ theme_override_font_size = 13
 text = "0%"
 
 [node name="ResetButton" type="Button" parent="TopBar/TopRow"]
-custom_minimum_size = Vector2(76, 48)
+custom_minimum_size = Vector2(72, 48)
 layout_mode = 2
 text = "Reset"
 
+[node name="MenuButton" type="Button" parent="TopBar/TopRow"]
+custom_minimum_size = Vector2(72, 48)
+layout_mode = 2
+text = "Menu"
+
 [node name="EndTurnButton" type="Button" parent="TopBar/TopRow"]
-custom_minimum_size = Vector2(152, 48)
+custom_minimum_size = Vector2(146, 48)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.96, 0.85, 0.56, 1)
 text = "END TURN"

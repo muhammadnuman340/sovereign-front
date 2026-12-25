@@ -253,13 +253,15 @@ static func execute_peace_treaty(
 		if loser_nat != null and loser_nat.capital_id == p_id:
 			capital_taken = true
 
-	# Relocate loser capital if annexed.
+	# Relocate loser capital if annexed (clear to -1 if completely eliminated).
 	if capital_taken and loser_nat != null:
+		var found_cap: int = -1
 		for p_id: int in world.ordered_province_ids:
 			var p: ProvinceData = world.get_province(p_id)
 			if p != null and (not p.is_sea) and p.owner_id == loser_id:
-				loser_nat.capital_id = p.id
+				found_cap = p.id
 				break
+		loser_nat.capital_id = found_cap
 
 	# Revert all remaining mutually occupied provinces to their original owner.
 	for p_id: int in world.ordered_province_ids:
@@ -274,18 +276,31 @@ static func execute_peace_treaty(
 			prov.controller_id = prov.owner_id
 			prov.unrest = maxf(0.0, prov.unrest - 0.30)
 
-	# Relocate displaced armies back to friendly territory.
-	for key: Variant in world.armies.keys():
+	# Relocate displaced armies back to friendly territory (or erase if nation has none left).
+	for key: Variant in world.armies.keys().duplicate():
 		var army: ArmyData = world.armies[key] as ArmyData
 		if army == null:
 			continue
 		if army.nation_id != victor_id and army.nation_id != loser_id:
 			continue
 		var cur_p: ProvinceData = world.get_province(army.province_id)
-		if cur_p != null and cur_p.controller_id != army.nation_id:
+		if cur_p == null or cur_p.is_sea or cur_p.controller_id != army.nation_id:
 			var nat: NationData = world.get_nation(army.nation_id)
+			var dest_id: int = -1
 			if nat != null and nat.capital_id > 0:
-				army.province_id = nat.capital_id
+				var cap_p: ProvinceData = world.get_province(nat.capital_id)
+				if cap_p != null and (not cap_p.is_sea) and cap_p.controller_id == army.nation_id:
+					dest_id = cap_p.id
+			if dest_id == -1:
+				for p_id: int in world.ordered_province_ids:
+					var fp: ProvinceData = world.get_province(p_id)
+					if fp != null and (not fp.is_sea) and fp.controller_id == army.nation_id:
+						dest_id = fp.id
+						break
+			if dest_id > 0:
+				army.province_id = dest_id
+			else:
+				world.armies.erase(key)
 
 	# Update diplomatic record with truce, reparations, or vassalization.
 	var rec: Dictionary = get_relation_record(world, victor_id, loser_id)
@@ -303,6 +318,7 @@ static func execute_peace_treaty(
 			"until_turn": world.turn_number + REPARATIONS_DURATION,
 		}
 
+	world.peace_treaties_signed += 1
 	SupplyEngine.recompute_all_supply(world)
 	TurnEngine.compute_economy_preview(world)
 	return {
@@ -361,3 +377,12 @@ static func process_turn_diplomacy(world: WorldState) -> void:
 			var mb: float = float(PolicyEngine.get_nation_policy_modifiers(world, nb).get("relations_per_turn", 0.0))
 			if ma > 0.0 or mb > 0.0:
 				rec["relations"] = clampi(int(rec.get("relations", 0)) + int(round(ma + mb)), -100, 100)
+
+	# Prune stale peace offers whose sender is no longer at war with the player.
+	var p_idx: int = world.pending_peace_offers.size() - 1
+	while p_idx >= 0:
+		var offer: Dictionary = world.pending_peace_offers[p_idx]
+		var sender: String = String(offer.get("nation_id", ""))
+		if world.player_nation_id == "" or (not is_at_war(world, world.player_nation_id, sender)):
+			world.pending_peace_offers.remove_at(p_idx)
+		p_idx -= 1

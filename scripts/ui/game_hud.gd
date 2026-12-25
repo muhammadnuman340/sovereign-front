@@ -11,6 +11,7 @@ extends VBoxContainer
 @onready var _stability_val: Label = $TopBar/TopRow/StabilityBox/Value
 @onready var _exhaustion_val: Label = $TopBar/TopRow/ExhaustionBox/Value
 @onready var _reset_button: Button = $TopBar/TopRow/ResetButton
+@onready var _menu_button: Button = $TopBar/TopRow/MenuButton
 @onready var _end_turn_button: Button = $TopBar/TopRow/EndTurnButton
 
 @onready var _sub_row: HBoxContainer = $SubRow
@@ -34,6 +35,10 @@ var _toast_timer: float = 0.0
 
 func _ready() -> void:
 	_reset_button.pressed.connect(func() -> void: EventBus.reset_camera_requested.emit())
+	_menu_button.pressed.connect(func() -> void:
+		EventBus.ui_click_sfx.emit()
+		EventBus.open_pause_menu_requested.emit()
+	)
 	_end_turn_button.pressed.connect(func() -> void: EventBus.end_turn_requested.emit())
 	_tech_button.pressed.connect(func() -> void: EventBus.open_tech_modal_requested.emit())
 	_policy_button.pressed.connect(func() -> void: EventBus.open_policy_modal_requested.emit())

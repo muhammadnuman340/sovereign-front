@@ -91,6 +91,46 @@ func _init() -> void:
 	theme.set_color("font_hover_color", "CheckBox", COL_BRASS_BRIGHT)
 	theme.set_color("font_pressed_color", "CheckBox", COL_BRASS_BRIGHT)
 
+	# LineEdit: dark slate input field with brass focus outline.
+	theme.set_stylebox("normal", "LineEdit", _make_box(COL_SLATE_PRESSED, COL_BRASS_DARK, 1, 5, 10, 8))
+	theme.set_stylebox("focus", "LineEdit", _make_box(COL_SLATE_MID, COL_BRASS_BRIGHT, 2, 5, 10, 8))
+	theme.set_stylebox("read_only", "LineEdit", _make_box(COL_SLATE_DEEP, COL_STEEL_DIM, 1, 5, 10, 8))
+	theme.set_color("font_color", "LineEdit", COL_PARCHMENT)
+	theme.set_color("font_placeholder_color", "LineEdit", COL_STEEL_DIM)
+	theme.set_color("caret_color", "LineEdit", COL_BRASS_BRIGHT)
+	theme.set_font_size("font_size", "LineEdit", 14)
+
+	# OptionButton: inherits brass-trimmed Button style.
+	theme.set_stylebox("normal", "OptionButton", btn_normal)
+	theme.set_stylebox("hover", "OptionButton", btn_hover)
+	theme.set_stylebox("pressed", "OptionButton", btn_pressed)
+	theme.set_stylebox("disabled", "OptionButton", btn_disabled)
+	theme.set_stylebox("focus", "OptionButton", btn_focus)
+	theme.set_color("font_color", "OptionButton", COL_PARCHMENT)
+	theme.set_color("font_hover_color", "OptionButton", COL_BRASS_BRIGHT)
+	theme.set_font_size("font_size", "OptionButton", 14)
+
+	# PopupMenu: dropdown menu in dark slate & brass.
+	theme.set_stylebox("panel", "PopupMenu", _make_box(COL_SLATE_DEEP, COL_BRASS, 2, 5, 6, 6))
+	theme.set_stylebox("hover", "PopupMenu", _make_box(COL_SLATE_ELEVATED, COL_BRASS_BRIGHT, 1, 4, 8, 6))
+	theme.set_color("font_color", "PopupMenu", COL_PARCHMENT)
+	theme.set_color("font_hover_color", "PopupMenu", COL_BRASS_BRIGHT)
+	theme.set_font_size("font_size", "PopupMenu", 14)
+
+	# HSlider: dark trough with brushed brass active bar.
+	var sl_bg: StyleBoxFlat = _make_box(COL_SLATE_PRESSED, COL_BRASS_DARK, 1, 4, 4, 4)
+	sl_bg.content_margin_top = 4.0
+	sl_bg.content_margin_bottom = 4.0
+	var sl_fill: StyleBoxFlat = _make_box(COL_BRASS, COL_BRASS_BRIGHT, 1, 4, 4, 4)
+	sl_fill.content_margin_top = 4.0
+	sl_fill.content_margin_bottom = 4.0
+	var sl_hl: StyleBoxFlat = _make_box(COL_BRASS_BRIGHT, COL_PARCHMENT, 1, 4, 4, 4)
+	sl_hl.content_margin_top = 4.0
+	sl_hl.content_margin_bottom = 4.0
+	theme.set_stylebox("slider", "HSlider", sl_bg)
+	theme.set_stylebox("grabber_area", "HSlider", sl_fill)
+	theme.set_stylebox("grabber_area_highlight", "HSlider", sl_hl)
+
 	# TooltipPanel fallback in War-Room palette.
 	theme.set_stylebox("panel", "TooltipPanel", _make_box(COL_SLATE_DEEP, COL_BRASS, 1, 4, 8, 6))
 	theme.set_color("font_color", "TooltipLabel", COL_PARCHMENT)

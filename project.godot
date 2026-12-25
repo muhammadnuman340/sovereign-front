@@ -12,12 +12,14 @@ config_version=5
 
 config/name="Sovereign Front"
 config/description="Mobile-first 2D turn-based grand strategy engine built with Godot 4."
-run/main_scene="res://scenes/Main.tscn"
+run/main_scene="res://scenes/TitleScreen.tscn"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 
 [autoload]
 
 EventBus="*res://scripts/autoload/event_bus.gd"
+GameSession="*res://scripts/autoload/game_session.gd"
+AudioManager="*res://scripts/autoload/audio_manager.gd"
 
 [display]
 

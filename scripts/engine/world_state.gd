@@ -56,6 +56,7 @@ var fog_of_war_enabled: bool = true
 var visible_provinces: Dictionary = {}
 var pending_peace_offers: Array[Dictionary] = []
 var history_snapshots: Array[Dictionary] = []
+var peace_treaties_signed: int = 0
 
 
 func allocate_uid(prefix: String) -> String:
@@ -588,16 +589,19 @@ func to_dict() -> Dictionary:
 	for key: Variant in armies.keys():
 		var army: ArmyData = armies[key] as ArmyData
 		armies_arr.append(army.to_dict())
+	armies_arr.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return String(a.get("id", "")) < String(b.get("id", "")))
 
 	var fleets_arr: Array[Dictionary] = []
 	for key: Variant in fleets.keys():
 		var fleet: FleetData = fleets[key] as FleetData
 		fleets_arr.append(fleet.to_dict())
+	fleets_arr.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return String(a.get("id", "")) < String(b.get("id", "")))
 
 	var wings_arr: Array[Dictionary] = []
 	for key: Variant in air_wings.keys():
 		var wing: AirWingData = air_wings[key] as AirWingData
 		wings_arr.append(wing.to_dict())
+	wings_arr.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return String(a.get("id", "")) < String(b.get("id", "")))
 
 	var orders_arr: Array[Dictionary] = []
 	for o: OrderData in pending_orders:
@@ -636,6 +640,7 @@ func to_dict() -> Dictionary:
 		"visible_provinces": visible_provinces.duplicate(true),
 		"pending_peace_offers": pending_peace_offers.duplicate(true),
 		"history_snapshots": history_snapshots.duplicate(true),
+		"peace_treaties_signed": peace_treaties_signed,
 	}
 
 
@@ -769,7 +774,14 @@ static func from_dict(data: Dictionary) -> WorldState:
 
 	var raw_dip: Variant = data.get("diplomacy", {})
 	if raw_dip is Dictionary:
-		world.diplomacy = (raw_dip as Dictionary).duplicate(true)
+		var src_dip: Dictionary = raw_dip as Dictionary
+		for dk: Variant in src_dip.keys():
+			if src_dip[dk] is Dictionary:
+				var rec: Dictionary = (src_dip[dk] as Dictionary).duplicate(true)
+				rec["relations"] = int(rec.get("relations", 0))
+				rec["truce_until_turn"] = int(rec.get("truce_until_turn", 0))
+				rec["war_start_turn"] = int(rec.get("war_start_turn", 0))
+				world.diplomacy[String(dk)] = rec
 
 	var raw_te: Variant = data.get("triggered_events", [])
 	if raw_te is Array:
@@ -796,12 +808,29 @@ static func from_dict(data: Dictionary) -> WorldState:
 	if raw_ppo is Array:
 		for item: Variant in (raw_ppo as Array):
 			if item is Dictionary:
-				world.pending_peace_offers.append((item as Dictionary).duplicate(true))
+				var po: Dictionary = (item as Dictionary).duplicate(true)
+				po["turn"] = int(po.get("turn", 1))
+				po["ai_war_score"] = int(po.get("ai_war_score", 0))
+				po["player_war_score"] = int(po.get("player_war_score", 0))
+				world.pending_peace_offers.append(po)
 
 	var raw_hs: Variant = data.get("history_snapshots", [])
 	if raw_hs is Array:
 		for item: Variant in (raw_hs as Array):
 			if item is Dictionary:
-				world.history_snapshots.append((item as Dictionary).duplicate(true))
+				var snap: Dictionary = (item as Dictionary).duplicate(true)
+				snap["turn"] = int(snap.get("turn", 1))
+				var raw_ns: Variant = snap.get("nations", {})
+				if raw_ns is Dictionary:
+					var ns: Dictionary = raw_ns as Dictionary
+					for n_key: Variant in ns.keys():
+						if ns[n_key] is Dictionary:
+							var n_entry: Dictionary = ns[n_key] as Dictionary
+							n_entry["provinces"] = int(n_entry.get("provinces", 0))
+							n_entry["army_strength"] = int(n_entry.get("army_strength", 0))
+							n_entry["treasury"] = int(n_entry.get("treasury", 0))
+							n_entry["techs"] = int(n_entry.get("techs", 0))
+				world.history_snapshots.append(snap)
 
+	world.peace_treaties_signed = int(data.get("peace_treaties_signed", 0))
 	return world

@@ -1,0 +1,135 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/scenario_editor.gd" id="1_editor"]
+[ext_resource type="PackedScene" path="res://scenes/WorldMap.tscn" id="2_map"]
+[ext_resource type="Theme" path="res://themes/war_room_theme.tres" id="3_theme"]
+[ext_resource type="Script" path="res://scripts/ui/safe_area_margin.gd" id="4_safe"]
+
+[node name="ScenarioEditor" type="Node"]
+script = ExtResource("1_editor")
+
+[node name="WorldMap" parent="." instance=ExtResource("2_map")]
+editor_mode = true
+
+[node name="UI" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="SafeArea" type="MarginContainer" parent="UI"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("3_theme")
+script = ExtResource("4_safe")
+base_margin_px = 12
+
+[node name="Root" type="VBoxContainer" parent="UI/SafeArea"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="TopBar" type="PanelContainer" parent="UI/SafeArea/Root"]
+layout_mode = 2
+
+[node name="Row" type="HBoxContainer" parent="UI/SafeArea/Root/TopBar"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Header" type="Label" parent="UI/SafeArea/Root/TopBar/Row"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.89, 0.773, 0.494, 1)
+theme_override_font_size = 16
+text = "SCENARIO EDITOR"
+
+[node name="TitleEdit" type="LineEdit" parent="UI/SafeArea/Root/TopBar/Row"]
+custom_minimum_size = Vector2(200, 48)
+layout_mode = 2
+text = "Custom Warfront"
+placeholder_text = "Scenario Title"
+
+[node name="SlugEdit" type="LineEdit" parent="UI/SafeArea/Root/TopBar/Row"]
+custom_minimum_size = Vector2(180, 48)
+layout_mode = 2
+text = "custom_warfront"
+placeholder_text = "mod_slug"
+
+[node name="Spacer" type="Control" parent="UI/SafeArea/Root/TopBar/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ModeBtn" type="Button" parent="UI/SafeArea/Root/TopBar/Row"]
+custom_minimum_size = Vector2(132, 48)
+layout_mode = 2
+text = "Mode: PAINT"
+
+[node name="ExportBtn" type="Button" parent="UI/SafeArea/Root/TopBar/Row"]
+custom_minimum_size = Vector2(160, 48)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.85, 0.56, 1)
+text = "Validate & Export"
+
+[node name="BackBtn" type="Button" parent="UI/SafeArea/Root/TopBar/Row"]
+custom_minimum_size = Vector2(110, 48)
+layout_mode = 2
+text = "Title Menu"
+
+[node name="MidRow" type="HBoxContainer" parent="UI/SafeArea/Root"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="Dock" type="PanelContainer" parent="UI/SafeArea/Root/MidRow"]
+custom_minimum_size = Vector2(340, 0)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBox" type="VBoxContainer" parent="UI/SafeArea/Root/MidRow/Dock"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Tabs" type="HBoxContainer" parent="UI/SafeArea/Root/MidRow/Dock/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="PaintTab" type="Button" parent="UI/SafeArea/Root/MidRow/Dock/VBox/Tabs"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Paint"
+
+[node name="NationTab" type="Button" parent="UI/SafeArea/Root/MidRow/Dock/VBox/Tabs"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Nations"
+
+[node name="DiploTab" type="Button" parent="UI/SafeArea/Root/MidRow/Dock/VBox/Tabs"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Diplo & Army"
+
+[node name="Scroll" type="ScrollContainer" parent="UI/SafeArea/Root/MidRow/Dock/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Body" type="VBoxContainer" parent="UI/SafeArea/Root/MidRow/Dock/VBox/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="MapSpacer" type="Control" parent="UI/SafeArea/Root/MidRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="StatusBar" type="PanelContainer" parent="UI/SafeArea/Root"]
+layout_mode = 2
+
+[node name="StatusLabel" type="Label" parent="UI/SafeArea/Root/StatusBar"]
+layout_mode = 2
+theme_override_font_size = 12
+text = "Ready."

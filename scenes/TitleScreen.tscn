@@ -1,0 +1,221 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/title_screen.gd" id="1_title"]
+[ext_resource type="PackedScene" path="res://scenes/WorldMap.tscn" id="2_map"]
+[ext_resource type="Theme" path="res://themes/war_room_theme.tres" id="3_theme"]
+[ext_resource type="Script" path="res://scripts/ui/safe_area_margin.gd" id="4_safe"]
+[ext_resource type="PackedScene" path="res://scenes/ui/SaveLoadModal.tscn" id="5_saveload"]
+[ext_resource type="PackedScene" path="res://scenes/ui/SettingsModal.tscn" id="6_settings"]
+
+[node name="TitleScreen" type="Node"]
+script = ExtResource("1_title")
+
+[node name="WorldMap" parent="." instance=ExtResource("2_map")]
+attract_mode = true
+
+[node name="BackdropLayer" type="CanvasLayer" parent="."]
+layer = 5
+
+[node name="Vignette" type="ColorRect" parent="BackdropLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.04, 0.06, 0.09, 0.50)
+
+[node name="UI" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="SafeArea" type="MarginContainer" parent="UI"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("3_theme")
+script = ExtResource("4_safe")
+base_margin_px = 24
+
+[node name="MainRow" type="HBoxContainer" parent="UI/SafeArea"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 24
+
+[node name="MenuCard" type="PanelContainer" parent="UI/SafeArea/MainRow"]
+custom_minimum_size = Vector2(390, 0)
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="VBox" type="VBoxContainer" parent="UI/SafeArea/MainRow/MenuCard"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Brand" type="Label" parent="UI/SafeArea/MainRow/MenuCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.82, 0.50, 1)
+theme_override_font_size = 30
+text = "SOVEREIGN FRONT"
+
+[node name="SubBrand" type="Label" parent="UI/SafeArea/MainRow/MenuCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.79, 0.84, 0.92)
+theme_override_font_size = 12
+text = "GRAND STRATEGY ENGINE  |  WAR-ROOM EDITION v1.0"
+
+[node name="Sep1" type="HSeparator" parent="UI/SafeArea/MainRow/MenuCard/VBox"]
+layout_mode = 2
+
+[node name="ContinueBtn" type="Button" parent="UI/SafeArea/MainRow/MenuCard/VBox"]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.85, 0.56, 1)
+text = "Continue Campaign"
+
+[node name="ContinueSub" type="Label" parent="UI/SafeArea/MainRow/MenuCard/VBox"]
+layout_mode = 2
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.65, 0.71, 0.79, 1)
+theme_override_font_size = 11
+text = "No saved campaign found"
+
+[node name="NewCampaignBtn" type="Button" parent="UI/SafeArea/MainRow/MenuCard/VBox"]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+text = "New Campaign"
+
+[node name="EditorBtn" type="Button" parent="UI/SafeArea/MainRow/MenuCard/VBox"]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+text = "Scenario Editor"
+
+[node name="LoadBtn" type="Button" parent="UI/SafeArea/MainRow/MenuCard/VBox"]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+text = "Load Campaign"
+
+[node name="SettingsBtn" type="Button" parent="UI/SafeArea/MainRow/MenuCard/VBox"]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+text = "Settings"
+
+[node name="WarningLabel" type="Label" parent="UI/SafeArea/MainRow/MenuCard/VBox"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.62, 0.36, 1)
+theme_override_font_size = 11
+autowrap_mode = 3
+text = ""
+
+[node name="SetupPanel" type="PanelContainer" parent="UI/SafeArea/MainRow"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="VBox" type="VBoxContainer" parent="UI/SafeArea/MainRow/SetupPanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Header" type="Label" parent="UI/SafeArea/MainRow/SetupPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.89, 0.773, 0.494, 1)
+theme_override_font_size = 20
+text = "NEW CAMPAIGN SETUP"
+
+[node name="ScenarioRow" type="HBoxContainer" parent="UI/SafeArea/MainRow/SetupPanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Caption" type="Label" parent="UI/SafeArea/MainRow/SetupPanel/VBox/ScenarioRow"]
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+text = "Scenario / Mod"
+
+[node name="ScenarioOption" type="OptionButton" parent="UI/SafeArea/MainRow/SetupPanel/VBox/ScenarioRow"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="NationCaption" type="Label" parent="UI/SafeArea/MainRow/SetupPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.773, 0.627, 0.349, 1)
+theme_override_font_size = 12
+text = "SELECT PLAYABLE NATION"
+
+[node name="NationScroll" type="ScrollContainer" parent="UI/SafeArea/MainRow/SetupPanel/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="NationList" type="VBoxContainer" parent="UI/SafeArea/MainRow/SetupPanel/VBox/NationScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="Sep2" type="HSeparator" parent="UI/SafeArea/MainRow/SetupPanel/VBox"]
+layout_mode = 2
+
+[node name="DiffRow" type="HBoxContainer" parent="UI/SafeArea/MainRow/SetupPanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Caption" type="Label" parent="UI/SafeArea/MainRow/SetupPanel/VBox/DiffRow"]
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+text = "AI Difficulty"
+
+[node name="CasualBtn" type="Button" parent="UI/SafeArea/MainRow/SetupPanel/VBox/DiffRow"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Casual"
+
+[node name="BalancedBtn" type="Button" parent="UI/SafeArea/MainRow/SetupPanel/VBox/DiffRow"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Balanced"
+
+[node name="GrandmasterBtn" type="Button" parent="UI/SafeArea/MainRow/SetupPanel/VBox/DiffRow"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Grandmaster"
+
+[node name="OptionsRow" type="HBoxContainer" parent="UI/SafeArea/MainRow/SetupPanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="FogBtn" type="Button" parent="UI/SafeArea/MainRow/SetupPanel/VBox/OptionsRow"]
+custom_minimum_size = Vector2(200, 48)
+layout_mode = 2
+text = "Fog of War: ON"
+
+[node name="Fill" type="Control" parent="UI/SafeArea/MainRow/SetupPanel/VBox/OptionsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="StartBtn" type="Button" parent="UI/SafeArea/MainRow/SetupPanel/VBox"]
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.85, 0.56, 1)
+text = "START CAMPAIGN"
+
+[node name="ModalsLayer" type="CanvasLayer" parent="."]
+layer = 20
+
+[node name="ModalRoot" type="Control" parent="ModalsLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("3_theme")
+
+[node name="SaveLoadModal" parent="ModalsLayer/ModalRoot" instance=ExtResource("5_saveload")]
+
+[node name="SettingsModal" parent="ModalsLayer/ModalRoot" instance=ExtResource("6_settings")]
