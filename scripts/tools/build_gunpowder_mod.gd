@@ -304,7 +304,23 @@ func _init() -> void:
 			target_u["display_name"] = String(ov["display_name"])
 			target_u["short_label"] = String(ov["short_label"])
 
-	# Build mod data/events.json with 10 historical Ottoman, Mughal, Safavid & Indian Ocean events.
+	# Build mod data/tech_tree.json preserving exact 4x4 structure, prereqs, costs & modifier math.
+	var default_tech: Dictionary = DataLoader.load_json_dict("res://data/tech_tree.json")
+	if default_tech.is_empty():
+		push_error("build_gunpowder_mod: Failed reading res://data/tech_tree.json.")
+		quit(1)
+		return
+	var mod_tech_doc: Dictionary = _build_gunpowder_tech_tree(default_tech)
+
+	# Build mod data/policies.json preserving exact 4 ideologies & 6 policy slots & modifier math.
+	var default_policies: Dictionary = DataLoader.load_json_dict("res://data/policies.json")
+	if default_policies.is_empty():
+		push_error("build_gunpowder_mod: Failed reading res://data/policies.json.")
+		quit(1)
+		return
+	var mod_policies_doc: Dictionary = _build_gunpowder_policies(default_policies)
+
+	# Build mod data/events.json with 15 historical Ottoman, Mughal, Safavid, Deccan & Indian Ocean events.
 	var events_doc: Dictionary = {
 		"schema_version": "1.0.0",
 		"events": _build_historical_events(),
@@ -317,6 +333,8 @@ func _init() -> void:
 		_write_json("%s/scenario.json" % out_root, scenario_doc)
 		_write_json("%s/provinces.json" % out_root, mod_provs_doc)
 		_write_json("%s/units.json" % data_dir, mod_units_doc)
+		_write_json("%s/tech_tree.json" % data_dir, mod_tech_doc)
+		_write_json("%s/policies.json" % data_dir, mod_policies_doc)
 		_write_json("%s/events.json" % data_dir, events_doc)
 		print("[OK] Wrote Gunpowder Empires: 1526 files to %s" % out_root)
 
@@ -507,7 +525,253 @@ func _build_historical_events() -> Array[Dictionary]:
 				}
 			]
 		},
+		{
+			"id": "echoes_of_chaldiran",
+			"title": "Echoes of Chaldiran",
+			"description": "Veterans of the eastern Anatolian plateau debate how to answer rival field batteries — expand chained matchlock-wagon formations or invest in superior bronze metallurgy.",
+			"triggers": {"min_turn": 3, "at_war": true, "random_chance": 0.55, "once_per_campaign": true},
+			"choices": [
+				{
+					"label": "Raise a Frontline Bombard Corps",
+					"flavor": "Deploy fresh siege cannon along the capital muster.",
+					"effects": {"treasury": -85, "spawn_regiment": "artillery", "war_exhaustion": -0.01}
+				},
+				{
+					"label": "Refine Matchlock Volley Doctrine",
+					"flavor": "Study battlefield dispatches to accelerate gunnery tech.",
+					"effects": {"treasury": -40, "research_progress": 24, "stability": 0.03}
+				}
+			]
+		},
+		{
+			"id": "siege_gates_of_vienna",
+			"title": "Siege at the Gates of Vienna",
+			"description": "Autumn rains bog down our heavy siege train before distant bastions. Marshals argue whether to press the storm before winter or withdraw to consolidate our gains.",
+			"triggers": {"min_turn": 5, "at_war": true, "min_provinces": 8, "random_chance": 0.50, "once_per_campaign": true},
+			"choices": [
+				{
+					"label": "Press the Final Assault",
+					"flavor": "Commit reserves and treasury to break the walls.",
+					"effects": {"treasury": -100, "manpower": -2000, "spawn_regiment": "infantry", "war_exhaustion": 0.04}
+				},
+				{
+					"label": "Withdraw & Consolidate Borders",
+					"flavor": "Spare the army from winter attrition and calm the realm.",
+					"effects": {"war_exhaustion": -0.06, "stability": 0.05, "treasury": 40}
+				}
+			]
+		},
+		{
+			"id": "rajput_matrimonial_alliance",
+			"title": "Rajput Matrimonial Alliance",
+			"description": "Highborn regional princes send envoys bearing silk robes and treaty seals, offering either dynastic union or fierce defiance from their hilltop citadels.",
+			"triggers": {"min_turn": 4, "random_chance": 0.50, "once_per_campaign": true},
+			"choices": [
+				{
+					"label": "Seal the Dynastic Pact",
+					"flavor": "Integrate noble cavalry and raise goodwill abroad.",
+					"effects": {"treasury": -55, "manpower": 3800, "stability": 0.06, "relations_delta": 14}
+				},
+				{
+					"label": "Demand Tribute & Subjugation",
+					"flavor": "Seize war taxes and field armored retainers.",
+					"effects": {"treasury": 115, "spawn_regiment": "armor", "relations_delta": -16}
+				}
+			]
+		},
+		{
+			"id": "new_world_silver_inflation",
+			"title": "Silver Inflation from the New World",
+			"description": "Floods of transoceanic silver bullion destabilize market prices, eroding fixed soldier stipends and triggering merchant unrest across our bazaars.",
+			"triggers": {"min_turn": 5, "random_chance": 0.50, "once_per_campaign": true},
+			"choices": [
+				{
+					"label": "Enact Monetary Reform",
+					"flavor": "Re-mint honest silver coinage and modernize tax records.",
+					"effects": {"treasury": -90, "stability": 0.07, "research_progress": 18}
+				},
+				{
+					"label": "Debase Imperial Coinage",
+					"flavor": "Stretch short-term revenues at the cost of public trust.",
+					"effects": {"treasury": 150, "stability": -0.06, "war_exhaustion": 0.02}
+				}
+			]
+		},
+		{
+			"id": "deccan_frontier_crisis",
+			"title": "Crisis of the Deccan Frontier",
+			"description": "Prolonged campaigns in the southern plateau strain noble loyalty and empty regional magazines. Viziers urge either sweeping autonomy grants or ruthless levies.",
+			"triggers": {"min_turn": 6, "min_war_exhaustion": 0.06, "random_chance": 0.55, "once_per_campaign": true},
+			"choices": [
+				{
+					"label": "Grant Provincial Autonomy Charters",
+					"flavor": "Ease frontier unrest and restore exhausted armies.",
+					"effects": {"treasury": -75, "war_exhaustion": -0.08, "stability": 0.06}
+				},
+				{
+					"label": "Enforce Ruthless Frontier Levies",
+					"flavor": "Extract manpower and silver to sustain the march.",
+					"effects": {"treasury": 95, "manpower": 2500, "war_exhaustion": 0.04, "stability": -0.04}
+				}
+			]
+		},
 	]
+
+
+func _build_gunpowder_tech_tree(default_tech: Dictionary) -> Dictionary:
+	var doc: Dictionary = default_tech.duplicate(true)
+	var branch_names: Dictionary = {
+		"military": "Gunpowder & Siegecraft",
+		"industrial": "Imperial Treasury & Statecraft",
+		"naval": "Maritime & Indian Ocean",
+		"aviation": "Scouting & Imperial Intelligence",
+	}
+	var tech_overrides: Dictionary = {
+		"trench_warfare": {
+			"name": "Matchlock Volley Fire",
+			"description": "Rotating ranks of arquebusiers behind earthworks raise defensive entrenchment power.",
+		},
+		"blitzkrieg": {
+			"name": "Tulughma Flanking Cavalry",
+			"description": "Wheel-around heavy cavalry wings shatter static enemy frontlines before reserves rally.",
+		},
+		"combined_arms": {
+			"name": "Orban Bronze Bombards",
+			"description": "Massive cast-bronze siege cannons dismantle high curtain walls and fortified bastions.",
+		},
+		"elite_logistics": {
+			"name": "Kapikulu & Ghulam Logistics",
+			"description": "Centralized palace supply corps and salaried regulars cut standing army upkeep.",
+		},
+		"mechanized_farming": {
+			"name": "Mansabdari Land Cadastre",
+			"description": "Imperial revenue registers and village surveys steadily boost manpower recruitment.",
+		},
+		"heavy_industry": {
+			"name": "Esfahan Silk & Textile Guilds",
+			"description": "State-backed silk looms, dye houses, and artisan bazaars elevate national tax income.",
+		},
+		"war_bonds": {
+			"name": "Wartime Iltizam Levies",
+			"description": "Short-term tax-farming charters unlock surge revenue during protracted imperial wars.",
+		},
+		"efficient_supply": {
+			"name": "Grand Trunk Caravanserais",
+			"description": "Fortified stone waystations and cisterns add +2 supply limit across every province.",
+		},
+		"ironclads": {
+			"name": "Armed War Galleys",
+			"description": "Bow-mounted swivel guns and reinforced oars boost fleet attack and defense power.",
+		},
+		"landing_craft": {
+			"name": "Coastal Landing Barges",
+			"description": "Shallow-draft transport skiffs halve unsupported amphibious landing penalties.",
+		},
+		"naval_blockade": {
+			"name": "Hormuz & Red Sea Blockade",
+			"description": "Cruising squadrons choke an extra 30% tariff tax from blockaded enemy coastal ports.",
+		},
+		"blue_water_navy": {
+			"name": "Imperial Shipyards",
+			"description": "Timber reserves and ropewalk arsenals lower recurring naval fleet upkeep by 20%.",
+		},
+		"recon_planes": {
+			"name": "Akinci & Outrider Scouts",
+			"description": "Fast frontier horsemen extend operational outrider scouting and strike range by 1 hop.",
+		},
+		"dive_bombers": {
+			"name": "Field Rocket & Zamburak Support",
+			"description": "Camel-mounted swivel guns and iron rockets deliver +10% ground support in battle.",
+		},
+		"radar_defense": {
+			"name": "Star Fortifications",
+			"description": "Angled trace italienne bastions blunt enemy support bombardment effectiveness by 35%.",
+		},
+		"air_doctrine": {
+			"name": "Imperial Messenger Network",
+			"description": "Chained horse-relay couriers sharpen outrider superiority combat strength by 20%.",
+		},
+	}
+	for b_v: Variant in (doc.get("branches", []) as Array):
+		if b_v is Dictionary:
+			var bd: Dictionary = b_v as Dictionary
+			var bid: String = String(bd.get("id", ""))
+			if branch_names.has(bid):
+				bd["name"] = String(branch_names[bid])
+	for t_v: Variant in (doc.get("technologies", []) as Array):
+		if t_v is Dictionary:
+			var td: Dictionary = t_v as Dictionary
+			var tid: String = String(td.get("id", ""))
+			if tech_overrides.has(tid):
+				var ov: Dictionary = tech_overrides[tid] as Dictionary
+				td["name"] = String(ov["name"])
+				td["description"] = String(ov["description"])
+	return doc
+
+
+func _build_gunpowder_policies(default_policies: Dictionary) -> Dictionary:
+	var doc: Dictionary = default_policies.duplicate(true)
+	var ideo_overrides: Dictionary = {
+		"empire": {
+			"name": "Gunpowder Empire",
+			"description": "Sublime Porte and Padishah administration fuels deep treasuries and vast manpower reserves.",
+		},
+		"autocracy": {
+			"name": "Royal Sultanate",
+			"description": "Centralized dynastic command trims army upkeep and steadies mobilization under siege.",
+		},
+		"republic": {
+			"name": "Maritime Serenissima",
+			"description": "Merchant councils boost customs revenue, scholarly patronage, and civic stability.",
+		},
+		"coalition": {
+			"name": "Confederate League",
+			"description": "Noble and princely covenants elevate commerce, diplomacy, and mutual alliance ties.",
+		},
+	}
+	var pol_overrides: Dictionary = {
+		"war_tax_relief": {
+			"name": "Millet & Sulh-i-Kul Tolerance",
+			"description": "Religious autonomy and universal peace calm occupied provinces and bolster imperial stability.",
+		},
+		"propaganda_campaign": {
+			"name": "Suleiman's Kanun Tax Reform",
+			"description": "Codified justice and fair assessments ease war exhaustion and stabilize treasury revenue.",
+		},
+		"mass_conscription": {
+			"name": "Devshirme & Mansab Mobilization",
+			"description": "Accelerate imperial manpower recruitment across core provinces at mild domestic strain.",
+		},
+		"martial_law": {
+			"name": "Imperial Garrison Law",
+			"description": "Station salaried janissaries and kotwals in occupied cities to halt partisan unrest.",
+		},
+		"industrial_mobilization": {
+			"name": "Tophane & Karkhana State Workshops",
+			"description": "Expand royal foundries and artisan workshops to boost tax receipts and research speed.",
+		},
+		"diplomatic_corps": {
+			"name": "Envoy of the Three Courts",
+			"description": "Dispatch lettered ambassadors to rival capitals to improve relations and alliance acceptance.",
+		},
+	}
+	var ideos: Dictionary = doc.get("ideologies", {}) as Dictionary
+	for i_key: Variant in ideo_overrides.keys():
+		var ik: String = String(i_key)
+		if ideos.has(ik) and (ideos[ik] is Dictionary):
+			var io: Dictionary = ideo_overrides[ik] as Dictionary
+			var id_dict: Dictionary = ideos[ik] as Dictionary
+			id_dict["name"] = String(io["name"])
+			id_dict["description"] = String(io["description"])
+	for p_v: Variant in (doc.get("policies", []) as Array):
+		if p_v is Dictionary:
+			var pd: Dictionary = p_v as Dictionary
+			var pid: String = String(pd.get("id", ""))
+			if pol_overrides.has(pid):
+				var po: Dictionary = pol_overrides[pid] as Dictionary
+				pd["name"] = String(po["name"])
+				pd["description"] = String(po["description"])
+	return doc
 
 
 func _write_json(path: String, data: Dictionary) -> void:

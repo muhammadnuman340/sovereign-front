@@ -1,0 +1,130 @@
+{
+	"ideologies": {
+		"autocracy": {
+			"description": "Centralized dynastic command trims army upkeep and steadies mobilization under siege.",
+			"id": "autocracy",
+			"modifiers": {
+				"alliance_acceptance": -10.0,
+				"manpower_regen_bonus": 0.1,
+				"upkeep_discount": 0.1,
+				"war_exhaustion_gain_mult": 0.85
+			},
+			"name": "Royal Sultanate"
+		},
+		"coalition": {
+			"description": "Noble and princely covenants elevate commerce, diplomacy, and mutual alliance ties.",
+			"id": "coalition",
+			"modifiers": {
+				"alliance_acceptance": 20.0,
+				"research_bonus": 0.08,
+				"tax_bonus": 0.12,
+				"war_exhaustion_gain_mult": 1.05
+			},
+			"name": "Confederate League"
+		},
+		"empire": {
+			"description": "Sublime Porte and Padishah administration fuels deep treasuries and vast manpower reserves.",
+			"id": "empire",
+			"modifiers": {
+				"alliance_acceptance": 0.0,
+				"manpower_regen_bonus": 0.12,
+				"tax_bonus": 0.08,
+				"upkeep_discount": 0.05
+			},
+			"name": "Gunpowder Empire"
+		},
+		"republic": {
+			"description": "Merchant councils boost customs revenue, scholarly patronage, and civic stability.",
+			"id": "republic",
+			"modifiers": {
+				"alliance_acceptance": 10.0,
+				"research_bonus": 0.12,
+				"stability_per_turn": 0.01,
+				"tax_bonus": 0.1
+			},
+			"name": "Maritime Serenissima"
+		}
+	},
+	"policies": [
+		{
+			"cooldown_turns": 8.0,
+			"cost_stability": 0.0,
+			"cost_treasury": 55.0,
+			"description": "Codified justice and fair assessments ease war exhaustion and stabilize treasury revenue.",
+			"duration_turns": 6.0,
+			"id": "propaganda_campaign",
+			"modifiers": {
+				"stability_per_turn": 0.015,
+				"war_exhaustion_per_turn": -0.04
+			},
+			"name": "Suleiman's Kanun Tax Reform"
+		},
+		{
+			"cooldown_turns": 8.0,
+			"cost_stability": 0.0,
+			"cost_treasury": 40.0,
+			"description": "Religious autonomy and universal peace calm occupied provinces and bolster imperial stability.",
+			"duration_turns": 5.0,
+			"id": "war_tax_relief",
+			"modifiers": {
+				"stability_per_turn": 0.03,
+				"tax_bonus": -0.1,
+				"unrest_per_turn": -0.08
+			},
+			"name": "Millet & Sulh-i-Kul Tolerance"
+		},
+		{
+			"cooldown_turns": 10.0,
+			"cost_stability": 0.06,
+			"cost_treasury": 50.0,
+			"description": "Accelerate imperial manpower recruitment across core provinces at mild domestic strain.",
+			"duration_turns": 6.0,
+			"id": "mass_conscription",
+			"modifiers": {
+				"manpower_regen_bonus": 0.4,
+				"war_exhaustion_per_turn": 0.02
+			},
+			"name": "Devshirme & Mansab Mobilization"
+		},
+		{
+			"cooldown_turns": 9.0,
+			"cost_stability": 0.04,
+			"cost_treasury": 65.0,
+			"description": "Station salaried janissaries and kotwals in occupied cities to halt partisan unrest.",
+			"duration_turns": 6.0,
+			"id": "martial_law",
+			"modifiers": {
+				"prevent_partisans": 1.0,
+				"unrest_per_turn": -0.12
+			},
+			"name": "Imperial Garrison Law"
+		},
+		{
+			"cooldown_turns": 10.0,
+			"cost_stability": 0.05,
+			"cost_treasury": 75.0,
+			"description": "Expand royal foundries and artisan workshops to boost tax receipts and research speed.",
+			"duration_turns": 6.0,
+			"id": "industrial_mobilization",
+			"modifiers": {
+				"research_bonus": 0.25,
+				"tax_bonus": 0.2
+			},
+			"name": "Tophane & Karkhana State Workshops"
+		},
+		{
+			"cooldown_turns": 8.0,
+			"cost_stability": 0.0,
+			"cost_treasury": 45.0,
+			"description": "Dispatch lettered ambassadors to rival capitals to improve relations and alliance acceptance.",
+			"duration_turns": 6.0,
+			"id": "diplomatic_corps",
+			"modifiers": {
+				"alliance_acceptance": 15.0,
+				"relations_per_turn": 3.0
+			},
+			"name": "Envoy of the Three Courts"
+		}
+	],
+	"schema_version": "1.0.0"
+}

@@ -14,7 +14,7 @@ var _world: WorldState = null
 var _node_positions: Dictionary = {}
 
 const NODE_W: float = 216.0
-const NODE_H: float = 116.0
+const NODE_H: float = 124.0
 const COL_GAP: float = 46.0
 const ROW_GAP: float = 18.0
 const LEFT_LABEL_W: float = 156.0
@@ -93,12 +93,14 @@ func _rebuild_graph(nat: NationData) -> void:
 		var ry: float = TOP_PAD + float(i) * (NODE_H + ROW_GAP)
 		var blbl: Label = Label.new()
 		blbl.text = String(b_dict.get("name", bid)).to_upper()
-		blbl.position = Vector2(12.0, ry + 30.0)
-		blbl.size = Vector2(LEFT_LABEL_W - 18.0, 36.0)
 		blbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		blbl.add_theme_font_size_override("font_size", 12)
+		blbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		blbl.add_theme_font_size_override("font_size", 11)
 		blbl.add_theme_color_override("font_color", Color(0.89, 0.77, 0.49, 1.0))
+		blbl.custom_minimum_size = Vector2(LEFT_LABEL_W - 24.0, 64.0)
 		_nodes_layer.add_child(blbl)
+		blbl.position = Vector2(12.0, ry + (NODE_H - 72.0) * 0.5)
+		blbl.size = Vector2(LEFT_LABEL_W - 24.0, 72.0)
 
 	var total_w: float = LEFT_LABEL_W + 4.0 * NODE_W + 3.0 * COL_GAP + 28.0
 	var total_h: float = TOP_PAD * 2.0 + float(maxi(4, branches.size())) * (NODE_H + ROW_GAP)
@@ -184,7 +186,8 @@ func _make_tech_card(nat: NationData, t_dict: Dictionary, state: String) -> Pane
 
 	var title: Label = Label.new()
 	title.text = "T%d  %s" % [int(t_dict.get("tier", 1)), t_name]
-	title.add_theme_font_size_override("font_size", 12)
+	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	title.add_theme_font_size_override("font_size", 11)
 	title.add_theme_color_override("font_color", Color(0.94, 0.90, 0.80, 1.0) if state != "locked" else Color(0.55, 0.58, 0.63, 1.0))
 	vb.add_child(title)
 

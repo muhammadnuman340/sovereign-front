@@ -308,6 +308,163 @@
 				"once_per_campaign": true,
 				"random_chance": 0.6
 			}
+		},
+		{
+			"choices": [
+				{
+					"effects": {
+						"spawn_regiment": "artillery",
+						"treasury": -85,
+						"war_exhaustion": -0.01
+					},
+					"flavor": "Deploy fresh siege cannon along the capital muster.",
+					"label": "Raise a Frontline Bombard Corps"
+				},
+				{
+					"effects": {
+						"research_progress": 24,
+						"stability": 0.03,
+						"treasury": -40
+					},
+					"flavor": "Study battlefield dispatches to accelerate gunnery tech.",
+					"label": "Refine Matchlock Volley Doctrine"
+				}
+			],
+			"description": "Veterans of the eastern Anatolian plateau debate how to answer rival field batteries — expand chained matchlock-wagon formations or invest in superior bronze metallurgy.",
+			"id": "echoes_of_chaldiran",
+			"title": "Echoes of Chaldiran",
+			"triggers": {
+				"at_war": true,
+				"min_turn": 3,
+				"once_per_campaign": true,
+				"random_chance": 0.55
+			}
+		},
+		{
+			"choices": [
+				{
+					"effects": {
+						"manpower": -2000,
+						"spawn_regiment": "infantry",
+						"treasury": -100,
+						"war_exhaustion": 0.04
+					},
+					"flavor": "Commit reserves and treasury to break the walls.",
+					"label": "Press the Final Assault"
+				},
+				{
+					"effects": {
+						"stability": 0.05,
+						"treasury": 40,
+						"war_exhaustion": -0.06
+					},
+					"flavor": "Spare the army from winter attrition and calm the realm.",
+					"label": "Withdraw & Consolidate Borders"
+				}
+			],
+			"description": "Autumn rains bog down our heavy siege train before distant bastions. Marshals argue whether to press the storm before winter or withdraw to consolidate our gains.",
+			"id": "siege_gates_of_vienna",
+			"title": "Siege at the Gates of Vienna",
+			"triggers": {
+				"at_war": true,
+				"min_provinces": 8,
+				"min_turn": 5,
+				"once_per_campaign": true,
+				"random_chance": 0.5
+			}
+		},
+		{
+			"choices": [
+				{
+					"effects": {
+						"manpower": 3800,
+						"relations_delta": 14,
+						"stability": 0.06,
+						"treasury": -55
+					},
+					"flavor": "Integrate noble cavalry and raise goodwill abroad.",
+					"label": "Seal the Dynastic Pact"
+				},
+				{
+					"effects": {
+						"relations_delta": -16,
+						"spawn_regiment": "armor",
+						"treasury": 115
+					},
+					"flavor": "Seize war taxes and field armored retainers.",
+					"label": "Demand Tribute & Subjugation"
+				}
+			],
+			"description": "Highborn regional princes send envoys bearing silk robes and treaty seals, offering either dynastic union or fierce defiance from their hilltop citadels.",
+			"id": "rajput_matrimonial_alliance",
+			"title": "Rajput Matrimonial Alliance",
+			"triggers": {
+				"min_turn": 4,
+				"once_per_campaign": true,
+				"random_chance": 0.5
+			}
+		},
+		{
+			"choices": [
+				{
+					"effects": {
+						"research_progress": 18,
+						"stability": 0.07,
+						"treasury": -90
+					},
+					"flavor": "Re-mint honest silver coinage and modernize tax records.",
+					"label": "Enact Monetary Reform"
+				},
+				{
+					"effects": {
+						"stability": -0.06,
+						"treasury": 150,
+						"war_exhaustion": 0.02
+					},
+					"flavor": "Stretch short-term revenues at the cost of public trust.",
+					"label": "Debase Imperial Coinage"
+				}
+			],
+			"description": "Floods of transoceanic silver bullion destabilize market prices, eroding fixed soldier stipends and triggering merchant unrest across our bazaars.",
+			"id": "new_world_silver_inflation",
+			"title": "Silver Inflation from the New World",
+			"triggers": {
+				"min_turn": 5,
+				"once_per_campaign": true,
+				"random_chance": 0.5
+			}
+		},
+		{
+			"choices": [
+				{
+					"effects": {
+						"stability": 0.06,
+						"treasury": -75,
+						"war_exhaustion": -0.08
+					},
+					"flavor": "Ease frontier unrest and restore exhausted armies.",
+					"label": "Grant Provincial Autonomy Charters"
+				},
+				{
+					"effects": {
+						"manpower": 2500,
+						"stability": -0.04,
+						"treasury": 95,
+						"war_exhaustion": 0.04
+					},
+					"flavor": "Extract manpower and silver to sustain the march.",
+					"label": "Enforce Ruthless Frontier Levies"
+				}
+			],
+			"description": "Prolonged campaigns in the southern plateau strain noble loyalty and empty regional magazines. Viziers urge either sweeping autonomy grants or ruthless levies.",
+			"id": "deccan_frontier_crisis",
+			"title": "Crisis of the Deccan Frontier",
+			"triggers": {
+				"min_turn": 6,
+				"min_war_exhaustion": 0.06,
+				"once_per_campaign": true,
+				"random_chance": 0.55
+			}
 		}
 	],
 	"schema_version": "1.0.0"

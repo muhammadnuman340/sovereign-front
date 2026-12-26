@@ -1,0 +1,239 @@
+{
+	"branches": [
+		{
+			"id": "military",
+			"name": "Gunpowder & Siegecraft"
+		},
+		{
+			"id": "industrial",
+			"name": "Imperial Treasury & Statecraft"
+		},
+		{
+			"id": "naval",
+			"name": "Maritime & Indian Ocean"
+		},
+		{
+			"id": "aviation",
+			"name": "Scouting & Imperial Intelligence"
+		}
+	],
+	"schema_version": "1.0.0",
+	"technologies": [
+		{
+			"branch": "military",
+			"cost_rp": 30.0,
+			"description": "Rotating ranks of arquebusiers behind earthworks raise defensive entrenchment power.",
+			"id": "trench_warfare",
+			"modifiers": {
+				"max_entrench_bonus": 0.1
+			},
+			"name": "Matchlock Volley Fire",
+			"prereqs": [],
+			"tier": 1.0
+		},
+		{
+			"branch": "military",
+			"cost_rp": 45.0,
+			"description": "Wheel-around heavy cavalry wings shatter static enemy frontlines before reserves rally.",
+			"id": "blitzkrieg",
+			"modifiers": {
+				"armor_breakthrough_bonus": 0.2
+			},
+			"name": "Tulughma Flanking Cavalry",
+			"prereqs": [
+				"trench_warfare"
+			],
+			"tier": 2.0
+		},
+		{
+			"branch": "military",
+			"cost_rp": 65.0,
+			"description": "Massive cast-bronze siege cannons dismantle high curtain walls and fortified bastions.",
+			"id": "combined_arms",
+			"modifiers": {
+				"artillery_fort_damage_bonus": 0.25
+			},
+			"name": "Orban Bronze Bombards",
+			"prereqs": [
+				"blitzkrieg"
+			],
+			"tier": 3.0
+		},
+		{
+			"branch": "military",
+			"cost_rp": 85.0,
+			"description": "Centralized palace supply corps and salaried regulars cut standing army upkeep.",
+			"id": "elite_logistics",
+			"modifiers": {
+				"upkeep_discount": 0.15
+			},
+			"name": "Kapikulu & Ghulam Logistics",
+			"prereqs": [
+				"combined_arms"
+			],
+			"tier": 4.0
+		},
+		{
+			"branch": "industrial",
+			"cost_rp": 30.0,
+			"description": "Imperial revenue registers and village surveys steadily boost manpower recruitment.",
+			"id": "mechanized_farming",
+			"modifiers": {
+				"manpower_regen_bonus": 0.2
+			},
+			"name": "Mansabdari Land Cadastre",
+			"prereqs": [],
+			"tier": 1.0
+		},
+		{
+			"branch": "industrial",
+			"cost_rp": 45.0,
+			"description": "State-backed silk looms, dye houses, and artisan bazaars elevate national tax income.",
+			"id": "heavy_industry",
+			"modifiers": {
+				"tax_bonus": 0.2
+			},
+			"name": "Esfahan Silk & Textile Guilds",
+			"prereqs": [
+				"mechanized_farming"
+			],
+			"tier": 2.0
+		},
+		{
+			"branch": "industrial",
+			"cost_rp": 65.0,
+			"description": "Short-term tax-farming charters unlock surge revenue during protracted imperial wars.",
+			"id": "war_bonds",
+			"modifiers": {
+				"wartime_tax_bonus": 0.25
+			},
+			"name": "Wartime Iltizam Levies",
+			"prereqs": [
+				"heavy_industry"
+			],
+			"tier": 3.0
+		},
+		{
+			"branch": "industrial",
+			"cost_rp": 85.0,
+			"description": "Fortified stone waystations and cisterns add +2 supply limit across every province.",
+			"id": "efficient_supply",
+			"modifiers": {
+				"supply_limit_bonus": 2.0
+			},
+			"name": "Grand Trunk Caravanserais",
+			"prereqs": [
+				"war_bonds"
+			],
+			"tier": 4.0
+		},
+		{
+			"branch": "naval",
+			"cost_rp": 30.0,
+			"description": "Bow-mounted swivel guns and reinforced oars boost fleet attack and defense power.",
+			"id": "ironclads",
+			"modifiers": {
+				"fleet_power_bonus": 0.2
+			},
+			"name": "Armed War Galleys",
+			"prereqs": [],
+			"tier": 1.0
+		},
+		{
+			"branch": "naval",
+			"cost_rp": 45.0,
+			"description": "Shallow-draft transport skiffs halve unsupported amphibious landing penalties.",
+			"id": "landing_craft",
+			"modifiers": {
+				"amphibious_penalty_scale": 0.5
+			},
+			"name": "Coastal Landing Barges",
+			"prereqs": [
+				"ironclads"
+			],
+			"tier": 2.0
+		},
+		{
+			"branch": "naval",
+			"cost_rp": 65.0,
+			"description": "Cruising squadrons choke an extra 30% tariff tax from blockaded enemy coastal ports.",
+			"id": "naval_blockade",
+			"modifiers": {
+				"blockade_tax_penalty_bonus": 0.3
+			},
+			"name": "Hormuz & Red Sea Blockade",
+			"prereqs": [
+				"landing_craft"
+			],
+			"tier": 3.0
+		},
+		{
+			"branch": "naval",
+			"cost_rp": 85.0,
+			"description": "Timber reserves and ropewalk arsenals lower recurring naval fleet upkeep by 20%.",
+			"id": "blue_water_navy",
+			"modifiers": {
+				"fleet_upkeep_discount": 0.2
+			},
+			"name": "Imperial Shipyards",
+			"prereqs": [
+				"naval_blockade"
+			],
+			"tier": 4.0
+		},
+		{
+			"branch": "aviation",
+			"cost_rp": 30.0,
+			"description": "Fast frontier horsemen extend operational outrider scouting and strike range by 1 hop.",
+			"id": "recon_planes",
+			"modifiers": {
+				"air_range_bonus": 1.0
+			},
+			"name": "Akinci & Outrider Scouts",
+			"prereqs": [],
+			"tier": 1.0
+		},
+		{
+			"branch": "aviation",
+			"cost_rp": 45.0,
+			"description": "Camel-mounted swivel guns and iron rockets deliver +10% ground support in battle.",
+			"id": "dive_bombers",
+			"modifiers": {
+				"ground_support_bonus": 0.1
+			},
+			"name": "Field Rocket & Zamburak Support",
+			"prereqs": [
+				"recon_planes"
+			],
+			"tier": 2.0
+		},
+		{
+			"branch": "aviation",
+			"cost_rp": 65.0,
+			"description": "Angled trace italienne bastions blunt enemy support bombardment effectiveness by 35%.",
+			"id": "radar_defense",
+			"modifiers": {
+				"enemy_air_support_reduction": 0.35
+			},
+			"name": "Star Fortifications",
+			"prereqs": [
+				"dive_bombers"
+			],
+			"tier": 3.0
+		},
+		{
+			"branch": "aviation",
+			"cost_rp": 85.0,
+			"description": "Chained horse-relay couriers sharpen outrider superiority combat strength by 20%.",
+			"id": "air_doctrine",
+			"modifiers": {
+				"air_superiority_bonus": 0.2
+			},
+			"name": "Imperial Messenger Network",
+			"prereqs": [
+				"radar_defense"
+			],
+			"tier": 4.0
+		}
+	]
+}

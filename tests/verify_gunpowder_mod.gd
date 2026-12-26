@@ -29,12 +29,64 @@ const VALID_FLAG_PATTERNS: Array[String] = [
 ]
 
 
+const EXPECTED_BRANCHES: Dictionary = {
+	"military": "Gunpowder & Siegecraft",
+	"industrial": "Imperial Treasury & Statecraft",
+	"naval": "Maritime & Indian Ocean",
+	"aviation": "Scouting & Imperial Intelligence",
+}
+
+const EXPECTED_TECHS: Dictionary = {
+	"trench_warfare": "Matchlock Volley Fire",
+	"blitzkrieg": "Tulughma Flanking Cavalry",
+	"combined_arms": "Orban Bronze Bombards",
+	"elite_logistics": "Kapikulu & Ghulam Logistics",
+	"mechanized_farming": "Mansabdari Land Cadastre",
+	"heavy_industry": "Esfahan Silk & Textile Guilds",
+	"war_bonds": "Wartime Iltizam Levies",
+	"efficient_supply": "Grand Trunk Caravanserais",
+	"ironclads": "Armed War Galleys",
+	"landing_craft": "Coastal Landing Barges",
+	"naval_blockade": "Hormuz & Red Sea Blockade",
+	"blue_water_navy": "Imperial Shipyards",
+	"recon_planes": "Akinci & Outrider Scouts",
+	"dive_bombers": "Field Rocket & Zamburak Support",
+	"radar_defense": "Star Fortifications",
+	"air_doctrine": "Imperial Messenger Network",
+}
+
+const EXPECTED_POLICIES: Dictionary = {
+	"war_tax_relief": "Millet & Sulh-i-Kul Tolerance",
+	"propaganda_campaign": "Suleiman's Kanun Tax Reform",
+	"mass_conscription": "Devshirme & Mansab Mobilization",
+	"martial_law": "Imperial Garrison Law",
+	"industrial_mobilization": "Tophane & Karkhana State Workshops",
+	"diplomatic_corps": "Envoy of the Three Courts",
+}
+
+const EXPECTED_IDEOLOGIES: Dictionary = {
+	"empire": "Gunpowder Empire",
+	"autocracy": "Royal Sultanate",
+	"republic": "Maritime Serenissima",
+	"coalition": "Confederate League",
+}
+
+const EXPECTED_NEW_EVENTS: Array[String] = [
+	"echoes_of_chaldiran",
+	"siege_gates_of_vienna",
+	"rajput_matrimonial_alliance",
+	"new_world_silver_inflation",
+	"deccan_frontier_crisis",
+]
+
+
 func _init() -> void:
 	print("=== Gunpowder Empires: 1526 Verification Suite ===")
 	_check_engine_mvc_purity()
 	_check_discovery()
 	_check_world_load("builtin", "gunpowder_empires_1526", PackedStringArray())
 	_check_world_load("user_mod", "default", PackedStringArray(["gunpowder_empires_1526"]))
+	_check_default_campaign_unmodified()
 	_check_20_turn_smoke()
 
 	if _failures == 0:
@@ -141,18 +193,62 @@ func _check_world_load(label: String, scenario_id: String, active_mods: PackedSt
 		var got_name: String = w.get_unit_display_name(u_id)
 		_assert_true(got_name == exp_name, "[%s] Unit '%s' display_name mismatch: expected '%s', got '%s'" % [label, u_id, exp_name, got_name])
 
-	# Verify all 10 custom historical events and pill formatting.
-	_assert_true(w.event_defs.size() == 10, "[%s] Expected 10 custom events, got %d" % [label, w.event_defs.size()])
+	# Verify 4 Gunpowder tech branches and 16 Gunpowder technologies.
+	var branches: Array[Dictionary] = TechEngine.get_branches(w)
+	_assert_true(branches.size() == 4, "[%s] Expected 4 tech branches, got %d" % [label, branches.size()])
+	for b_dict: Dictionary in branches:
+		var bid: String = String(b_dict.get("id", ""))
+		if EXPECTED_BRANCHES.has(bid):
+			_assert_true(String(b_dict.get("name", "")) == String(EXPECTED_BRANCHES[bid]), "[%s] Branch '%s' name mismatch: '%s'" % [label, bid, String(b_dict.get("name", ""))])
+	var techs: Array[Dictionary] = TechEngine.get_all_techs(w)
+	_assert_true(techs.size() == 16, "[%s] Expected 16 techs, got %d" % [label, techs.size()])
+	for t_id: String in EXPECTED_TECHS.keys():
+		var t_def: Dictionary = TechEngine.get_tech_def(w, t_id)
+		_assert_true(not t_def.is_empty(), "[%s] Missing tech '%s'" % [label, t_id])
+		_assert_true(String(t_def.get("name", "")) == String(EXPECTED_TECHS[t_id]), "[%s] Tech '%s' name mismatch: expected '%s', got '%s'" % [label, t_id, String(EXPECTED_TECHS[t_id]), String(t_def.get("name", ""))])
+
+	# Verify 4 Gunpowder ideologies and 6 Gunpowder policies.
+	for ik: String in EXPECTED_IDEOLOGIES.keys():
+		var id_def: Dictionary = PolicyEngine.get_ideology_def(w, ik)
+		_assert_true(String(id_def.get("name", "")) == String(EXPECTED_IDEOLOGIES[ik]), "[%s] Ideology '%s' name mismatch: '%s'" % [label, ik, String(id_def.get("name", ""))])
+	var pols: Array[Dictionary] = PolicyEngine.get_all_policies(w)
+	_assert_true(pols.size() == 6, "[%s] Expected 6 policies, got %d" % [label, pols.size()])
+	for pid: String in EXPECTED_POLICIES.keys():
+		_assert_true(w.policy_defs.has(pid), "[%s] Missing policy '%s'" % [label, pid])
+		if w.policy_defs.has(pid):
+			var p_name: String = String((w.policy_defs[pid] as Dictionary).get("name", ""))
+			_assert_true(p_name == String(EXPECTED_POLICIES[pid]), "[%s] Policy '%s' name mismatch: expected '%s', got '%s'" % [label, pid, String(EXPECTED_POLICIES[pid]), p_name])
+
+	# Verify all 15 custom historical events and pill formatting.
+	_assert_true(w.event_defs.size() == 15, "[%s] Expected 15 custom events, got %d" % [label, w.event_defs.size()])
+	var found_ev_ids: Dictionary = {}
 	for ev: Dictionary in w.event_defs:
-		_assert_true(String(ev.get("id", "")) != "", "[%s] Event missing id" % label)
+		var ev_id: String = String(ev.get("id", ""))
+		_assert_true(ev_id != "", "[%s] Event missing id" % label)
+		found_ev_ids[ev_id] = true
 		var choices: Array = ev.get("choices", []) as Array
-		_assert_true(choices.size() >= 2, "[%s] Event '%s' needs >= 2 choices" % [label, String(ev.get("id", ""))])
+		_assert_true(choices.size() >= 2, "[%s] Event '%s' needs >= 2 choices" % [label, ev_id])
 		for c_v: Variant in choices:
 			var c: Dictionary = c_v as Dictionary
 			var pills: Array[Dictionary] = EventEngine.format_effect_pills(c.get("effects", {}) as Dictionary, w.unit_defs)
-			_assert_true(not pills.is_empty(), "[%s] Event '%s' choice produced empty pills" % [label, String(ev.get("id", ""))])
+			_assert_true(not pills.is_empty(), "[%s] Event '%s' choice produced empty pills" % [label, ev_id])
+	for req_ev: String in EXPECTED_NEW_EVENTS:
+		_assert_true(found_ev_ids.has(req_ev), "[%s] Missing new historical event '%s'" % [label, req_ev])
 
-	print("[OK] [%s] Date, 10 nations, 100 provinces, capitals, diplomacy, unit labels & 10 events verified." % label)
+	print("[OK] [%s] Date, 10 nations, 100 provs, diplomacy, unit labels, 16 techs, 6 policies & 15 events verified." % label)
+
+
+func _check_default_campaign_unmodified() -> void:
+	var dw: WorldState = DataLoader.load_world_state("default")
+	_assert_true(dw != null, "Default 1936 campaign failed to load")
+	if dw == null:
+		return
+	_assert_true(dw.year == 1936 and dw.month == 1, "Default campaign date drifted: %s" % dw.get_date_string())
+	_assert_true(String(TechEngine.get_tech_def(dw, "trench_warfare").get("name", "")) == "Trench Warfare", "Default tech_tree was mutated!")
+	_assert_true(String((dw.policy_defs.get("propaganda_campaign", {}) as Dictionary).get("name", "")) == "Propaganda Campaign", "Default policies were mutated!")
+	_assert_true(dw.event_defs.size() == 15, "Default event count drifted: %d" % dw.event_defs.size())
+	_assert_true(String((dw.event_defs[0] as Dictionary).get("id", "")) == "border_incident", "Default events were mutated!")
+	print("[OK] Default 1936 campaign verified completely unmodified.")
 
 
 func _check_diplo(
