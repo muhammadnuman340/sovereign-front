@@ -259,7 +259,7 @@ func rebuild_unit_counters() -> void:
 		counter.setup(
 			"naval",
 			nat.get_color(),
-			fleet.format_strength(),
+			"%d %s" % [fleet.ships, _world.get_unit_short_label("fleet", "SHP")],
 			0,
 			fleet.out_of_supply,
 			is_mine_f,
@@ -285,7 +285,7 @@ func rebuild_unit_counters() -> void:
 		counter.setup(
 			"air",
 			nat.get_color(),
-			wing.format_strength(),
+			"%d %s" % [wing.aircraft, _world.get_unit_short_label("air_wing", "AIR")],
 			0,
 			false,
 			wing.nation_id == _world.player_nation_id,

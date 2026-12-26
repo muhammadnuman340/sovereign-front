@@ -41,6 +41,8 @@ var _active_mods: PackedStringArray = PackedStringArray()
 var _outcome_shown: bool = false
 var _capture_path: String = ""
 var _preview_mode: String = "mapmodes"
+var _preview_inspector_tab: String = ""
+var _preview_fog_off: bool = false
 var _capture_frames_left: int = -1
 
 
@@ -93,6 +95,7 @@ func _ready() -> void:
 		m.visibility_changed.connect(_sync_modal_dimmer)
 	_sync_modal_dimmer()
 
+	_parse_cli_flags_early()
 	if not _initialize_world_from_session():
 		return
 
@@ -298,6 +301,18 @@ func _handle_back_action() -> void:
 		_pause_modal.open_modal()
 
 
+func _parse_cli_flags_early() -> void:
+	for arg: String in OS.get_cmdline_user_args():
+		if arg.begins_with("--scenario=") and GameSession.launch_mode == "default":
+			var sc_id: String = arg.substr("--scenario=".length()).strip_edges()
+			if sc_id != "":
+				GameSession.scenario_id = sc_id
+		elif arg.begins_with("--inspector-tab="):
+			_preview_inspector_tab = arg.substr("--inspector-tab=".length()).strip_edges().to_lower()
+		elif arg == "--fog-off":
+			_preview_fog_off = true
+
+
 func _parse_preview_flag() -> void:
 	for arg: String in OS.get_cmdline_user_args():
 		if arg.begins_with("--preview-mode="):
@@ -323,17 +338,21 @@ func _setup_preview_state() -> void:
 		EventBus.world_state_changed.emit()
 		_ledger_modal.open_modal("graphs")
 	elif _preview_mode == "hud_inspector":
-		_world.fog_of_war_enabled = true
-		FogEngine.compute_visibility(_world, _world.player_nation_id)
+		var use_fog: bool = not _preview_fog_off
+		_world.fog_of_war_enabled = use_fog
+		FogEngine.compute_visibility(_world, _world.player_nation_id if use_fog else "")
 		var p_nat: NationData = _world.get_nation(_world.player_nation_id)
 		var cap_id: int = p_nat.capital_id if p_nat != null else 1
-		EventBus.fog_of_war_toggled.emit(true)
+		EventBus.fog_of_war_toggled.emit(use_fog)
 		EventBus.map_mode_changed.emit(PaletteEncoder.MODE_POLITICAL)
 		EventBus.province_selected.emit(cap_id)
+		if _preview_inspector_tab != "":
+			_inspector.select_tab(_preview_inspector_tab)
 	elif _preview_mode == "mapmodes":
-		_world.fog_of_war_enabled = true
-		FogEngine.compute_visibility(_world, _world.player_nation_id)
-		EventBus.fog_of_war_toggled.emit(true)
+		var use_fog_m: bool = not _preview_fog_off
+		_world.fog_of_war_enabled = use_fog_m
+		FogEngine.compute_visibility(_world, _world.player_nation_id if use_fog_m else "")
+		EventBus.fog_of_war_toggled.emit(use_fog_m)
 		EventBus.map_mode_changed.emit(PaletteEncoder.MODE_DIPLOMACY)
 	else:
 		var nat: NationData = _world.get_nation(_world.player_nation_id)
@@ -384,7 +403,7 @@ func _on_end_turn_requested() -> void:
 		_outcome_shown = true
 		_outcome_modal.open_outcome(_world, _world.campaign_outcome)
 	elif not _world.pending_events.is_empty():
-		_event_popup.show_event(_world.pending_events[0])
+		_event_popup.show_event(_world.pending_events[0], _world.unit_defs)
 	else:
 		_check_pending_peace_offers()
 
@@ -455,7 +474,7 @@ func _on_recruit_requested(province_id: int, unit_type: String) -> void:
 	if bool(res.get("ok", false)):
 		EventBus.units_changed.emit()
 		EventBus.world_state_changed.emit()
-		EventBus.status_message.emit("Recruited %s" % unit_type.capitalize())
+		EventBus.status_message.emit("Recruited %s" % _world.get_unit_display_name(unit_type))
 	else:
 		EventBus.status_message.emit(String(res.get("reason", "Cannot recruit")))
 
@@ -609,7 +628,7 @@ func _on_event_choice_selected(event_id: String, choice_index: int) -> void:
 		EventBus.world_state_changed.emit()
 		EventBus.status_message.emit("Event resolved: %s" % String(res.get("choice_label", "")))
 		if not _world.pending_events.is_empty():
-			_event_popup.show_event(_world.pending_events[0])
+			_event_popup.show_event(_world.pending_events[0], _world.unit_defs)
 		else:
 			_check_pending_peace_offers()
 

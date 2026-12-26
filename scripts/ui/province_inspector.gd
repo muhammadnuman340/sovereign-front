@@ -61,6 +61,10 @@ func set_world(world: WorldState) -> void:
 	_refresh_current()
 
 
+func select_tab(tab_name: String) -> void:
+	_switch_tab(tab_name)
+
+
 func _switch_tab(tab_name: String) -> void:
 	_active_tab = tab_name
 	_refresh_current()
@@ -166,17 +170,29 @@ func _refresh_current() -> void:
 				prov.industry_lvl, prov.fort_lvl, prov.infra_lvl, prov.port_lvl, prov.airbase_lvl
 			]
 			var garrison_parts: Array[String] = []
+			var use_custom: bool = _world.has_custom_unit_labels()
 			for army: ArmyData in _world.get_armies_in_province(prov.id):
 				var a_nat: NationData = _world.get_nation(army.nation_id)
 				var oos_tag: String = " [OOS]" if army.out_of_supply else ""
+				var summary: String = army.get_unit_count_summary()
+				if use_custom:
+					var u_parts: Array[String] = []
+					if army.infantry > 0:
+						u_parts.append("%s %d" % [_world.get_unit_display_name("infantry"), army.infantry])
+					if army.armor > 0:
+						u_parts.append("%s %d" % [_world.get_unit_display_name("armor"), army.armor])
+					if army.artillery > 0:
+						u_parts.append("%s %d" % [_world.get_unit_display_name("artillery"), army.artillery])
+					summary = "  |  ".join(u_parts) if not u_parts.is_empty() else "Empty"
 				garrison_parts.append("%s: %s (Ent+%d)%s" % [
 					a_nat.adjective if a_nat != null else army.nation_id,
-					army.get_unit_count_summary(),
+					summary,
 					army.entrenchment,
 					oos_tag
 				])
 			for wing: AirWingData in _world.get_air_wings_in_province(prov.id):
-				garrison_parts.append("AIR: %d (%s)" % [wing.aircraft, wing.mission])
+				var air_tag: String = _world.get_unit_display_name("air_wing") if use_custom else "AIR"
+				garrison_parts.append("%s: %d (%s)" % [air_tag, wing.aircraft, wing.mission])
 			_garrison_label.text = "Garrison: %s" % ("   •   ".join(garrison_parts) if not garrison_parts.is_empty() else "None")
 
 	_rebuild_neighbor_chips(prov)
@@ -227,10 +243,10 @@ func _rebuild_recruit_pane(prov: ProvinceData) -> void:
 		var def: Dictionary = _world.unit_defs[u_type] as Dictionary
 		var cost_t: int = int(def.get("cost_treasury", 50))
 		var cost_m: int = int(def.get("cost_manpower", 1000))
-		var u_name: String = String(def.get("name", u_type.capitalize()))
+		var u_name: String = _world.get_unit_display_name(u_type)
 
 		var btn: Button = Button.new()
-		btn.custom_minimum_size = Vector2(156.0, 68.0)
+		btn.custom_minimum_size = Vector2(168.0, 68.0)
 		btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		btn.add_theme_font_size_override("font_size", 12)
 		var req: String = ""
@@ -336,7 +352,7 @@ func _rebuild_orders_pane(prov: ProvinceData) -> void:
 			var lbl_f: Label = Label.new()
 			lbl_f.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			var ord_f: OrderData = _world.get_order_for_unit(fleet.id)
-			lbl_f.text = "Fleet %s%s" % [fleet.format_strength(), "  -> Sea #%d" % ord_f.to_province_id if ord_f != null else "  (Anchored)"]
+			lbl_f.text = "%s %s%s" % [_world.get_unit_display_name("fleet"), fleet.format_strength(), "  -> Sea #%d" % ord_f.to_province_id if ord_f != null else "  (Anchored)"]
 			row_f.add_child(lbl_f)
 
 			var move_f: Button = Button.new()
@@ -365,7 +381,7 @@ func _rebuild_orders_pane(prov: ProvinceData) -> void:
 		var lbl_a: Label = Label.new()
 		lbl_a.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		var ord_a: OrderData = _world.get_order_for_unit(wing.id)
-		lbl_a.text = "Wing %s (%s)" % [wing.format_strength(), wing.mission if ord_a == null else "-> #%d %s" % [ord_a.to_province_id, ord_a.mission]]
+		lbl_a.text = "%s %s (%s)" % [_world.get_unit_display_name("air_wing"), wing.format_strength(), wing.mission if ord_a == null else "-> #%d %s" % [ord_a.to_province_id, ord_a.mission]]
 		row_a.add_child(lbl_a)
 
 		var w_id: String = wing.id

@@ -1,0 +1,379 @@
+{
+	"active_occupations": [],
+	"name": "Gunpowder Empires: 1526",
+	"nations": [
+		{
+			"adjective": "Ottoman",
+			"capital_id": 63,
+			"color_hex": "#B8292F",
+			"flag_colors": [
+				"#B8292F",
+				"#8E1B22",
+				"#F3E5AB"
+			],
+			"flag_pattern": "bicolor_star",
+			"id": "ottoman",
+			"ideology": "empire",
+			"manpower": 28000,
+			"name": "Ottoman Empire",
+			"starting_provinces": [
+				1,
+				6,
+				12,
+				14,
+				21,
+				24,
+				31,
+				33,
+				40,
+				45,
+				47,
+				50,
+				61,
+				62,
+				63,
+				64,
+				67,
+				72,
+				87,
+				91,
+				92
+			],
+			"treasury": 620
+		},
+		{
+			"adjective": "Habsburg",
+			"capital_id": 93,
+			"color_hex": "#D4AF37",
+			"flag_colors": [
+				"#1B1E24",
+				"#D4AF37",
+				"#1B1E24"
+			],
+			"flag_pattern": "tricolor_h",
+			"id": "habsburg",
+			"ideology": "empire",
+			"manpower": 22000,
+			"name": "Habsburg Archduchy",
+			"starting_provinces": [
+				7,
+				10,
+				22,
+				41,
+				43,
+				53,
+				66,
+				77,
+				79,
+				88,
+				93
+			],
+			"treasury": 540
+		},
+		{
+			"adjective": "Venetian",
+			"capital_id": 85,
+			"color_hex": "#1F8A9C",
+			"flag_colors": [
+				"#9E2A2B",
+				"#1F8A9C",
+				"#E8C563"
+			],
+			"flag_pattern": "canton",
+			"id": "venice",
+			"ideology": "republic",
+			"manpower": 14000,
+			"name": "Republic of Venice",
+			"starting_provinces": [
+				9,
+				18,
+				20,
+				28,
+				48,
+				54,
+				70,
+				75,
+				85,
+				86,
+				95,
+				98,
+				99,
+				100
+			],
+			"treasury": 580
+		},
+		{
+			"adjective": "Safavid",
+			"capital_id": 84,
+			"color_hex": "#2E7D4F",
+			"flag_colors": [
+				"#2E7D4F",
+				"#1B4D31",
+				"#E9C46A"
+			],
+			"flag_pattern": "bicolor_star",
+			"id": "safavid",
+			"ideology": "autocracy",
+			"manpower": 20000,
+			"name": "Safavid Persia",
+			"starting_provinces": [
+				17,
+				27,
+				42,
+				46,
+				55,
+				68,
+				81,
+				83,
+				84,
+				97
+			],
+			"treasury": 480
+		},
+		{
+			"adjective": "Mamluk",
+			"capital_id": 30,
+			"color_hex": "#C78A32",
+			"flag_colors": [
+				"#C78A32",
+				"#F1E3C6",
+				"#8C5A1E"
+			],
+			"flag_pattern": "tricolor_h",
+			"id": "mamluk",
+			"ideology": "autocracy",
+			"manpower": 18000,
+			"name": "Cairo Sultanate",
+			"starting_provinces": [
+				11,
+				15,
+				30,
+				44,
+				58,
+				59,
+				71,
+				96
+			],
+			"treasury": 420
+		},
+		{
+			"adjective": "Mughal",
+			"capital_id": 16,
+			"color_hex": "#1B6B53",
+			"flag_colors": [
+				"#1B6B53",
+				"#114636",
+				"#E6B84C"
+			],
+			"flag_pattern": "bicolor_star",
+			"id": "mughal",
+			"ideology": "empire",
+			"manpower": 25000,
+			"name": "Mughal Empire",
+			"starting_provinces": [
+				5,
+				13,
+				16,
+				23,
+				32,
+				34,
+				36,
+				37,
+				49,
+				60,
+				65,
+				89,
+				90
+			],
+			"treasury": 560
+		},
+		{
+			"adjective": "Rajput",
+			"capital_id": 57,
+			"color_hex": "#D9682B",
+			"flag_colors": [
+				"#D9682B",
+				"#F3E5AB",
+				"#8E281C"
+			],
+			"flag_pattern": "saltire",
+			"id": "rajput",
+			"ideology": "coalition",
+			"manpower": 21000,
+			"name": "Rajput Confederacy",
+			"starting_provinces": [
+				8,
+				25,
+				26,
+				35,
+				52,
+				56,
+				57,
+				74,
+				82
+			],
+			"treasury": 440
+		},
+		{
+			"adjective": "Deccan",
+			"capital_id": 39,
+			"color_hex": "#6E3F8F",
+			"flag_colors": [
+				"#6E3F8F",
+				"#EAE0CC",
+				"#2A1F3D"
+			],
+			"flag_pattern": "tricolor_v",
+			"id": "deccan",
+			"ideology": "coalition",
+			"manpower": 19000,
+			"name": "Deccan Sultanates",
+			"starting_provinces": [
+				2,
+				29,
+				39,
+				69,
+				76,
+				80,
+				94
+			],
+			"treasury": 460
+		},
+		{
+			"adjective": "Vijayanagara",
+			"capital_id": 73,
+			"color_hex": "#B85A3A",
+			"flag_colors": [
+				"#B85A3A",
+				"#E2A83B",
+				"#FFF1CC"
+			],
+			"flag_pattern": "canton",
+			"id": "vijayanagara",
+			"ideology": "empire",
+			"manpower": 22000,
+			"name": "Vijayanagara Empire",
+			"starting_provinces": [
+				3,
+				73,
+				78
+			],
+			"treasury": 520
+		},
+		{
+			"adjective": "Portuguese",
+			"capital_id": 38,
+			"color_hex": "#2B5BA8",
+			"flag_colors": [
+				"#EDE6D6",
+				"#2B5BA8",
+				"#C8A44D"
+			],
+			"flag_pattern": "nordic_cross",
+			"id": "portugal",
+			"ideology": "republic",
+			"manpower": 12000,
+			"name": "Estado da India",
+			"starting_provinces": [
+				4,
+				19,
+				38,
+				51
+			],
+			"treasury": 500
+		}
+	],
+	"player_nation_id": "ottoman",
+	"scenario_id": "gunpowder_empires_1526",
+	"schema_version": "1.0.0",
+	"start_month": 4,
+	"start_turn": 1,
+	"start_year": 1526,
+	"starting_armies": {
+		"deccan": {
+			"border_regiments": 2,
+			"capital_regiments": 2
+		},
+		"habsburg": {
+			"border_regiments": 2,
+			"capital_regiments": 3
+		},
+		"mamluk": {
+			"border_regiments": 2,
+			"capital_regiments": 2
+		},
+		"mughal": {
+			"border_regiments": 2,
+			"capital_regiments": 3
+		},
+		"ottoman": {
+			"border_regiments": 2,
+			"capital_regiments": 3
+		},
+		"portugal": {
+			"border_regiments": 2,
+			"capital_regiments": 2
+		},
+		"rajput": {
+			"border_regiments": 2,
+			"capital_regiments": 3
+		},
+		"safavid": {
+			"border_regiments": 2,
+			"capital_regiments": 3
+		},
+		"venice": {
+			"border_regiments": 2,
+			"capital_regiments": 2
+		},
+		"vijayanagara": {
+			"border_regiments": 2,
+			"capital_regiments": 3
+		}
+	},
+	"starting_diplomacy": [
+		{
+			"a": "ottoman",
+			"b": "habsburg",
+			"relations": -85,
+			"status": "AT_WAR"
+		},
+		{
+			"a": "mughal",
+			"b": "rajput",
+			"relations": -80,
+			"status": "AT_WAR"
+		},
+		{
+			"a": "mamluk",
+			"b": "portugal",
+			"relations": -75,
+			"status": "AT_WAR"
+		},
+		{
+			"a": "ottoman",
+			"b": "safavid",
+			"relations": -70,
+			"status": "TRUCE",
+			"truce_until_turn": 5
+		},
+		{
+			"a": "ottoman",
+			"b": "mughal",
+			"relations": 50,
+			"status": "NON_AGGRESSION"
+		},
+		{
+			"a": "habsburg",
+			"b": "venice",
+			"relations": 60,
+			"status": "ALLIED"
+		},
+		{
+			"a": "deccan",
+			"b": "vijayanagara",
+			"relations": -65,
+			"status": "NEUTRAL"
+		}
+	]
+}

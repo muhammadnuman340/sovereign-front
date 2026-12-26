@@ -210,9 +210,11 @@ func _on_targeting_started(_unit_id: String, order_type: String, valid_targets: 
 	_targeting_bar.visible = true
 	var label_txt: String = "Select highlighted target (%d valid)" % valid_targets.size()
 	if order_type == OrderData.TYPE_AIR_MISSION:
-		label_txt = "AIR %s: Tap target within 3 hops (%d)" % [mission.replace("_", " "), valid_targets.size()]
+		var air_lbl: String = _world.get_unit_display_name("air_wing").to_upper() if _world != null else "AIR"
+		label_txt = "%s %s: Tap target within 3 hops (%d)" % [air_lbl, mission.replace("_", " "), valid_targets.size()]
 	elif order_type == OrderData.TYPE_MOVE_FLEET:
-		label_txt = "FLEET MOVE: Tap adjacent sea zone (%d)" % valid_targets.size()
+		var fleet_lbl: String = _world.get_unit_display_name("fleet").to_upper() if _world != null else "FLEET"
+		label_txt = "%s MOVE: Tap adjacent sea zone (%d)" % [fleet_lbl, valid_targets.size()]
 	else:
 		label_txt = "MOVE / ATTACK: Tap highlighted province (%d)" % valid_targets.size()
 	_targeting_label.text = label_txt

@@ -13,7 +13,7 @@ func _ready() -> void:
 	visible = false
 
 
-func show_event(ev_doc: Dictionary) -> void:
+func show_event(ev_doc: Dictionary, unit_defs: Dictionary = {}) -> void:
 	if ev_doc.is_empty():
 		visible = false
 		return
@@ -33,7 +33,7 @@ func show_event(ev_doc: Dictionary) -> void:
 			btn.custom_minimum_size = Vector2(0.0, 56.0)
 			btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
 			var effects: Dictionary = c.get("effects", {}) as Dictionary
-			var pills: Array[Dictionary] = EventEngine.format_effect_pills(effects)
+			var pills: Array[Dictionary] = EventEngine.format_effect_pills(effects, unit_defs)
 			var pill_texts: Array[String] = []
 			for pill: Dictionary in pills:
 				var sign_dot: String = "+ " if bool(pill["positive"]) else "- "

@@ -6,6 +6,7 @@ extends RefCounted
 const MODS_ROOT: String = "user://mods"
 const SCENARIOS_ROOT: String = "res://scenarios"
 const DATA_ROOT: String = "res://data"
+const BUILTIN_SCENARIO_FALLBACKS: Array[String] = ["gunpowder_empires_1526"]
 
 
 static func resolve_asset_path(
@@ -23,20 +24,30 @@ static func resolve_asset_path(
 		if FileAccess.file_exists(root_override):
 			return root_override
 		i -= 1
-	return "%s/%s/%s" % [SCENARIOS_ROOT, scenario_id, filename]
+	var scen_path: String = "%s/%s/%s" % [SCENARIOS_ROOT, scenario_id, filename]
+	if FileAccess.file_exists(scen_path) or scenario_id == "default":
+		return scen_path
+	return "%s/default/%s" % [SCENARIOS_ROOT, filename]
 
 
 static func resolve_data_path(
 	filename: String,
-	active_mods: PackedStringArray = PackedStringArray()
+	active_mods: PackedStringArray = PackedStringArray(),
+	scenario_id: String = "default"
 ) -> String:
 	var i: int = active_mods.size() - 1
 	while i >= 0:
 		var mod_id: String = active_mods[i]
+		var scen_mod_override: String = "%s/%s/scenarios/%s/data/%s" % [MODS_ROOT, mod_id, scenario_id, filename]
+		if FileAccess.file_exists(scen_mod_override):
+			return scen_mod_override
 		var mod_override: String = "%s/%s/data/%s" % [MODS_ROOT, mod_id, filename]
 		if FileAccess.file_exists(mod_override):
 			return mod_override
 		i -= 1
+	var scen_data_path: String = "%s/%s/data/%s" % [SCENARIOS_ROOT, scenario_id, filename]
+	if FileAccess.file_exists(scen_data_path):
+		return scen_data_path
 	return "%s/%s" % [DATA_ROOT, filename]
 
 
@@ -77,60 +88,137 @@ static func discover_scenarios() -> Dictionary:
 		"description": "Default 10-nation 1936 grand strategy scenario.",
 		"mod_id": "",
 		"active_mods": PackedStringArray(),
+		"builtin": true,
 	}]
 	var warnings: Array[String] = []
+	var builtin_index_by_id: Dictionary = {}
+
+	# 1. Discover built-in scenarios in res://scenarios/ (excluding "default").
+	var builtin_slugs: Array[String] = []
+	if DirAccess.dir_exists_absolute(SCENARIOS_ROOT):
+		var sdir: DirAccess = DirAccess.open(SCENARIOS_ROOT)
+		if sdir != null:
+			sdir.list_dir_begin()
+			var sentry: String = sdir.get_next()
+			while sentry != "":
+				if sdir.current_is_dir() and (not sentry.begins_with(".")) and sentry != "default":
+					if not builtin_slugs.has(sentry):
+						builtin_slugs.append(sentry)
+				sentry = sdir.get_next()
+			sdir.list_dir_end()
+	builtin_slugs.sort()
+	for fb_slug: String in BUILTIN_SCENARIO_FALLBACKS:
+		if (not builtin_slugs.has(fb_slug)) and FileAccess.file_exists("%s/%s/scenario.json" % [SCENARIOS_ROOT, fb_slug]):
+			builtin_slugs.append(fb_slug)
+
+	for b_slug: String in builtin_slugs:
+		var b_scen_path: String = "%s/%s/scenario.json" % [SCENARIOS_ROOT, b_slug]
+		if not FileAccess.file_exists(b_scen_path):
+			continue
+		var bf: FileAccess = FileAccess.open(b_scen_path, FileAccess.READ)
+		if bf == null:
+			warnings.append("Skipped built-in scenario '%s': unreadable scenario.json" % b_slug)
+			continue
+		var btext: String = bf.get_as_text()
+		bf.close()
+		var bjson: JSON = JSON.new()
+		if bjson.parse(btext) != OK or (not (bjson.data is Dictionary)):
+			warnings.append("Skipped built-in scenario '%s': malformed JSON" % b_slug)
+			continue
+		var bdoc: Dictionary = bjson.data as Dictionary
+		var b_err: String = _validate_scenario_mod_doc(bdoc)
+		if b_err != "":
+			warnings.append("Skipped built-in scenario '%s': %s" % [b_slug, b_err])
+			continue
+		var b_title: String = String(bdoc.get("name", b_slug))
+		var b_author: String = "Sovereign Front"
+		var b_desc: String = "Built-in historical scenario."
+		var b_meta_path: String = "%s/%s/mod_meta.json" % [SCENARIOS_ROOT, b_slug]
+		if FileAccess.file_exists(b_meta_path):
+			var bmf: FileAccess = FileAccess.open(b_meta_path, FileAccess.READ)
+			if bmf != null:
+				var bmj: JSON = JSON.new()
+				if bmj.parse(bmf.get_as_text()) == OK and (bmj.data is Dictionary):
+					var bmd: Dictionary = bmj.data as Dictionary
+					b_title = String(bmd.get("title", b_title))
+					b_author = String(bmd.get("author", b_author))
+					b_desc = String(bmd.get("description", b_desc))
+				bmf.close()
+		builtin_index_by_id[b_slug] = scenarios.size()
+		scenarios.append({
+			"id": b_slug,
+			"title": b_title,
+			"author": b_author,
+			"description": b_desc,
+			"mod_id": "",
+			"active_mods": PackedStringArray(),
+			"builtin": true,
+		})
+
+	# 2. Discover custom mods in user://mods/.
 	if not DirAccess.dir_exists_absolute(MODS_ROOT):
 		return {"scenarios": scenarios, "warnings": warnings}
 	var dir: DirAccess = DirAccess.open(MODS_ROOT)
 	if dir == null:
 		return {"scenarios": scenarios, "warnings": warnings}
+	var mod_entries: Array[String] = []
 	dir.list_dir_begin()
 	var entry: String = dir.get_next()
 	while entry != "":
 		if dir.current_is_dir() and (not entry.begins_with(".")):
-			var scen_path: String = "%s/%s/scenario.json" % [MODS_ROOT, entry]
-			if not FileAccess.file_exists(scen_path):
-				scen_path = "%s/%s/scenarios/default/scenario.json" % [MODS_ROOT, entry]
-			if FileAccess.file_exists(scen_path):
-				var f: FileAccess = FileAccess.open(scen_path, FileAccess.READ)
-				if f == null:
-					warnings.append("Skipped invalid mod '%s': unreadable scenario.json" % entry)
-				else:
-					var text: String = f.get_as_text()
-					f.close()
-					var json: JSON = JSON.new()
-					if json.parse(text) != OK or (not (json.data is Dictionary)):
-						warnings.append("Skipped invalid mod '%s': malformed JSON" % entry)
-					else:
-						var doc: Dictionary = json.data as Dictionary
-						var valid_err: String = _validate_scenario_mod_doc(doc)
-						if valid_err != "":
-							warnings.append("Skipped invalid mod '%s': %s" % [entry, valid_err])
-						else:
-							var meta_title: String = String(doc.get("name", entry))
-							var meta_author: String = "Community Mod"
-							var meta_desc: String = "Custom scenario loaded from user://mods/%s" % entry
-							var meta_path: String = "%s/%s/mod_meta.json" % [MODS_ROOT, entry]
-							if FileAccess.file_exists(meta_path):
-								var mf: FileAccess = FileAccess.open(meta_path, FileAccess.READ)
-								if mf != null:
-									var mj: JSON = JSON.new()
-									if mj.parse(mf.get_as_text()) == OK and (mj.data is Dictionary):
-										var md: Dictionary = mj.data as Dictionary
-										meta_title = String(md.get("title", meta_title))
-										meta_author = String(md.get("author", meta_author))
-										meta_desc = String(md.get("description", meta_desc))
-									mf.close()
-							scenarios.append({
-								"id": "default",
-								"title": meta_title,
-								"author": meta_author,
-								"description": meta_desc,
-								"mod_id": entry,
-								"active_mods": PackedStringArray([entry]),
-							})
+			mod_entries.append(entry)
 		entry = dir.get_next()
 	dir.list_dir_end()
+	mod_entries.sort()
+
+	for m_entry: String in mod_entries:
+		var scen_path: String = "%s/%s/scenario.json" % [MODS_ROOT, m_entry]
+		if not FileAccess.file_exists(scen_path):
+			scen_path = "%s/%s/scenarios/default/scenario.json" % [MODS_ROOT, m_entry]
+		if not FileAccess.file_exists(scen_path):
+			continue
+		var f: FileAccess = FileAccess.open(scen_path, FileAccess.READ)
+		if f == null:
+			warnings.append("Skipped invalid mod '%s': unreadable scenario.json" % m_entry)
+			continue
+		var text: String = f.get_as_text()
+		f.close()
+		var json: JSON = JSON.new()
+		if json.parse(text) != OK or (not (json.data is Dictionary)):
+			warnings.append("Skipped invalid mod '%s': malformed JSON" % m_entry)
+			continue
+		var doc: Dictionary = json.data as Dictionary
+		var valid_err: String = _validate_scenario_mod_doc(doc)
+		if valid_err != "":
+			warnings.append("Skipped invalid mod '%s': %s" % [m_entry, valid_err])
+			continue
+		if builtin_index_by_id.has(m_entry):
+			var b_idx: int = int(builtin_index_by_id[m_entry])
+			scenarios[b_idx]["active_mods"] = PackedStringArray([m_entry])
+			continue
+		var meta_title: String = String(doc.get("name", m_entry))
+		var meta_author: String = "Community Mod"
+		var meta_desc: String = "Custom scenario loaded from user://mods/%s" % m_entry
+		var meta_path: String = "%s/%s/mod_meta.json" % [MODS_ROOT, m_entry]
+		if FileAccess.file_exists(meta_path):
+			var mf: FileAccess = FileAccess.open(meta_path, FileAccess.READ)
+			if mf != null:
+				var mj: JSON = JSON.new()
+				if mj.parse(mf.get_as_text()) == OK and (mj.data is Dictionary):
+					var md: Dictionary = mj.data as Dictionary
+					meta_title = String(md.get("title", meta_title))
+					meta_author = String(md.get("author", meta_author))
+					meta_desc = String(md.get("description", meta_desc))
+				mf.close()
+		scenarios.append({
+			"id": "default",
+			"title": meta_title,
+			"author": meta_author,
+			"description": meta_desc,
+			"mod_id": m_entry,
+			"active_mods": PackedStringArray([m_entry]),
+			"builtin": false,
+		})
 	return {"scenarios": scenarios, "warnings": warnings}
 
 
@@ -189,10 +277,10 @@ static func load_world_state(
 ) -> WorldState:
 	var prov_path: String = resolve_asset_path("provinces.json", scenario_id, active_mods)
 	var scen_path: String = resolve_asset_path("scenario.json", scenario_id, active_mods)
-	var units_path: String = resolve_data_path("units.json", active_mods)
-	var tech_path: String = resolve_data_path("tech_tree.json", active_mods)
-	var policies_path: String = resolve_data_path("policies.json", active_mods)
-	var events_path: String = resolve_data_path("events.json", active_mods)
+	var units_path: String = resolve_data_path("units.json", active_mods, scenario_id)
+	var tech_path: String = resolve_data_path("tech_tree.json", active_mods, scenario_id)
+	var policies_path: String = resolve_data_path("policies.json", active_mods, scenario_id)
+	var events_path: String = resolve_data_path("events.json", active_mods, scenario_id)
 
 	var prov_doc: Dictionary = load_json_dict(prov_path)
 	var scen_doc: Dictionary = load_json_dict(scen_path)
@@ -207,7 +295,7 @@ static func load_world_state(
 	world.map_height = int(prov_doc.get("map_height", 1024))
 	world.turn_number = int(scen_doc.get("start_turn", 1))
 	world.year = int(scen_doc.get("start_year", 1936))
-	world.month = int(scen_doc.get("start_month", 1))
+	world.month = clampi(int(scen_doc.get("start_month", 1)), 1, 12)
 	world.player_nation_id = String(scen_doc.get("player_nation_id", "valoria"))
 
 	if FileAccess.file_exists(units_path):
@@ -299,10 +387,24 @@ static func load_world_state(
 					continue
 				if st == DiplomacyEngine.STATUS_AT_WAR:
 					DiplomacyEngine.declare_war(world, a_id, b_id)
+					if dd.has("relations"):
+						var rec_w: Dictionary = DiplomacyEngine.get_relation_record(world, a_id, b_id)
+						rec_w["relations"] = clampi(int(dd["relations"]), -100, 100)
 				elif st == DiplomacyEngine.STATUS_ALLIED:
-					var rec: Dictionary = DiplomacyEngine.get_relation_record(world, a_id, b_id)
-					rec["status"] = DiplomacyEngine.STATUS_ALLIED
-					rec["relations"] = maxi(int(rec.get("relations", 0)), 60)
+					var rec_a: Dictionary = DiplomacyEngine.get_relation_record(world, a_id, b_id)
+					rec_a["status"] = DiplomacyEngine.STATUS_ALLIED
+					rec_a["relations"] = clampi(int(dd.get("relations", maxi(int(rec_a.get("relations", 0)), 60))), -100, 100)
+				elif st == DiplomacyEngine.STATUS_TRUCE:
+					var rec_t: Dictionary = DiplomacyEngine.get_relation_record(world, a_id, b_id)
+					rec_t["status"] = DiplomacyEngine.STATUS_TRUCE
+					rec_t["truce_until_turn"] = int(dd.get("truce_until_turn", world.turn_number + DiplomacyEngine.TRUCE_DURATION))
+					if dd.has("relations"):
+						rec_t["relations"] = clampi(int(dd["relations"]), -100, 100)
+				elif st == DiplomacyEngine.STATUS_NON_AGGRESSION or st == DiplomacyEngine.STATUS_MILITARY_ACCESS or st == DiplomacyEngine.STATUS_NEUTRAL:
+					var rec_o: Dictionary = DiplomacyEngine.get_relation_record(world, a_id, b_id)
+					rec_o["status"] = st
+					if dd.has("relations"):
+						rec_o["relations"] = clampi(int(dd["relations"]), -100, 100)
 
 	if not world.nations.has(world.player_nation_id) and (not world.ordered_nation_ids.is_empty()):
 		world.player_nation_id = world.ordered_nation_ids[0]

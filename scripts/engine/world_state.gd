@@ -302,6 +302,38 @@ func get_unit_air_range(unit_type: String) -> int:
 	return 3
 
 
+func get_unit_display_name(unit_type: String) -> String:
+	if unit_defs.has(unit_type):
+		var def: Dictionary = unit_defs[unit_type] as Dictionary
+		var disp: String = String(def.get("display_name", "")).strip_edges()
+		if disp != "":
+			return disp
+		var nm: String = String(def.get("name", "")).strip_edges()
+		if nm != "":
+			return nm
+	return unit_type.replace("_", " ").capitalize()
+
+
+func get_unit_short_label(unit_type: String, default_tag: String) -> String:
+	if unit_defs.has(unit_type):
+		var def: Dictionary = unit_defs[unit_type] as Dictionary
+		var sl: String = String(def.get("short_label", "")).strip_edges()
+		if sl != "":
+			return sl.to_upper()
+		var disp: String = String(def.get("display_name", "")).strip_edges()
+		if disp != "":
+			return disp.substr(0, mini(3, disp.length())).to_upper()
+	return default_tag
+
+
+func has_custom_unit_labels() -> bool:
+	for k: Variant in unit_defs.keys():
+		var v: Variant = unit_defs[k]
+		if v is Dictionary and String((v as Dictionary).get("display_name", "")).strip_edges() != "":
+			return true
+	return false
+
+
 func get_nation_air_range(nation_id: String) -> int:
 	var base_r: int = get_unit_air_range("air_wing")
 	var nat: NationData = get_nation(nation_id)

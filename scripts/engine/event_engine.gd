@@ -117,7 +117,7 @@ static func apply_choice(world: WorldState, nation_id: String, event_id: String,
 	return {"ok": true, "choice_label": String(choice.get("label", "")), "effects": effects}
 
 
-static func format_effect_pills(effects: Dictionary) -> Array[Dictionary]:
+static func format_effect_pills(effects: Dictionary, unit_defs: Dictionary = {}) -> Array[Dictionary]:
 	var pills: Array[Dictionary] = []
 	if effects.has("treasury"):
 		var v: int = int(effects["treasury"])
@@ -138,7 +138,17 @@ static func format_effect_pills(effects: Dictionary) -> Array[Dictionary]:
 		var d: int = int(effects["relations_delta"])
 		pills.append({"text": "%s%d Relations" % ["+" if d >= 0 else "", d], "positive": d >= 0})
 	if effects.has("spawn_regiment"):
-		var ut: String = String(effects["spawn_regiment"]).capitalize()
+		var raw_ut: String = String(effects["spawn_regiment"])
+		var ut: String = raw_ut.replace("_", " ").capitalize()
+		if unit_defs.has(raw_ut) and (unit_defs[raw_ut] is Dictionary):
+			var ud: Dictionary = unit_defs[raw_ut] as Dictionary
+			var disp: String = String(ud.get("display_name", "")).strip_edges()
+			if disp != "":
+				ut = disp
+			else:
+				var nm: String = String(ud.get("name", "")).strip_edges()
+				if nm != "":
+					ut = nm
 		pills.append({"text": "+1 %s @ Capital" % ut, "positive": true})
 	return pills
 

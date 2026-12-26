@@ -1,0 +1,314 @@
+{
+	"events": [
+		{
+			"choices": [
+				{
+					"effects": {
+						"manpower": 4500,
+						"spawn_regiment": "infantry",
+						"stability": -0.03,
+						"treasury": -80
+					},
+					"flavor": "Expand the elite corps immediately at steep cost.",
+					"label": "Muster a Full Levy"
+				},
+				{
+					"effects": {
+						"manpower": 1800,
+						"stability": 0.05
+					},
+					"flavor": "Preserve the treasury and steady imperial morale.",
+					"label": "Drill Existing Garrisons"
+				}
+			],
+			"description": "Veteran commanders urge a fresh devshirme recruitment drive to bolster our matchlock corps along the contested frontier.",
+			"id": "imperial_janissary_levy",
+			"title": "The Imperial Janissary Levy",
+			"triggers": {
+				"at_war": true,
+				"ideology": "empire",
+				"min_turn": 2,
+				"once_per_campaign": true,
+				"random_chance": 0.65
+			}
+		},
+		{
+			"choices": [
+				{
+					"effects": {
+						"research_progress": 12,
+						"spawn_regiment": "artillery",
+						"treasury": -95
+					},
+					"flavor": "Deploy a siege battery at the capital.",
+					"label": "Cast Imperial Bombards"
+				},
+				{
+					"effects": {
+						"research_progress": 24,
+						"stability": 0.02,
+						"treasury": -40
+					},
+					"flavor": "Advance gunnery research across the empire.",
+					"label": "Document Metallurgical Tables"
+				}
+			],
+			"description": "Master bronze founders offer to cast heavy siege bombards capable of shattering stone citadels within days.",
+			"id": "tophane_cannon_foundry",
+			"title": "The Great Tophane Cannon Foundry",
+			"triggers": {
+				"min_provinces": 4,
+				"min_turn": 2,
+				"once_per_campaign": true,
+				"random_chance": 0.55
+			}
+		},
+		{
+			"choices": [
+				{
+					"effects": {
+						"research_progress": 15,
+						"spawn_regiment": "armor",
+						"treasury": -90
+					},
+					"flavor": "Form a shock squadron at the capital.",
+					"label": "Equip Heavy Cavalry Flankers"
+				},
+				{
+					"effects": {
+						"spawn_regiment": "artillery",
+						"treasury": -65,
+						"war_exhaustion": -0.02
+					},
+					"flavor": "Add bombards and refine field doctrine.",
+					"label": "Standardize the Wagon-Fort"
+				}
+			],
+			"description": "Field captains propose chaining baggage wagons behind bronze culverins while heavy cavalry sweep around enemy flanks.",
+			"id": "tulughma_wagon_fort",
+			"title": "Tulughma & Wagon-Fort Tactics",
+			"triggers": {
+				"at_war": true,
+				"min_turn": 3,
+				"once_per_campaign": true,
+				"random_chance": 0.55
+			}
+		},
+		{
+			"choices": [
+				{
+					"effects": {
+						"manpower": 3000,
+						"stability": 0.06,
+						"treasury": -70
+					},
+					"flavor": "Boost commerce, manpower, and public trust.",
+					"label": "Charter Imperial Waystations"
+				},
+				{
+					"effects": {
+						"stability": -0.03,
+						"treasury": 140
+					},
+					"flavor": "Fill the coffers now at the expense of merchant goodwill.",
+					"label": "Collect Emergency Road Tolls"
+				}
+			],
+			"description": "Merchants petition the court to fortify waystations and wells linking river ports with inland capitals.",
+			"id": "grand_trunk_caravanserais",
+			"title": "Caravanserais of the Grand Trunk Highway",
+			"triggers": {
+				"min_provinces": 5,
+				"min_turn": 3,
+				"once_per_campaign": true,
+				"random_chance": 0.5
+			}
+		},
+		{
+			"choices": [
+				{
+					"effects": {
+						"manpower": 3500,
+						"spawn_regiment": "armor",
+						"treasury": -50,
+						"war_exhaustion": -0.02
+					},
+					"flavor": "Rally cavalry retainers to the royal banner.",
+					"label": "Grant Frontier Land Tenures"
+				},
+				{
+					"effects": {
+						"manpower": -1000,
+						"relations_delta": 5,
+						"stability": 0.06
+					},
+					"flavor": "Centralize authority and calm restless provinces.",
+					"label": "Enforce Court Discipline"
+				}
+			],
+			"description": "Tribal lords riding beneath crimson standards demand stipends and honor in exchange for guarding the mountain passes.",
+			"id": "qizilbash_frontier_council",
+			"title": "Qizilbash Frontier Council",
+			"triggers": {
+				"at_war": true,
+				"ideology": "autocracy",
+				"min_turn": 2,
+				"once_per_campaign": true,
+				"random_chance": 0.6
+			}
+		},
+		{
+			"choices": [
+				{
+					"effects": {
+						"relations_delta": 12,
+						"stability": 0.04,
+						"treasury": -70
+					},
+					"flavor": "Pay escort duties to restore steady maritime trade.",
+					"label": "Issue Safe-Conduct Charters"
+				},
+				{
+					"effects": {
+						"relations_delta": -14,
+						"treasury": 125,
+						"war_exhaustion": 0.01
+					},
+					"flavor": "Seize rival cargoes at the risk of diplomatic anger.",
+					"label": "License Privateer Corsairs"
+				}
+			],
+			"description": "Armed caravels and corsairs intercept pepper and clove convoys along the monsoon sea lanes, inflating port prices.",
+			"id": "indian_ocean_spice_disruption",
+			"title": "Indian Ocean Spice Disruption",
+			"triggers": {
+				"min_turn": 3,
+				"once_per_campaign": true,
+				"random_chance": 0.45
+			}
+		},
+		{
+			"choices": [
+				{
+					"effects": {
+						"stability": 0.09,
+						"treasury": -85,
+						"war_exhaustion": -0.05
+					},
+					"flavor": "Lift stability and soothe a war-weary populace.",
+					"label": "Sponsor the Grand Mosque & Gardens"
+				},
+				{
+					"effects": {
+						"research_progress": 10,
+						"stability": 0.04,
+						"treasury": -35
+					},
+					"flavor": "Modest cost with practical civic resilience.",
+					"label": "Prioritize Cisterns & Bridges"
+				}
+			],
+			"description": "Court architects present blueprints for vaulted domes, marble courtyards, and grand aqueducts celebrating sovereign glory.",
+			"id": "imperial_architecture_golden_age",
+			"title": "Golden Age of Imperial Architecture",
+			"triggers": {
+				"min_provinces": 6,
+				"min_turn": 4,
+				"once_per_campaign": true,
+				"random_chance": 0.45
+			}
+		},
+		{
+			"choices": [
+				{
+					"effects": {
+						"stability": 0.02,
+						"treasury": 165
+					},
+					"flavor": "Direct windfall profits straight into the treasury.",
+					"label": "Levy Customhouse Duties"
+				},
+				{
+					"effects": {
+						"research_progress": 26,
+						"stability": 0.04,
+						"treasury": 55
+					},
+					"flavor": "Turn prosperity into lasting technical mastery.",
+					"label": "Patronize Court Scholars & Astronomers"
+				}
+			],
+			"description": "Peaceful caravan seasons fill royal warehouses with raw silk, brocades, and indigo destined for distant fairs.",
+			"id": "silk_textile_tariff_boom",
+			"title": "Bumper Silk & Textile Tariff",
+			"triggers": {
+				"at_war": false,
+				"min_turn": 2,
+				"once_per_campaign": true,
+				"random_chance": 0.55
+			}
+		},
+		{
+			"choices": [
+				{
+					"effects": {
+						"relations_delta": 10,
+						"research_progress": 22,
+						"treasury": -60
+					},
+					"flavor": "Accelerate military innovation and foreign ties.",
+					"label": "Retain the Foundry Masters"
+				},
+				{
+					"effects": {
+						"relations_delta": -8,
+						"stability": 0.05
+					},
+					"flavor": "Please traditionalist nobles and save silver.",
+					"label": "Dismiss Foreign Entanglements"
+				}
+			],
+			"description": "Foreign master gunners bearing precision brass quadrants and powder recipes seek patronage at the royal court.",
+			"id": "rumi_artillery_advisors",
+			"title": "Rumi Artillery Advisors Arrive",
+			"triggers": {
+				"min_turn": 4,
+				"once_per_campaign": true,
+				"random_chance": 0.5
+			}
+		},
+		{
+			"choices": [
+				{
+					"effects": {
+						"stability": 0.05,
+						"treasury": -80,
+						"war_exhaustion": -0.07
+					},
+					"flavor": "Ease unrest and restore stamina along the front.",
+					"label": "Remit War Taxes & Distribute Grain"
+				},
+				{
+					"effects": {
+						"manpower": -1200,
+						"stability": -0.04,
+						"treasury": 90,
+						"war_exhaustion": 0.03
+					},
+					"flavor": "Keep the campaign funded despite mounting strain.",
+					"label": "Impose Emergency Requisitions"
+				}
+			],
+			"description": "Draft oxen collapse under heavy ammunition trains and provincial governors warn that granaries are running thin.",
+			"id": "supply_road_exhaustion",
+			"title": "Exhaustion Along the Supply Roads",
+			"triggers": {
+				"min_turn": 4,
+				"min_war_exhaustion": 0.08,
+				"once_per_campaign": true,
+				"random_chance": 0.6
+			}
+		}
+	],
+	"schema_version": "1.0.0"
+}

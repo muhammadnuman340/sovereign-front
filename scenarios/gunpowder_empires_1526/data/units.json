@@ -1,0 +1,122 @@
+{
+	"buildings": {
+		"airbase": {
+			"base_cost": 75.0,
+			"coastal_only": false,
+			"cost_step": 45.0,
+			"max_level": 5.0,
+			"name": "Airbase"
+		},
+		"fort": {
+			"base_cost": 60.0,
+			"coastal_only": false,
+			"cost_step": 40.0,
+			"max_level": 5.0,
+			"name": "Fort"
+		},
+		"industry": {
+			"base_cost": 70.0,
+			"coastal_only": false,
+			"cost_step": 45.0,
+			"max_level": 5.0,
+			"name": "Industry"
+		},
+		"infra": {
+			"base_cost": 55.0,
+			"coastal_only": false,
+			"cost_step": 35.0,
+			"max_level": 5.0,
+			"name": "Infrastructure"
+		},
+		"port": {
+			"base_cost": 65.0,
+			"coastal_only": true,
+			"cost_step": 40.0,
+			"max_level": 5.0,
+			"name": "Port"
+		}
+	},
+	"schema_version": "1.0.0",
+	"units": {
+		"air_wing": {
+			"air_range": 3.0,
+			"attack": 15.0,
+			"breakthrough": 0.0,
+			"cost_manpower": 500.0,
+			"cost_treasury": 125.0,
+			"defense": 15.0,
+			"display_name": "Outriders",
+			"domain": "air",
+			"fort_damage": 0.1,
+			"movement": 0.0,
+			"name": "Air Wing",
+			"short_label": "OUT",
+			"strength_per_unit": 25.0,
+			"upkeep": 8.0
+		},
+		"armor": {
+			"air_range": 0.0,
+			"attack": 22.0,
+			"breakthrough": 0.25,
+			"cost_manpower": 750.0,
+			"cost_treasury": 110.0,
+			"defense": 14.0,
+			"display_name": "Heavy Cavalry",
+			"domain": "land",
+			"fort_damage": 0.15,
+			"movement": 1.0,
+			"name": "Armor",
+			"short_label": "CAV",
+			"strength_per_unit": 750.0,
+			"upkeep": 7.0
+		},
+		"artillery": {
+			"air_range": 0.0,
+			"attack": 16.0,
+			"breakthrough": 0.05,
+			"cost_manpower": 600.0,
+			"cost_treasury": 85.0,
+			"defense": 9.0,
+			"display_name": "Siege Bombards",
+			"domain": "land",
+			"fort_damage": 0.45,
+			"movement": 1.0,
+			"name": "Artillery",
+			"short_label": "BMB",
+			"strength_per_unit": 600.0,
+			"upkeep": 5.0
+		},
+		"fleet": {
+			"air_range": 0.0,
+			"attack": 18.0,
+			"breakthrough": 0.0,
+			"cost_manpower": 1200.0,
+			"cost_treasury": 140.0,
+			"defense": 18.0,
+			"display_name": "War Galleys",
+			"domain": "naval",
+			"fort_damage": 0.0,
+			"movement": 1.0,
+			"name": "Fleet",
+			"short_label": "GAL",
+			"strength_per_unit": 5.0,
+			"upkeep": 9.0
+		},
+		"infantry": {
+			"air_range": 0.0,
+			"attack": 10.0,
+			"breakthrough": 0.0,
+			"cost_manpower": 1500.0,
+			"cost_treasury": 45.0,
+			"defense": 13.0,
+			"display_name": "Matchlock Levy",
+			"domain": "land",
+			"fort_damage": 0.0,
+			"movement": 1.0,
+			"name": "Infantry",
+			"short_label": "MLV",
+			"strength_per_unit": 1500.0,
+			"upkeep": 3.0
+		}
+	}
+}

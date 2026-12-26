@@ -1,0 +1,222 @@
+extends SceneTree
+## Verification suite for "Gunpowder Empires: 1526" (Ottoman & Mughal Era) historical scenario mod.
+
+var _failures: int = 0
+
+const EXPECTED_CAPITALS: Dictionary = {
+	"ottoman": "Constantinople",
+	"habsburg": "Vienna",
+	"venice": "Venice",
+	"safavid": "Tabriz",
+	"mamluk": "Cairo",
+	"mughal": "Delhi",
+	"rajput": "Chittor",
+	"deccan": "Bijapur",
+	"vijayanagara": "Hampi",
+	"portugal": "Goa",
+}
+
+const EXPECTED_UNIT_NAMES: Dictionary = {
+	"infantry": "Matchlock Levy",
+	"armor": "Heavy Cavalry",
+	"artillery": "Siege Bombards",
+	"fleet": "War Galleys",
+	"air_wing": "Outriders",
+}
+
+const VALID_FLAG_PATTERNS: Array[String] = [
+	"tricolor_v", "tricolor_h", "nordic_cross", "saltire", "canton", "bicolor_star", "solid"
+]
+
+
+func _init() -> void:
+	print("=== Gunpowder Empires: 1526 Verification Suite ===")
+	_check_engine_mvc_purity()
+	_check_discovery()
+	_check_world_load("builtin", "gunpowder_empires_1526", PackedStringArray())
+	_check_world_load("user_mod", "default", PackedStringArray(["gunpowder_empires_1526"]))
+	_check_20_turn_smoke()
+
+	if _failures == 0:
+		print("ALL GUNPOWDER 1526 CHECKS PASSED (0 failures).")
+		quit(0)
+	else:
+		print("GUNPOWDER 1526 VERIFICATION FAILED (%d failure(s))." % _failures)
+		quit(1)
+
+
+func _assert_true(cond: bool, msg: String) -> void:
+	if not cond:
+		_failures += 1
+		push_error("ASSERT FAILED: %s" % msg)
+
+
+func _check_engine_mvc_purity() -> void:
+	var dir: DirAccess = DirAccess.open("res://scripts/engine")
+	_assert_true(dir != null, "Could not open res://scripts/engine")
+	if dir == null:
+		return
+	var forbidden: Array[String] = [
+		"extends Node", "extends Control", "extends CanvasItem",
+		"extends SceneTree", "Texture2D", "ShaderMaterial", "EventBus", "get_tree()"
+	]
+	var checked: int = 0
+	dir.list_dir_begin()
+	var fn: String = dir.get_next()
+	while fn != "":
+		if fn.ends_with(".gd"):
+			checked += 1
+			var src: String = FileAccess.get_file_as_string("res://scripts/engine/%s" % fn)
+			for tok: String in forbidden:
+				_assert_true(not src.contains(tok), "MVC violation in %s: found '%s'" % [fn, tok])
+		fn = dir.get_next()
+	dir.list_dir_end()
+	_assert_true(checked >= 19, "Expected >=19 engine scripts, found %d" % checked)
+	print("[OK] MVC purity verified across %d engine scripts." % checked)
+
+
+func _check_discovery() -> void:
+	var disc: Dictionary = DataLoader.discover_scenarios()
+	var scens: Array = disc.get("scenarios", []) as Array
+	var warns: Array = disc.get("warnings", []) as Array
+	_assert_true(warns.is_empty(), "Unexpected scenario discovery warnings: %s" % [str(warns)])
+	_assert_true(not scens.is_empty() and String((scens[0] as Dictionary).get("id", "")) == "default", "Default campaign must remain first")
+	var matches: int = 0
+	for sc_v: Variant in scens:
+		var sc: Dictionary = sc_v as Dictionary
+		if String(sc.get("title", "")) == "Gunpowder Empires: 1526":
+			matches += 1
+	_assert_true(matches == 1, "Expected exactly 1 'Gunpowder Empires: 1526' entry in discover_scenarios(), got %d" % matches)
+	print("[OK] discover_scenarios() lists 'Gunpowder Empires: 1526' cleanly (no duplicates).")
+
+
+func _check_world_load(label: String, scenario_id: String, active_mods: PackedStringArray) -> void:
+	var w: WorldState = DataLoader.load_world_state(scenario_id, active_mods)
+	_assert_true(w != null, "[%s] load_world_state returned null" % label)
+	if w == null:
+		return
+
+	_assert_true(w.year == 1526, "[%s] Expected year 1526, got %d" % [label, w.year])
+	_assert_true(w.month == 4, "[%s] Expected month 4, got %d" % [label, w.month])
+	_assert_true(w.get_date_string() == "APR 1526", "[%s] Expected 'APR 1526', got '%s'" % [label, w.get_date_string()])
+	_assert_true(w.player_nation_id == "ottoman", "[%s] Expected player_nation_id 'ottoman', got '%s'" % [label, w.player_nation_id])
+	_assert_true(w.ordered_nation_ids.size() == 10, "[%s] Expected 10 nations, got %d" % [label, w.ordered_nation_ids.size()])
+
+	var graph_val: Dictionary = w.validate_graph()
+	_assert_true(bool(graph_val.get("valid", false)), "[%s] Graph invalid: %s" % [label, str(graph_val.get("errors", []))])
+
+	var owned_land: int = 0
+	for p_id: int in w.ordered_province_ids:
+		var prov: ProvinceData = w.get_province(p_id)
+		if prov != null and (not prov.is_sea):
+			if w.nations.has(prov.owner_id):
+				owned_land += 1
+	_assert_true(owned_land == 100, "[%s] Expected 100 owned land provinces, got %d" % [label, owned_land])
+
+	for nat_id: String in EXPECTED_CAPITALS.keys():
+		var nat: NationData = w.get_nation(nat_id)
+		_assert_true(nat != null, "[%s] Missing nation '%s'" % [label, nat_id])
+		if nat == null:
+			continue
+		_assert_true(VALID_FLAG_PATTERNS.has(nat.flag_pattern), "[%s] Invalid flag_pattern '%s' for %s" % [label, nat.flag_pattern, nat_id])
+		_assert_true(Color.html_is_valid(nat.color_hex), "[%s] Invalid color_hex '%s' for %s" % [label, nat.color_hex, nat_id])
+		for fh: String in nat.flag_colors:
+			_assert_true(Color.html_is_valid(fh), "[%s] Invalid flag_color '%s' for %s" % [label, fh, nat_id])
+		var cap: ProvinceData = w.get_province(nat.capital_id)
+		var exp_cap: String = String(EXPECTED_CAPITALS[nat_id])
+		_assert_true(cap != null and cap.name == exp_cap, "[%s] %s capital mismatch: expected '%s', got '%s'" % [label, nat_id, exp_cap, cap.name if cap != null else "null"])
+
+	# Verify exact starting diplomacy.
+	_check_diplo(w, label, "ottoman", "habsburg", DiplomacyEngine.STATUS_AT_WAR, -85)
+	_check_diplo(w, label, "mughal", "rajput", DiplomacyEngine.STATUS_AT_WAR, -80)
+	_check_diplo(w, label, "mamluk", "portugal", DiplomacyEngine.STATUS_AT_WAR, -75)
+	_check_diplo(w, label, "ottoman", "safavid", DiplomacyEngine.STATUS_TRUCE, -70, 5)
+	_check_diplo(w, label, "ottoman", "mughal", DiplomacyEngine.STATUS_NON_AGGRESSION, 50)
+	_check_diplo(w, label, "habsburg", "venice", DiplomacyEngine.STATUS_ALLIED, 60)
+	_check_diplo(w, label, "deccan", "vijayanagara", DiplomacyEngine.STATUS_NEUTRAL, -65)
+
+	# Verify era unit display names.
+	for u_id: String in EXPECTED_UNIT_NAMES.keys():
+		var exp_name: String = String(EXPECTED_UNIT_NAMES[u_id])
+		var got_name: String = w.get_unit_display_name(u_id)
+		_assert_true(got_name == exp_name, "[%s] Unit '%s' display_name mismatch: expected '%s', got '%s'" % [label, u_id, exp_name, got_name])
+
+	# Verify all 10 custom historical events and pill formatting.
+	_assert_true(w.event_defs.size() == 10, "[%s] Expected 10 custom events, got %d" % [label, w.event_defs.size()])
+	for ev: Dictionary in w.event_defs:
+		_assert_true(String(ev.get("id", "")) != "", "[%s] Event missing id" % label)
+		var choices: Array = ev.get("choices", []) as Array
+		_assert_true(choices.size() >= 2, "[%s] Event '%s' needs >= 2 choices" % [label, String(ev.get("id", ""))])
+		for c_v: Variant in choices:
+			var c: Dictionary = c_v as Dictionary
+			var pills: Array[Dictionary] = EventEngine.format_effect_pills(c.get("effects", {}) as Dictionary, w.unit_defs)
+			_assert_true(not pills.is_empty(), "[%s] Event '%s' choice produced empty pills" % [label, String(ev.get("id", ""))])
+
+	print("[OK] [%s] Date, 10 nations, 100 provinces, capitals, diplomacy, unit labels & 10 events verified." % label)
+
+
+func _check_diplo(
+	w: WorldState,
+	label: String,
+	a: String,
+	b: String,
+	exp_status: String,
+	exp_rel: int,
+	exp_truce_turn: int = -1
+) -> void:
+	var rec: Dictionary = DiplomacyEngine.get_relation_record(w, a, b)
+	var got_status: String = String(rec.get("status", ""))
+	var got_rel: int = int(rec.get("relations", 0))
+	_assert_true(got_status == exp_status, "[%s] %s/%s status expected %s, got %s" % [label, a, b, exp_status, got_status])
+	_assert_true(got_rel == exp_rel, "[%s] %s/%s relations expected %d, got %d" % [label, a, b, exp_rel, got_rel])
+	if exp_truce_turn >= 0:
+		var got_tt: int = int(rec.get("truce_until_turn", 0))
+		_assert_true(got_tt == exp_truce_turn, "[%s] %s/%s truce_until_turn expected %d, got %d" % [label, a, b, exp_truce_turn, got_tt])
+
+
+func _check_20_turn_smoke() -> void:
+	var w: WorldState = DataLoader.load_world_state("gunpowder_empires_1526")
+	_assert_true(w != null, "Smoke test failed to load gunpowder_empires_1526")
+	if w == null:
+		return
+	w.player_nation_id = ""
+	w.ai_enabled = true
+	var custom_events_fired: int = 0
+	var total_battles: int = 0
+
+	for _t: int in range(20):
+		TurnEngine.execute_turn(w)
+		total_battles += w.battle_reports.size()
+		# Evaluate custom historical events for Ottoman Empire each turn.
+		var evs: Array[Dictionary] = EventEngine.evaluate_triggers_for_nation(w, "ottoman")
+		for ev: Dictionary in evs:
+			var ev_res: Dictionary = EventEngine.apply_choice(w, "ottoman", String(ev.get("id", "")), 0)
+			_assert_true(bool(ev_res.get("ok", false)), "Failed applying custom event '%s'" % String(ev.get("id", "")))
+			custom_events_fired += 1
+
+		# Check for NaN / INF across all nations.
+		for nat_id: String in w.ordered_nation_ids:
+			var nat: NationData = w.get_nation(nat_id)
+			_assert_true(not is_nan(float(nat.treasury)) and not is_inf(float(nat.treasury)), "Bad treasury for %s" % nat_id)
+			_assert_true(not is_nan(float(nat.manpower)) and not is_inf(float(nat.manpower)), "Bad manpower for %s" % nat_id)
+			_assert_true(not is_nan(nat.stability) and not is_inf(nat.stability), "Bad stability for %s" % nat_id)
+			_assert_true(not is_nan(nat.war_exhaustion) and not is_inf(nat.war_exhaustion), "Bad war_exhaustion for %s" % nat_id)
+
+		# Check for orphaned units or negative counts.
+		for ak: Variant in w.armies.keys():
+			var arm: ArmyData = w.armies[ak] as ArmyData
+			_assert_true(w.provinces.has(arm.province_id), "Orphan army %s in invalid province %d" % [arm.id, arm.province_id])
+			_assert_true(arm.infantry >= 0 and arm.armor >= 0 and arm.artillery >= 0, "Negative army count on %s" % arm.id)
+		for fk: Variant in w.fleets.keys():
+			var flt: FleetData = w.fleets[fk] as FleetData
+			_assert_true(w.provinces.has(flt.sea_zone_id), "Orphan fleet %s in invalid sea %d" % [flt.id, flt.sea_zone_id])
+			_assert_true(flt.ships >= 0, "Negative fleet ships on %s" % flt.id)
+		for wk: Variant in w.air_wings.keys():
+			var wing: AirWingData = w.air_wings[wk] as AirWingData
+			_assert_true(w.provinces.has(wing.base_province_id), "Orphan air wing %s in invalid province %d" % [wing.id, wing.base_province_id])
+			_assert_true(wing.aircraft >= 0, "Negative wing aircraft on %s" % wing.id)
+
+	_assert_true(custom_events_fired >= 1, "Expected >= 1 custom historical event to trigger in 20 turns, got %d" % custom_events_fired)
+	print("[OK] 20-turn AI-vs-AI smoke test valid: end_date=%s, battles=%d, custom_events_fired=%d, armies=%d, fleets=%d." % [
+		w.get_date_string(), total_battles, custom_events_fired, w.armies.size(), w.fleets.size()
+	])
