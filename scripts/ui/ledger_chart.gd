@@ -106,5 +106,5 @@ func _draw() -> void:
 		draw_rect(Rect2(Vector2(lx, ly - 8.0), Vector2(14.0, 12.0)), line_col, true)
 		var label_name: String = nat.name if nat != null else nat_id
 		if si == 0:
-			label_name = "★ " + label_name
+			label_name = "[YOU] " + label_name
 		draw_string(font, Vector2(lx + 20.0, ly + 2.0), label_name, HORIZONTAL_ALIGNMENT_LEFT, 138.0, 11, Color(0.93, 0.89, 0.78))

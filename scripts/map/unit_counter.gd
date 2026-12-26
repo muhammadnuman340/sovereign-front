@@ -72,14 +72,9 @@ func setup(
 		_label.add_theme_constant_override("outline_size", 2)
 		add_child(_label)
 
-	var glyph: String = "▲ "
-	if domain == "naval":
-		glyph = "⚓ "
-	elif domain == "air":
-		glyph = "✈ "
-	_label.text = glyph + strength_text
-	_label.size = Vector2(COUNTER_W - 2.0, COUNTER_H - 6.0)
-	_label.position = Vector2(-COUNTER_W * 0.5 + 1.0, -COUNTER_H * 0.5 + 5.0)
+	_label.text = strength_text
+	_label.size = Vector2(COUNTER_W - 14.0, COUNTER_H - 6.0)
+	_label.position = Vector2(-COUNTER_W * 0.5 + 12.0, -COUNTER_H * 0.5 + 5.0)
 	queue_redraw()
 
 
@@ -96,6 +91,29 @@ func _draw() -> void:
 	# Outer trim (bright brass for player or queued order, subdued steel otherwise).
 	var trim: Color = Color(0.89, 0.77, 0.49, 1.0) if (is_player_unit or has_order) else Color(0.45, 0.49, 0.55, 0.85)
 	draw_rect(bg_rect, trim, false, 1.6 if has_order else 1.2)
+
+	# Vector domain emblem (Web-font safe, zero tofu boxes).
+	if not is_unknown_intel:
+		var ec: Vector2 = Vector2(-half.x + 7.0, 2.5)
+		var ecol: Color = Color(0.92, 0.84, 0.62, 0.95)
+		if domain == "naval":
+			draw_line(ec + Vector2(-3.2, 1.5), ec + Vector2(3.2, 1.5), Color(0.45, 0.82, 0.96, 0.95), 1.6)
+			draw_line(ec + Vector2(0.0, -3.5), ec + Vector2(0.0, 2.5), Color(0.45, 0.82, 0.96, 0.95), 1.6)
+		elif domain == "air":
+			var wing: PackedVector2Array = PackedVector2Array([
+				ec + Vector2(0.0, -3.8),
+				ec + Vector2(4.0, 2.6),
+				ec + Vector2(0.0, 0.8),
+				ec + Vector2(-4.0, 2.6),
+			])
+			draw_colored_polygon(wing, Color(0.96, 0.72, 0.28, 0.95))
+		else:
+			var tri: PackedVector2Array = PackedVector2Array([
+				ec + Vector2(0.0, -3.6),
+				ec + Vector2(3.8, 2.8),
+				ec + Vector2(-3.8, 2.8),
+			])
+			draw_colored_polygon(tri, ecol)
 
 	# Entrenchment shield badge (top-left corner).
 	if entrenchment > 0 and domain == "land":

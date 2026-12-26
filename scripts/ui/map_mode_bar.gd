@@ -3,15 +3,15 @@ extends VBoxContainer
 ## Compact right-edge War-Room bar with 6 instant GPU map modes, Fog toggle, and color legend pill.
 
 const MODE_LABELS: Array[Dictionary] = [
-	{"id": PaletteEncoder.MODE_POLITICAL, "label": "Political"},
-	{"id": PaletteEncoder.MODE_TERRAIN, "label": "Terrain"},
-	{"id": PaletteEncoder.MODE_DIPLOMACY, "label": "Diplomacy"},
-	{"id": PaletteEncoder.MODE_SUPPLY, "label": "Supply"},
-	{"id": PaletteEncoder.MODE_ECONOMY, "label": "Economy"},
-	{"id": PaletteEncoder.MODE_UNREST, "label": "Unrest"},
+	{"id": PaletteEncoder.MODE_POLITICAL, "label": "Pol", "full": "Political"},
+	{"id": PaletteEncoder.MODE_TERRAIN, "label": "Terr", "full": "Terrain"},
+	{"id": PaletteEncoder.MODE_DIPLOMACY, "label": "Diplo", "full": "Diplomacy"},
+	{"id": PaletteEncoder.MODE_SUPPLY, "label": "Supp", "full": "Supply"},
+	{"id": PaletteEncoder.MODE_ECONOMY, "label": "Econ", "full": "Economy"},
+	{"id": PaletteEncoder.MODE_UNREST, "label": "Unr", "full": "Unrest"},
 ]
 
-@onready var _mode_buttons_box: VBoxContainer = $BarPanel/VBox/ModesList
+@onready var _mode_buttons_box: GridContainer = $BarPanel/VBox/ModesList
 @onready var _fog_button: Button = $BarPanel/VBox/FogButton
 @onready var _legend_title: Label = $LegendPanel/LegendVBox/LegendTitle
 @onready var _legend_rows: VBoxContainer = $LegendPanel/LegendVBox/LegendRows
@@ -19,14 +19,50 @@ const MODE_LABELS: Array[Dictionary] = [
 var _active_mode: String = PaletteEncoder.MODE_POLITICAL
 var _fog_enabled: bool = true
 var _buttons_by_mode: Dictionary = {}
+var _sb_active: StyleBoxFlat = null
+var _sb_inactive: StyleBoxFlat = null
 
 
 func _ready() -> void:
+	_sb_active = StyleBoxFlat.new()
+	_sb_active.set_corner_radius_all(5)
+	_sb_active.set_border_width_all(2)
+	_sb_active.content_margin_left = 6.0
+	_sb_active.content_margin_right = 6.0
+	_sb_active.content_margin_top = 4.0
+	_sb_active.content_margin_bottom = 4.0
+	_sb_active.bg_color = Color(0.22, 0.19, 0.11, 0.96)
+	_sb_active.border_color = Color(0.92, 0.78, 0.48, 1.0)
+
+	_sb_inactive = StyleBoxFlat.new()
+	_sb_inactive.set_corner_radius_all(5)
+	_sb_inactive.set_border_width_all(1)
+	_sb_inactive.content_margin_left = 6.0
+	_sb_inactive.content_margin_right = 6.0
+	_sb_inactive.content_margin_top = 4.0
+	_sb_inactive.content_margin_bottom = 4.0
+	_sb_inactive.bg_color = Color(0.118, 0.145, 0.192, 0.92)
+	_sb_inactive.border_color = Color(0.486, 0.392, 0.212, 0.75)
+
 	_build_mode_buttons()
 	_fog_button.pressed.connect(_on_fog_toggled)
 	EventBus.map_mode_changed.connect(_on_external_mode_changed)
 	EventBus.fog_of_war_toggled.connect(_on_external_fog_changed)
 	_refresh_visuals()
+
+
+## Compact layout while the Province Inspector sheet is open: hides title and
+## legend and switches to a 3-column grid so the bar stays short.
+func set_compact(compact: bool) -> void:
+	$BarPanel/VBox/Title.visible = not compact
+	$BarPanel/VBox/HSeparator.visible = not compact
+	$LegendPanel.visible = not compact
+	_mode_buttons_box.columns = 3 if compact else 2
+	custom_minimum_size.x = 232.0 if compact else 166.0
+	_fog_button.custom_minimum_size.x = 214.0 if compact else 148.0
+	offset_left = -238.0 if compact else -172.0
+	offset_bottom = offset_top + 10.0
+	reset_size()
 
 
 func _build_mode_buttons() -> void:
@@ -37,16 +73,20 @@ func _build_mode_buttons() -> void:
 	for m_def: Dictionary in MODE_LABELS:
 		var mid: String = String(m_def["id"])
 		var btn: Button = Button.new()
-		btn.custom_minimum_size = Vector2(114.0, 48.0)
+		btn.custom_minimum_size = Vector2(72.0, 48.0)
+		btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		btn.text = String(m_def["label"])
+		btn.tooltip_text = String(m_def["full"])
 		btn.add_theme_font_size_override("font_size", 12)
-		btn.pressed.connect(func() -> void:
-			_active_mode = mid
-			_refresh_visuals()
-			EventBus.map_mode_changed.emit(mid)
-		)
+		btn.pressed.connect(_on_mode_button_pressed.bind(mid))
 		_mode_buttons_box.add_child(btn)
 		_buttons_by_mode[mid] = btn
+
+
+func _on_mode_button_pressed(mid: String) -> void:
+	_active_mode = mid
+	_refresh_visuals()
+	EventBus.map_mode_changed.emit(mid)
 
 
 func _on_fog_toggled() -> void:
@@ -72,22 +112,12 @@ func _refresh_visuals() -> void:
 		var mid: String = String(mid_v)
 		var btn: Button = _buttons_by_mode[mid] as Button
 		var active: bool = mid == _active_mode
-		var sb: StyleBoxFlat = StyleBoxFlat.new()
-		sb.set_corner_radius_all(5)
-		sb.set_border_width_all(2 if active else 1)
-		sb.content_margin_left = 8.0
-		sb.content_margin_right = 8.0
-		sb.content_margin_top = 6.0
-		sb.content_margin_bottom = 6.0
 		if active:
-			sb.bg_color = Color(0.22, 0.19, 0.11, 0.96)
-			sb.border_color = Color(0.92, 0.78, 0.48, 1.0)
+			btn.add_theme_stylebox_override("normal", _sb_active)
 			btn.add_theme_color_override("font_color", Color(0.96, 0.86, 0.56, 1.0))
 		else:
-			sb.bg_color = Color(0.118, 0.145, 0.192, 0.92)
-			sb.border_color = Color(0.486, 0.392, 0.212, 0.75)
+			btn.add_theme_stylebox_override("normal", _sb_inactive)
 			btn.add_theme_color_override("font_color", Color(0.86, 0.83, 0.75, 0.92))
-		btn.add_theme_stylebox_override("normal", sb)
 
 	_fog_button.text = "Fog: ON" if _fog_enabled else "Fog: OFF"
 	_fog_button.add_theme_color_override(

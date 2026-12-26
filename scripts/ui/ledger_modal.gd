@@ -45,10 +45,12 @@ func _ready() -> void:
 	_metric_treas_btn.pressed.connect(func() -> void: _set_metric("treasury"))
 
 	EventBus.open_ledger_modal_requested.connect(open_modal)
-	EventBus.world_state_changed.connect(func() -> void:
-		if visible:
-			refresh()
-	)
+	EventBus.world_state_changed.connect(_on_world_state_changed)
+
+
+func _on_world_state_changed() -> void:
+	if visible:
+		refresh()
 
 
 func set_world(world: WorldState) -> void:
@@ -140,7 +142,7 @@ func _rebuild_powers_table() -> void:
 		row.add_child(badge)
 
 		var name_lbl: Label = Label.new()
-		name_lbl.text = nat.name + (" ★" if nat.id == _world.player_nation_id else "")
+		name_lbl.text = nat.name + (" [YOU]" if nat.id == _world.player_nation_id else "")
 		name_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		name_lbl.add_theme_font_size_override("font_size", 13)
 		row.add_child(name_lbl)

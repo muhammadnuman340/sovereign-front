@@ -44,9 +44,11 @@ func configure_new_campaign(
 	pending_warnings = p_warnings.duplicate()
 
 
-func configure_loaded_campaign(world: WorldState) -> void:
+func configure_loaded_campaign(world: WorldState, p_active_mods: PackedStringArray = PackedStringArray()) -> void:
 	launch_mode = "load"
+	active_mods = p_active_mods.duplicate()
 	pending_loaded_world = world
+	pending_warnings.clear()
 	if world != null:
 		scenario_id = world.scenario_id
 		player_nation_id = world.player_nation_id
@@ -57,7 +59,16 @@ func configure_loaded_campaign(world: WorldState) -> void:
 func consume_loaded_world() -> WorldState:
 	var w: WorldState = pending_loaded_world
 	pending_loaded_world = null
+	launch_mode = "default"
 	return w
+
+
+func reset_to_default() -> void:
+	launch_mode = "default"
+	scenario_id = "default"
+	active_mods = PackedStringArray()
+	pending_loaded_world = null
+	pending_warnings.clear()
 
 
 func load_settings() -> void:

@@ -92,7 +92,11 @@ func _process(_delta: float) -> void:
 			if img != null:
 				img.save_png(_capture_path)
 				print("TitleScreen: Saved preview screenshot to %s (%dx%d)" % [_capture_path, img.get_width(), img.get_height()])
-			get_tree().quit(0)
+			var am: Node = get_node_or_null("/root/AudioManager")
+			if am != null and am.has_method("request_quit"):
+				am.call("request_quit", 0)
+			else:
+				get_tree().quit(0)
 
 
 func _notification(what: int) -> void:
@@ -290,7 +294,8 @@ func _on_continue_pressed() -> void:
 		return
 	var res: Dictionary = SaveManager.load_slot(slot_id)
 	if bool(res.get("ok", false)) and res.get("world") is WorldState:
-		GameSession.configure_loaded_campaign(res["world"] as WorldState)
+		var mods: PackedStringArray = res.get("active_mods", PackedStringArray()) as PackedStringArray
+		GameSession.configure_loaded_campaign(res["world"] as WorldState, mods)
 		get_tree().change_scene_to_file("res://scenes/Main.tscn")
 	else:
 		_warning_lbl.text = String(res.get("error", "Save could not be loaded."))
@@ -318,8 +323,8 @@ func _on_settings_pressed() -> void:
 	_settings_modal.open_modal()
 
 
-func _on_slot_loaded(world: WorldState, _slot_id: String) -> void:
-	GameSession.configure_loaded_campaign(world)
+func _on_slot_loaded(world: WorldState, _slot_id: String, loaded_mods: PackedStringArray = PackedStringArray()) -> void:
+	GameSession.configure_loaded_campaign(world, loaded_mods)
 	get_tree().change_scene_to_file("res://scenes/Main.tscn")
 
 

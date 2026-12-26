@@ -100,7 +100,8 @@ static func resolve_land_battle(
 	target_prov: ProvinceData,
 	is_amphibious: bool,
 	attacker_air_bonus: float,
-	defender_air_bonus: float
+	defender_air_bonus: float,
+	allow_capture: bool = true
 ) -> Dictionary:
 	var atk_nat: NationData = world.get_nation(attacker.nation_id)
 	var def_nat: NationData = world.get_nation(defender.nation_id)
@@ -180,17 +181,18 @@ static func resolve_land_battle(
 			defender_destroyed = true
 
 		if attacker.get_total_strength() > 0:
-			var merge_target: ArmyData = world.get_nation_army_in_province(attacker.nation_id, target_prov.id)
-			if merge_target != null and merge_target.id != attacker.id:
-				merge_target.merge_from(attacker)
-				merge_target.moved_this_turn = true
-				world.armies.erase(attacker.id)
-			else:
-				attacker.province_id = target_prov.id
-				attacker.entrenchment = 0
-				attacker.moved_this_turn = true
-			target_prov.controller_id = attacker.nation_id
-			captured = true
+			if allow_capture:
+				var merge_target: ArmyData = world.get_nation_army_in_province(attacker.nation_id, target_prov.id)
+				if merge_target != null and merge_target.id != attacker.id:
+					merge_target.merge_from(attacker)
+					merge_target.moved_this_turn = true
+					world.armies.erase(attacker.id)
+				else:
+					attacker.province_id = target_prov.id
+					attacker.entrenchment = 0
+					attacker.moved_this_turn = true
+				target_prov.controller_id = attacker.nation_id
+				captured = true
 		else:
 			world.armies.erase(attacker.id)
 	else:
@@ -250,7 +252,8 @@ static func resolve_naval_battle(
 	world: WorldState,
 	attacker: FleetData,
 	defender: FleetData,
-	sea_zone: ProvinceData
+	sea_zone: ProvinceData,
+	allow_advance: bool = true
 ) -> Dictionary:
 	var atk_nat: NationData = world.get_nation(attacker.nation_id)
 	var def_nat: NationData = world.get_nation(defender.nation_id)
@@ -279,8 +282,15 @@ static func resolve_naval_battle(
 			else:
 				world.fleets.erase(defender.id)
 		if attacker.ships > 0:
-			attacker.sea_zone_id = sea_zone.id
-			attacker.moved_this_turn = true
+			if allow_advance:
+				var merge_f: FleetData = world.get_nation_fleet_in_sea_zone(attacker.nation_id, sea_zone.id)
+				if merge_f != null and merge_f.id != attacker.id:
+					merge_f.merge_from(attacker)
+					merge_f.moved_this_turn = true
+					world.fleets.erase(attacker.id)
+				else:
+					attacker.sea_zone_id = sea_zone.id
+					attacker.moved_this_turn = true
 		else:
 			world.fleets.erase(attacker.id)
 	else:

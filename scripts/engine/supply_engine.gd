@@ -15,8 +15,12 @@ static func is_sea_zone_blockaded_for(world: WorldState, sea_zone_id: int, natio
 	for fleet: FleetData in world.get_fleets_in_sea_zone(sea_zone_id):
 		if fleet.nation_id == nation_id:
 			friendly_ships += fleet.ships
-		else:
+		elif DiplomacyEngine.is_at_war(world, nation_id, fleet.nation_id):
 			hostile_ships += fleet.ships
+		else:
+			var st: String = DiplomacyEngine.get_status(world, nation_id, fleet.nation_id)
+			if st == DiplomacyEngine.STATUS_ALLIED or st == DiplomacyEngine.STATUS_VASSAL:
+				friendly_ships += fleet.ships
 	return hostile_ships > friendly_ships and hostile_ships > 0
 
 
@@ -47,7 +51,7 @@ static func get_blockade_tax_penalty(world: WorldState, prov: ProvinceData, nati
 	var max_penalty: float = 0.25
 	for s_id: int in prov.adjacent_sea_zones:
 		for fleet: FleetData in world.get_fleets_in_sea_zone(s_id):
-			if fleet.nation_id == nation_id:
+			if not DiplomacyEngine.is_at_war(world, nation_id, fleet.nation_id):
 				continue
 			var enemy_nat: NationData = world.get_nation(fleet.nation_id)
 			if enemy_nat != null:
@@ -55,6 +59,19 @@ static func get_blockade_tax_penalty(world: WorldState, prov: ProvinceData, nati
 				var extra: float = float(e_mods.get("blockade_tax_penalty_bonus", 0.0))
 				max_penalty = maxf(max_penalty, minf(0.80, 0.25 + extra))
 	return max_penalty
+
+
+static func _can_supply_traverse(world: WorldState, nation_id: String, controller_id: String) -> bool:
+	if controller_id == "":
+		return false
+	if controller_id == nation_id:
+		return true
+	var st: String = DiplomacyEngine.get_status(world, nation_id, controller_id)
+	return (
+		st == DiplomacyEngine.STATUS_ALLIED
+		or st == DiplomacyEngine.STATUS_VASSAL
+		or st == DiplomacyEngine.STATUS_MILITARY_ACCESS
+	)
 
 
 static func recompute_all_supply(world: WorldState) -> void:
@@ -85,12 +102,19 @@ static func recompute_all_supply(world: WorldState) -> void:
 		var sup_map: Dictionary = supplied_by_nation.get(army.nation_id, {}) as Dictionary
 		army.out_of_supply = not sup_map.has(army.province_id)
 
-	# Update fleet out_of_supply flags (supplied if adjacent to any supplied friendly port/coast or un-blockaded sea connected to one).
+	# Update fleet out_of_supply flags with per-nation reachable sea cache.
+	var sea_sup_by_nation: Dictionary = {}
 	for key: Variant in world.fleets.keys():
 		var fleet: FleetData = world.fleets[key] as FleetData
 		if fleet == null:
 			continue
-		var sea_sup: Dictionary = _compute_reachable_seas(world, fleet.nation_id, supplied_by_nation.get(fleet.nation_id, {}) as Dictionary)
+		if not sea_sup_by_nation.has(fleet.nation_id):
+			sea_sup_by_nation[fleet.nation_id] = _compute_reachable_seas(
+				world,
+				fleet.nation_id,
+				supplied_by_nation.get(fleet.nation_id, {}) as Dictionary
+			)
+		var sea_sup: Dictionary = sea_sup_by_nation[fleet.nation_id] as Dictionary
 		fleet.out_of_supply = not sea_sup.has(fleet.sea_zone_id)
 
 
@@ -115,6 +139,21 @@ static func _compute_nation_supply(world: WorldState, nation_id: String) -> Dict
 				visited_land[prov.id] = true
 				land_queue.append(prov.id)
 
+	# Emergency temporary supply hub fallback when capital falls and no infra >= 3 hub exists.
+	if land_queue.is_empty():
+		var best_hub_id: int = -1
+		var best_score: int = -1
+		for p_id: int in world.ordered_province_ids:
+			var prov: ProvinceData = world.get_province(p_id)
+			if prov != null and (not prov.is_sea) and prov.controller_id == nation_id:
+				var score: int = prov.base_tax * 10 + prov.infra_lvl
+				if score > best_score:
+					best_score = score
+					best_hub_id = prov.id
+		if best_hub_id > 0:
+			visited_land[best_hub_id] = true
+			land_queue.append(best_hub_id)
+
 	var changed: bool = true
 	while changed:
 		changed = false
@@ -130,7 +169,7 @@ static func _compute_nation_supply(world: WorldState, nation_id: String) -> Dict
 				if nb == null:
 					continue
 				if not nb.is_sea:
-					if nb.controller_id == nation_id and (not visited_land.has(n_id)):
+					if _can_supply_traverse(world, nation_id, nb.controller_id) and (not visited_land.has(n_id)):
 						visited_land[n_id] = true
 						land_queue.append(n_id)
 						changed = true
@@ -159,7 +198,7 @@ static func _compute_nation_supply(world: WorldState, nation_id: String) -> Dict
 						sea_queue.append(n_id)
 						changed = true
 				else:
-					if nb.controller_id == nation_id and nb.is_coastal and (not visited_land.has(n_id)):
+					if _can_supply_traverse(world, nation_id, nb.controller_id) and nb.is_coastal and (not visited_land.has(n_id)):
 						visited_land[n_id] = true
 						land_queue.append(n_id)
 						changed = true

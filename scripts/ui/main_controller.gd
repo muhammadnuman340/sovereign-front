@@ -8,8 +8,10 @@ extends Node
 @onready var _game_hud: GameHUD = $HUD/SafeArea/RootLayout/GameHUD
 @onready var _hint_banner: PanelContainer = $HUD/SafeArea/RootLayout/HintBanner
 @onready var _inspector: ProvinceInspector = $HUD/SafeArea/RootLayout/ProvinceInspector
+@onready var _map_mode_bar: MapModeBar = $HUD/SafeArea/MapModeOverlay/MapModeBar
 
 @onready var _onboarding_overlay: OnboardingOverlay = $ModalsLayer/ModalRoot/OnboardingOverlay
+@onready var _modal_dimmer: ColorRect = $ModalsLayer/ModalRoot/ModalDimmer
 @onready var _tech_modal: TechTreeModal = $ModalsLayer/ModalRoot/TechTreeModal
 @onready var _policy_modal: PolicyModal = $ModalsLayer/ModalRoot/PolicyModal
 @onready var _diplomacy_modal: DiplomacyModal = $ModalsLayer/ModalRoot/DiplomacyModal
@@ -19,6 +21,7 @@ extends Node
 @onready var _pause_modal: PauseMenuModal = $ModalsLayer/ModalRoot/PauseMenuModal
 @onready var _saveload_modal: SaveLoadModal = $ModalsLayer/ModalRoot/SaveLoadModal
 @onready var _settings_modal: SettingsModal = $ModalsLayer/ModalRoot/SettingsModal
+@onready var _outcome_modal: CampaignOutcomeModal = $ModalsLayer/ModalRoot/CampaignOutcomeModal
 
 @onready var _war_dialog: PanelContainer = $ModalsLayer/ModalRoot/WarConfirmDialog
 @onready var _war_msg: Label = $ModalsLayer/ModalRoot/WarConfirmDialog/VBox/Message
@@ -35,6 +38,7 @@ var _world: WorldState = null
 var _pending_war_order: Dictionary = {}
 var _active_peace_offer: Dictionary = {}
 var _active_mods: PackedStringArray = PackedStringArray()
+var _outcome_shown: bool = false
 var _capture_path: String = ""
 var _preview_mode: String = "mapmodes"
 var _capture_frames_left: int = -1
@@ -54,31 +58,40 @@ func _ready() -> void:
 	EventBus.peace_treaty_signed.connect(_on_peace_treaty_signed)
 	EventBus.event_choice_selected.connect(_on_event_choice_selected)
 
-	EventBus.open_pause_menu_requested.connect(func() -> void: _pause_modal.open_modal())
-	EventBus.open_save_load_modal_requested.connect(func(allow_save: bool) -> void: _saveload_modal.open_modal(_world, allow_save))
-	EventBus.open_settings_modal_requested.connect(func() -> void: _settings_modal.open_modal())
+	EventBus.open_pause_menu_requested.connect(_on_open_pause_menu)
+	EventBus.open_save_load_modal_requested.connect(_on_open_save_load_modal)
+	EventBus.open_settings_modal_requested.connect(_on_open_settings_modal)
 	EventBus.return_to_title_requested.connect(_return_to_title)
 
-	_pause_modal.save_requested.connect(func() -> void: _saveload_modal.open_modal(_world, true))
-	_pause_modal.load_requested.connect(func() -> void: _saveload_modal.open_modal(_world, true))
-	_pause_modal.settings_requested.connect(func() -> void: _settings_modal.open_modal())
+	_pause_modal.save_requested.connect(_on_pause_open_save_load)
+	_pause_modal.load_requested.connect(_on_pause_open_save_load)
+	_pause_modal.settings_requested.connect(_on_open_settings_modal)
 	_pause_modal.return_to_title_requested.connect(_return_to_title)
 
 	_saveload_modal.slot_loaded.connect(_on_save_slot_loaded)
-	_saveload_modal.slot_saved.connect(func(slot_id: String) -> void:
-		EventBus.status_message.emit("Saved campaign to %s" % slot_id.to_upper())
-	)
+	_saveload_modal.slot_saved.connect(_on_save_slot_saved)
 
-	_cancel_war_btn.pressed.connect(func() -> void:
-		EventBus.ui_click_sfx.emit()
-		_war_dialog.visible = false
-		_pending_war_order.clear()
-	)
+	_outcome_modal.continue_requested.connect(_on_outcome_continue)
+	_outcome_modal.return_to_title_requested.connect(_return_to_title)
+
+	_inspector.visibility_changed.connect(_on_inspector_visibility_changed)
+	_on_inspector_visibility_changed()
+
+	_cancel_war_btn.pressed.connect(_on_cancel_war_pressed)
 	_confirm_war_btn.pressed.connect(_on_confirm_war_pressed)
 
 	_peace_decline_btn.pressed.connect(_on_peace_offer_declined)
 	_peace_conf_btn.pressed.connect(_on_peace_offer_conference)
 	_peace_accept_btn.pressed.connect(_on_peace_offer_white_peace)
+
+	var tracked_modals: Array[Control] = [
+		_tech_modal, _policy_modal, _diplomacy_modal, _peace_modal,
+		_ledger_modal, _event_popup, _war_dialog, _peace_offer_dialog,
+		_outcome_modal, _pause_modal, _saveload_modal, _settings_modal
+	]
+	for m: Control in tracked_modals:
+		m.visibility_changed.connect(_sync_modal_dimmer)
+	_sync_modal_dimmer()
 
 	if not _initialize_world_from_session():
 		return
@@ -88,17 +101,68 @@ func _ready() -> void:
 		_onboarding_overlay.open_tutorial()
 
 
+func _sync_modal_dimmer() -> void:
+	if _modal_dimmer == null:
+		return
+	var any_open: bool = (
+		_tech_modal.visible
+		or _policy_modal.visible
+		or _diplomacy_modal.visible
+		or _peace_modal.visible
+		or _ledger_modal.visible
+		or _event_popup.visible
+		or _war_dialog.visible
+		or _peace_offer_dialog.visible
+		or _outcome_modal.visible
+		or _pause_modal.visible
+		or _saveload_modal.visible
+		or _settings_modal.visible
+	)
+	_modal_dimmer.visible = any_open
+
+
+func _on_open_pause_menu() -> void:
+	_pause_modal.open_modal()
+
+
+func _on_open_save_load_modal(allow_save: bool) -> void:
+	_saveload_modal.open_modal(_world, allow_save, _active_mods)
+
+
+func _on_pause_open_save_load() -> void:
+	_saveload_modal.open_modal(_world, true, _active_mods)
+
+
+func _on_open_settings_modal() -> void:
+	_settings_modal.open_modal()
+
+
+func _on_save_slot_saved(slot_id: String) -> void:
+	EventBus.status_message.emit("Saved campaign to %s" % slot_id.to_upper())
+
+
+func _on_cancel_war_pressed() -> void:
+	EventBus.ui_click_sfx.emit()
+	_war_dialog.visible = false
+	_pending_war_order.clear()
+
+
+func _on_outcome_continue() -> void:
+	_outcome_shown = true
+
+
 func _initialize_world_from_session() -> bool:
 	_active_mods = GameSession.active_mods.duplicate()
+	var launch_mode: String = GameSession.launch_mode
 	var loaded_world: WorldState = GameSession.consume_loaded_world()
-	if loaded_world != null and GameSession.launch_mode == "load":
+	if loaded_world != null and launch_mode == "load":
 		_world = loaded_world
 	else:
 		_world = DataLoader.load_world_state(GameSession.scenario_id, _active_mods)
 		if _world == null:
 			push_error("MainController: Failed to load scenario '%s'." % GameSession.scenario_id)
 			return false
-		if GameSession.launch_mode == "new":
+		if launch_mode == "new":
 			if _world.nations.has(GameSession.player_nation_id):
 				_world.player_nation_id = GameSession.player_nation_id
 			_world.ai_difficulty = GameSession.ai_difficulty
@@ -106,6 +170,7 @@ func _initialize_world_from_session() -> bool:
 			FogEngine.compute_visibility(_world, _world.player_nation_id)
 			TurnEngine.compute_economy_preview(_world)
 
+	_outcome_shown = _world.campaign_outcome != ""
 	_bind_world_to_views()
 	if not GameSession.pending_warnings.is_empty():
 		EventBus.status_message.emit(GameSession.pending_warnings[0])
@@ -137,11 +202,36 @@ func _bind_world_to_views() -> void:
 	EventBus.world_state_changed.emit()
 
 
-func _on_save_slot_loaded(loaded_world: WorldState, slot_id: String) -> void:
+func _reset_transient_ui_state() -> void:
+	_pending_war_order.clear()
+	_active_peace_offer.clear()
+	_outcome_shown = false
+	_tech_modal.visible = false
+	_policy_modal.visible = false
+	_diplomacy_modal.visible = false
+	_peace_modal.visible = false
+	_ledger_modal.visible = false
+	_event_popup.visible = false
+	_pause_modal.visible = false
+	_saveload_modal.visible = false
+	_settings_modal.visible = false
+	_outcome_modal.visible = false
+	_war_dialog.visible = false
+	_peace_offer_dialog.visible = false
+	_game_hud.close_report_drawer()
+	_world_map.reset_interaction_state()
+	_sync_modal_dimmer()
+	EventBus.province_selected.emit(-1)
+	EventBus.map_mode_changed.emit(PaletteEncoder.MODE_POLITICAL)
+
+
+func _on_save_slot_loaded(loaded_world: WorldState, slot_id: String, loaded_mods: PackedStringArray = PackedStringArray()) -> void:
 	if loaded_world == null:
 		return
 	_world = loaded_world
-	_active_mods = PackedStringArray()
+	_active_mods = loaded_mods.duplicate()
+	_reset_transient_ui_state()
+	_outcome_shown = _world.campaign_outcome != ""
 	_bind_world_to_views()
 	EventBus.campaign_loaded_from_slot.emit(slot_id)
 	EventBus.status_message.emit("Loaded %s (Turn %d)" % [slot_id.to_upper(), _world.turn_number])
@@ -149,17 +239,16 @@ func _on_save_slot_loaded(loaded_world: WorldState, slot_id: String) -> void:
 
 func _return_to_title() -> void:
 	if _world != null:
-		SaveManager.autosave_rolling(_world)
+		SaveManager.autosave_rolling(_world, SaveManager.SAVES_DIR, _active_mods)
+	GameSession.reset_to_default()
 	get_tree().change_scene_to_file("res://scenes/TitleScreen.tscn")
 
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_PAUSED:
 		if _world != null:
-			SaveManager.autosave_rolling(_world)
+			SaveManager.autosave_rolling(_world, SaveManager.SAVES_DIR, _active_mods)
 	elif what == NOTIFICATION_WM_GO_BACK_REQUEST:
-		if _world != null:
-			SaveManager.autosave_rolling(_world)
 		_handle_back_action()
 
 
@@ -179,6 +268,9 @@ func _handle_back_action() -> void:
 		_saveload_modal.close_modal()
 	elif _pause_modal.visible:
 		_pause_modal.close_modal()
+	elif _outcome_modal.visible:
+		_outcome_modal.visible = false
+		_outcome_shown = true
 	elif _war_dialog.visible:
 		_war_dialog.visible = false
 		_pending_war_order.clear()
@@ -210,9 +302,12 @@ func _parse_preview_flag() -> void:
 	for arg: String in OS.get_cmdline_user_args():
 		if arg.begins_with("--preview-mode="):
 			_preview_mode = arg.substr("--preview-mode=".length())
+		elif arg.begins_with("--ui-scale="):
+			var sc: float = clampf(float(arg.substr("--ui-scale=".length())), 0.8, 1.35)
+			get_tree().root.content_scale_factor = sc
 		elif arg.begins_with("--capture-preview="):
 			_capture_path = arg.substr("--capture-preview=".length())
-			_capture_frames_left = 12
+			_capture_frames_left = 14
 	if _capture_path != "":
 		_setup_preview_state()
 
@@ -227,6 +322,14 @@ func _setup_preview_state() -> void:
 		EventBus.units_changed.emit()
 		EventBus.world_state_changed.emit()
 		_ledger_modal.open_modal("graphs")
+	elif _preview_mode == "hud_inspector":
+		_world.fog_of_war_enabled = true
+		FogEngine.compute_visibility(_world, _world.player_nation_id)
+		var p_nat: NationData = _world.get_nation(_world.player_nation_id)
+		var cap_id: int = p_nat.capital_id if p_nat != null else 1
+		EventBus.fog_of_war_toggled.emit(true)
+		EventBus.map_mode_changed.emit(PaletteEncoder.MODE_POLITICAL)
+		EventBus.province_selected.emit(cap_id)
 	elif _preview_mode == "mapmodes":
 		_world.fog_of_war_enabled = true
 		FogEngine.compute_visibility(_world, _world.player_nation_id)
@@ -249,7 +352,11 @@ func _process(_delta: float) -> void:
 			if img != null:
 				img.save_png(_capture_path)
 				print("MainController: Saved preview screenshot to %s (%dx%d)" % [_capture_path, img.get_width(), img.get_height()])
-			get_tree().quit(0)
+			var am: Node = get_node_or_null("/root/AudioManager")
+			if am != null and am.has_method("request_quit"):
+				am.call("request_quit", 0)
+			else:
+				get_tree().quit(0)
 
 
 func _on_province_selected(province_id: int) -> void:
@@ -259,9 +366,12 @@ func _on_province_selected(province_id: int) -> void:
 func _on_end_turn_requested() -> void:
 	if _world == null:
 		return
+	if _event_popup.visible or _war_dialog.visible or _peace_offer_dialog.visible or _outcome_modal.visible:
+		EventBus.status_message.emit("Resolve the open dispatch before ending turn.")
+		return
 	var reports: Array[Dictionary] = TurnEngine.execute_turn(_world)
 	if _world.turn_number % 3 == 0:
-		SaveManager.autosave_rolling(_world)
+		SaveManager.autosave_rolling(_world, SaveManager.SAVES_DIR, _active_mods)
 
 	EventBus.turn_resolved.emit(_world.turn_number, reports)
 	EventBus.map_palette_dirty.emit()
@@ -270,7 +380,10 @@ func _on_end_turn_requested() -> void:
 	EventBus.world_state_changed.emit()
 	EventBus.status_message.emit("Turn %d (%s) - %d battle(s)" % [_world.turn_number, _world.get_date_string(), reports.size()])
 
-	if not _world.pending_events.is_empty():
+	if _world.campaign_outcome != "" and (not _outcome_shown):
+		_outcome_shown = true
+		_outcome_modal.open_outcome(_world, _world.campaign_outcome)
+	elif not _world.pending_events.is_empty():
 		_event_popup.show_event(_world.pending_events[0])
 	else:
 		_check_pending_peace_offers()
@@ -281,18 +394,20 @@ func _check_pending_peace_offers() -> void:
 		return
 	if _peace_offer_dialog.visible or _peace_modal.visible:
 		return
-	var offer: Dictionary = _world.pending_peace_offers[0]
-	var enemy_id: String = String(offer.get("nation_id", ""))
-	if not DiplomacyEngine.is_at_war(_world, _world.player_nation_id, enemy_id):
-		_world.pending_peace_offers.remove_at(0)
+	while not _world.pending_peace_offers.is_empty():
+		var offer: Dictionary = _world.pending_peace_offers[0]
+		var enemy_id: String = String(offer.get("nation_id", ""))
+		if not DiplomacyEngine.is_at_war(_world, _world.player_nation_id, enemy_id):
+			_world.pending_peace_offers.remove_at(0)
+			continue
+		_active_peace_offer = offer
+		var e_nat: NationData = _world.get_nation(enemy_id)
+		var e_name: String = e_nat.name if e_nat != null else enemy_id.to_upper()
+		var p_ws: int = DiplomacyEngine.calculate_war_score(_world, _world.player_nation_id, enemy_id)
+		_peace_offer_msg.text = "%s proposes ending hostilities.\nCurrent War Score in your favor: %+d%%\n\nAccept a White Peace, open the Peace Conference, or decline to keep fighting." % [e_name, p_ws]
+		_peace_offer_dialog.visible = true
+		EventBus.peace_offer_received.emit(offer)
 		return
-	_active_peace_offer = offer
-	var e_nat: NationData = _world.get_nation(enemy_id)
-	var e_name: String = e_nat.name if e_nat != null else enemy_id.to_upper()
-	var p_ws: int = DiplomacyEngine.calculate_war_score(_world, _world.player_nation_id, enemy_id)
-	_peace_offer_msg.text = "%s proposes ending hostilities.\nCurrent War Score in your favor: %+d%%\n\nAccept a White Peace, open the Peace Conference, or decline to keep fighting." % [e_name, p_ws]
-	_peace_offer_dialog.visible = true
-	EventBus.peace_offer_received.emit(offer)
 
 
 func _on_peace_offer_declined() -> void:
@@ -301,6 +416,7 @@ func _on_peace_offer_declined() -> void:
 	if _world != null and (not _world.pending_peace_offers.is_empty()):
 		_world.pending_peace_offers.remove_at(0)
 	_active_peace_offer.clear()
+	_check_pending_peace_offers()
 
 
 func _on_peace_offer_conference() -> void:
@@ -329,6 +445,7 @@ func _on_peace_offer_white_peace() -> void:
 			EventBus.units_changed.emit()
 			EventBus.world_state_changed.emit()
 			EventBus.status_message.emit("White Peace signed with %s." % enemy_id.to_upper())
+	_check_pending_peace_offers()
 
 
 func _on_recruit_requested(province_id: int, unit_type: String) -> void:
@@ -495,3 +612,8 @@ func _on_event_choice_selected(event_id: String, choice_index: int) -> void:
 			_event_popup.show_event(_world.pending_events[0])
 		else:
 			_check_pending_peace_offers()
+
+
+func _on_inspector_visibility_changed() -> void:
+	if _map_mode_bar != null:
+		_map_mode_bar.set_compact(_inspector.visible)

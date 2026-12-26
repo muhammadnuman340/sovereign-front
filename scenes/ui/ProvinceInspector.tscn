@@ -54,7 +54,7 @@ text = "Focus"
 [node name="CloseButton" type="Button" parent="VBox/HeaderRow"]
 custom_minimum_size = Vector2(48, 48)
 layout_mode = 2
-text = "✕"
+text = "X"
 
 [node name="TabsRow" type="HBoxContainer" parent="VBox"]
 layout_mode = 2
@@ -203,14 +203,28 @@ vertical_scroll_mode = 0
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="RecruitPane" type="HBoxContainer" parent="VBox"]
+[node name="RecruitScroll" type="ScrollContainer" parent="VBox"]
 visible = false
+custom_minimum_size = Vector2(0, 74)
 layout_mode = 2
+horizontal_scroll_mode = 2
+vertical_scroll_mode = 0
+
+[node name="RecruitPane" type="HBoxContainer" parent="VBox/RecruitScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
 theme_override_constants/separation = 8
 
-[node name="BuildPane" type="HBoxContainer" parent="VBox"]
+[node name="BuildScroll" type="ScrollContainer" parent="VBox"]
 visible = false
+custom_minimum_size = Vector2(0, 74)
 layout_mode = 2
+horizontal_scroll_mode = 2
+vertical_scroll_mode = 0
+
+[node name="BuildPane" type="HBoxContainer" parent="VBox/BuildScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
 theme_override_constants/separation = 8
 
 [node name="OrdersPane" type="VBoxContainer" parent="VBox"]

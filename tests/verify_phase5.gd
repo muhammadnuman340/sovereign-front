@@ -142,6 +142,7 @@ func _check_scenario_export_and_corrupt_mod() -> void:
 		armies_cfg
 	)
 	_assert_true(bool(exp_res.get("ok", false)), "Scenario mod export failed: %s" % [str(exp_res.get("errors", []))])
+	var actual_slug: String = String(exp_res.get("slug", test_slug))
 
 	# Create a corrupt mod to confirm graceful skip + warning.
 	var c_dir: String = "%s/%s" % [DataLoader.MODS_ROOT, corrupt_slug]
@@ -155,13 +156,13 @@ func _check_scenario_export_and_corrupt_mod() -> void:
 	var warns: Array = disc.get("warnings", []) as Array
 	var found_mod: bool = false
 	for sc_v: Variant in scens:
-		if String((sc_v as Dictionary).get("mod_id", "")) == test_slug:
+		if String((sc_v as Dictionary).get("mod_id", "")) == actual_slug:
 			found_mod = true
-	_assert_true(found_mod, "discover_scenarios() did not find exported mod '%s'" % test_slug)
+	_assert_true(found_mod, "discover_scenarios() did not find exported mod '%s'" % actual_slug)
 	_assert_true(not warns.is_empty(), "Expected warning when skipping corrupt mod '%s'" % corrupt_slug)
 
 	# Load exported mod through DataLoader and confirm custom nation, war, and regiments took effect.
-	var mod_world: WorldState = DataLoader.load_world_state("default", PackedStringArray([test_slug]))
+	var mod_world: WorldState = DataLoader.load_world_state("default", PackedStringArray([actual_slug]))
 	_assert_true(mod_world != null, "Failed loading exported scenario mod")
 	if mod_world != null:
 		_assert_true(mod_world.get_nation("valoria").name == "Grand Valoria Test", "Custom nation name did not load")
@@ -170,7 +171,7 @@ func _check_scenario_export_and_corrupt_mod() -> void:
 		_assert_true(cap_army != null and cap_army.infantry == 6000, "Custom capital regiments (4x1500=6000) did not load")
 
 	# Clean up test mods.
-	_remove_mod_dir(test_slug)
+	_remove_mod_dir(actual_slug)
 	_remove_mod_dir(corrupt_slug)
 	print("[OK] Scenario Editor mod export -> DataLoader round-trip & corrupt mod tolerance verified.")
 

@@ -2,6 +2,7 @@
 .godot/
 *.translation
 
-# Build outputs & archives
+# Build outputs, archives & temp artifacts
 web_build/
 *.zip
+/tmp/

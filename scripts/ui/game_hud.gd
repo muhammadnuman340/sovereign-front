@@ -106,7 +106,7 @@ func refresh() -> void:
 	var active_pol_cnt: int = nat.active_policies.size()
 	_policy_button.text = "Policies (%d)" % active_pol_cnt if active_pol_cnt > 0 else "Policies"
 	var enemy_cnt: int = DiplomacyEngine.get_enemies(_world, nat.id).size()
-	_diplomacy_button.text = "Diplomacy (%d⚔)" % enemy_cnt if enemy_cnt > 0 else "Diplomacy"
+	_diplomacy_button.text = "Diplomacy (%d War)" % enemy_cnt if enemy_cnt > 0 else "Diplomacy"
 
 	_update_report_pill()
 
@@ -128,7 +128,7 @@ func _on_turn_resolved(_turn_num: int, battle_reports: Array) -> void:
 	_populate_report_drawer(battle_reports)
 	if not battle_reports.is_empty():
 		_report_pill.visible = true
-		_report_pill.text = "⚔ %d Battle Report%s" % [battle_reports.size(), "" if battle_reports.size() == 1 else "s"]
+		_report_pill.text = "%d Battle Report%s" % [battle_reports.size(), "" if battle_reports.size() == 1 else "s"]
 
 
 func _update_report_pill() -> void:
@@ -137,7 +137,12 @@ func _update_report_pill() -> void:
 	var cnt: int = _world.battle_reports.size()
 	_report_pill.visible = cnt > 0
 	if cnt > 0:
-		_report_pill.text = "⚔ %d Battle Report%s" % [cnt, "" if cnt == 1 else "s"]
+		_report_pill.text = "%d Battle Report%s" % [cnt, "" if cnt == 1 else "s"]
+
+
+func close_report_drawer() -> void:
+	if _report_drawer != null:
+		_report_drawer.visible = false
 
 
 func _toggle_report_drawer() -> void:

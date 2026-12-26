@@ -101,13 +101,19 @@ void fragment() {
 		int id_u = decode_id(texture(provinces_id_tex, UV + vec2(0.0, -texel.y)));
 		int id_d = decode_id(texture(provinces_id_tex, UV + vec2(0.0, texel.y)));
 
-		int id_l2 = decode_id(texture(provinces_id_tex, UV + vec2(-texel.x * 2.0, 0.0)));
-		int id_r2 = decode_id(texture(provinces_id_tex, UV + vec2(texel.x * 2.0, 0.0)));
-		int id_u2 = decode_id(texture(provinces_id_tex, UV + vec2(0.0, -texel.y * 2.0)));
-		int id_d2 = decode_id(texture(provinces_id_tex, UV + vec2(0.0, texel.y * 2.0)));
-
 		bool diff_1px = (id_l != cid) || (id_r != cid) || (id_u != cid) || (id_d != cid);
-		bool diff_2px = (id_l2 != cid) || (id_r2 != cid) || (id_u2 != cid) || (id_d2 != cid);
+		bool diff_2px = false;
+		int id_l2 = cid;
+		int id_r2 = cid;
+		int id_u2 = cid;
+		int id_d2 = cid;
+		if (is_land) {
+			id_l2 = decode_id(texture(provinces_id_tex, UV + vec2(-texel.x * 2.0, 0.0)));
+			id_r2 = decode_id(texture(provinces_id_tex, UV + vec2(texel.x * 2.0, 0.0)));
+			id_u2 = decode_id(texture(provinces_id_tex, UV + vec2(0.0, -texel.y * 2.0)));
+			id_d2 = decode_id(texture(provinces_id_tex, UV + vec2(0.0, texel.y * 2.0)));
+			diff_2px = (id_l2 != cid) || (id_r2 != cid) || (id_u2 != cid) || (id_d2 != cid);
+		}
 
 		if (diff_1px || diff_2px) {
 			bool is_coast = false;

@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3]
+[gd_scene load_steps=19 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/main_controller.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://scenes/WorldMap.tscn" id="2_world_map"]
@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/SaveLoadModal.tscn" id="15_saveload"]
 [ext_resource type="PackedScene" path="res://scenes/ui/SettingsModal.tscn" id="16_settings"]
 [ext_resource type="PackedScene" path="res://scenes/ui/OnboardingOverlay.tscn" id="17_onboard"]
+[ext_resource type="PackedScene" path="res://scenes/ui/CampaignOutcomeModal.tscn" id="18_outcome"]
 
 [node name="Main" type="Node"]
 script = ExtResource("1_main")
@@ -45,19 +46,10 @@ theme_override_constants/separation = 8
 [node name="GameHUD" parent="HUD/SafeArea/RootLayout" instance=ExtResource("5_game_hud")]
 layout_mode = 2
 
-[node name="MidArea" type="HBoxContainer" parent="HUD/SafeArea/RootLayout"]
+[node name="MidArea" type="Control" parent="HUD/SafeArea/RootLayout"]
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
-
-[node name="MapSpacer" type="Control" parent="HUD/SafeArea/RootLayout/MidArea"]
-layout_mode = 2
-size_flags_horizontal = 3
-mouse_filter = 2
-
-[node name="MapModeBar" parent="HUD/SafeArea/RootLayout/MidArea" instance=ExtResource("12_modes")]
-layout_mode = 2
-size_flags_vertical = 4
 
 [node name="HintBanner" type="PanelContainer" parent="HUD/SafeArea/RootLayout"]
 layout_mode = 2
@@ -74,6 +66,21 @@ text = "Tap any province or sea zone to command  |  Drag to pan  |  Pinch / scro
 visible = false
 layout_mode = 2
 
+[node name="MapModeOverlay" type="Control" parent="HUD/SafeArea"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="MapModeBar" parent="HUD/SafeArea/MapModeOverlay" instance=ExtResource("12_modes")]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -172.0
+offset_top = 112.0
+offset_right = 0.0
+offset_bottom = 390.0
+grow_horizontal = 0
+
 [node name="ModalsLayer" type="CanvasLayer" parent="."]
 layer = 20
 
@@ -87,6 +94,15 @@ mouse_filter = 2
 theme = ExtResource("3_theme")
 
 [node name="OnboardingOverlay" parent="ModalsLayer/ModalRoot" instance=ExtResource("17_onboard")]
+
+[node name="ModalDimmer" type="ColorRect" parent="ModalsLayer/ModalRoot"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.04, 0.06, 0.66)
 
 [node name="TechTreeModal" parent="ModalsLayer/ModalRoot" instance=ExtResource("7_tech")]
 
@@ -105,6 +121,8 @@ theme = ExtResource("3_theme")
 [node name="SaveLoadModal" parent="ModalsLayer/ModalRoot" instance=ExtResource("15_saveload")]
 
 [node name="SettingsModal" parent="ModalsLayer/ModalRoot" instance=ExtResource("16_settings")]
+
+[node name="CampaignOutcomeModal" parent="ModalsLayer/ModalRoot" instance=ExtResource("18_outcome")]
 
 [node name="WarConfirmDialog" type="PanelContainer" parent="ModalsLayer/ModalRoot"]
 visible = false

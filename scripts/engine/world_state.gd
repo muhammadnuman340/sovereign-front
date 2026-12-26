@@ -54,9 +54,14 @@ var ai_enabled: bool = false
 var ai_difficulty: String = "balanced"
 var fog_of_war_enabled: bool = true
 var visible_provinces: Dictionary = {}
+const MAX_HISTORY_SNAPSHOTS: int = 120
+
 var pending_peace_offers: Array[Dictionary] = []
 var history_snapshots: Array[Dictionary] = []
 var peace_treaties_signed: int = 0
+var campaign_outcome: String = "" # "", "victory", "defeat"
+var total_battles_fought: int = 0
+var _tech_def_cache: Dictionary = {}
 
 
 func allocate_uid(prefix: String) -> String:
@@ -641,6 +646,8 @@ func to_dict() -> Dictionary:
 		"pending_peace_offers": pending_peace_offers.duplicate(true),
 		"history_snapshots": history_snapshots.duplicate(true),
 		"peace_treaties_signed": peace_treaties_signed,
+		"campaign_outcome": campaign_outcome,
+		"total_battles_fought": total_battles_fought,
 	}
 
 
@@ -674,6 +681,8 @@ func record_history_snapshot() -> void:
 		history_snapshots[history_snapshots.size() - 1] = snap
 	else:
 		history_snapshots.append(snap)
+	while history_snapshots.size() > MAX_HISTORY_SNAPSHOTS:
+		history_snapshots.remove_at(0)
 
 
 static func from_dict(data: Dictionary) -> WorldState:
@@ -833,4 +842,7 @@ static func from_dict(data: Dictionary) -> WorldState:
 				world.history_snapshots.append(snap)
 
 	world.peace_treaties_signed = int(data.get("peace_treaties_signed", 0))
+	world.campaign_outcome = String(data.get("campaign_outcome", ""))
+	world.total_battles_fought = int(data.get("total_battles_fought", 0))
+	world._tech_def_cache.clear()
 	return world

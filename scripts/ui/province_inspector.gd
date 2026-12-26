@@ -16,8 +16,10 @@ extends PanelContainer
 @onready var _tab_orders_btn: Button = $VBox/TabsRow/OrdersTab
 
 @onready var _overview_pane: VBoxContainer = $VBox/OverviewPane
-@onready var _recruit_pane: HBoxContainer = $VBox/RecruitPane
-@onready var _build_pane: HBoxContainer = $VBox/BuildPane
+@onready var _recruit_scroll: ScrollContainer = $VBox/RecruitScroll
+@onready var _recruit_pane: HBoxContainer = $VBox/RecruitScroll/RecruitPane
+@onready var _build_scroll: ScrollContainer = $VBox/BuildScroll
+@onready var _build_pane: HBoxContainer = $VBox/BuildScroll/BuildPane
 @onready var _orders_pane: VBoxContainer = $VBox/OrdersPane
 
 @onready var _owner_value: Label = $VBox/OverviewPane/StatsGrid/OwnerBox/Value
@@ -86,8 +88,8 @@ func _refresh_current() -> void:
 
 	# Update tab visibility & brass highlight.
 	_overview_pane.visible = _active_tab == "overview"
-	_recruit_pane.visible = _active_tab == "recruit"
-	_build_pane.visible = _active_tab == "build"
+	_recruit_scroll.visible = _active_tab == "recruit"
+	_build_scroll.visible = _active_tab == "build"
 	_orders_pane.visible = _active_tab == "orders"
 
 	_style_tab_button(_tab_overview_btn, _active_tab == "overview")
@@ -97,7 +99,7 @@ func _refresh_current() -> void:
 
 	if prov.is_sea:
 		_flag_badge.set_sea()
-		_subtitle_label.text = "ID #%d  •  NAVIGABLE SEA ZONE" % prov.id
+		_subtitle_label.text = "ID #%d  |  NAVIGABLE SEA ZONE" % prov.id
 		_badge_label.text = "STRAIT" if prov.terrain == "strait" else "MARITIME"
 		_badge_label.add_theme_color_override("font_color", Color(0.56, 0.78, 0.90, 1.0))
 		_owner_value.text = "International Waters"
@@ -106,7 +108,7 @@ func _refresh_current() -> void:
 		_terrain_value.text = prov.terrain.capitalize()
 		_coastal_value.text = "Sea Zone"
 		_supply_value.text = "%d Naval" % prov.supply_limit
-		_buildings_value.text = "—"
+		_buildings_value.text = "-"
 		var fleets_here: Array[FleetData] = _world.get_fleets_in_sea_zone(prov.id)
 		_garrison_label.text = "Fleets Present: %d" % fleets_here.size()
 		_tab_recruit_btn.disabled = true
@@ -126,19 +128,19 @@ func _refresh_current() -> void:
 			tags.append("VICTORY POINT")
 		if owner != null:
 			tags.append(owner.ideology.to_upper())
-		_subtitle_label.text = "  •  ".join(tags)
+		_subtitle_label.text = "  |  ".join(tags)
 
 		if not prov.in_supply:
-			_badge_label.text = "● OUT OF SUPPLY"
+			_badge_label.text = "OUT OF SUPPLY"
 			_badge_label.add_theme_color_override("font_color", Color(0.96, 0.30, 0.28, 1.0))
 		elif prov.is_occupied():
 			_badge_label.text = "OCCUPIED"
 			_badge_label.add_theme_color_override("font_color", Color(0.95, 0.44, 0.36, 1.0))
 		elif is_capital:
-			_badge_label.text = "★ CAPITAL"
+			_badge_label.text = "CAPITAL"
 			_badge_label.add_theme_color_override("font_color", Color(0.92, 0.79, 0.48, 1.0))
 		elif prov.is_vp:
-			_badge_label.text = "◆ VP"
+			_badge_label.text = "VP"
 			_badge_label.add_theme_color_override("font_color", Color(0.89, 0.77, 0.49, 1.0))
 		else:
 			_badge_label.text = "IN SUPPLY"
@@ -149,7 +151,7 @@ func _refresh_current() -> void:
 			_occupier_value.text = "%s (Occupied)" % controller.name
 			_occupier_value.add_theme_color_override("font_color", Color(0.95, 0.44, 0.36, 1.0))
 		else:
-			_occupier_value.text = controller.name if controller != null else "—"
+			_occupier_value.text = controller.name if controller != null else "-"
 			_occupier_value.add_theme_color_override("font_color", Color(0.93, 0.89, 0.78, 1.0))
 
 		_terrain_value.text = prov.terrain.capitalize()
@@ -228,8 +230,9 @@ func _rebuild_recruit_pane(prov: ProvinceData) -> void:
 		var u_name: String = String(def.get("name", u_type.capitalize()))
 
 		var btn: Button = Button.new()
-		btn.custom_minimum_size = Vector2(142.0, 56.0)
+		btn.custom_minimum_size = Vector2(156.0, 68.0)
 		btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		btn.add_theme_font_size_override("font_size", 12)
 		var req: String = ""
 		var req_ok: bool = controls
 		if u_type == "fleet" and (not prov.is_coastal or prov.port_lvl < 1):
@@ -263,8 +266,9 @@ func _rebuild_build_pane(prov: ProvinceData) -> void:
 			b_name = String(bd.get("name", b_name))
 
 		var btn: Button = Button.new()
-		btn.custom_minimum_size = Vector2(142.0, 56.0)
+		btn.custom_minimum_size = Vector2(156.0, 68.0)
 		btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		btn.add_theme_font_size_override("font_size", 12)
 		var disabled_reason: String = ""
 		var is_disabled: bool = not controls
 		if b_type == "port" and (not prov.is_coastal):
@@ -300,8 +304,8 @@ func _rebuild_orders_pane(prov: ProvinceData) -> void:
 		var lbl: Label = Label.new()
 		lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		var ord: OrderData = _world.get_order_for_unit(army.id)
-		var ord_str: String = "  → Ordered to #%d" % ord.to_province_id if ord != null else "  (Idle)"
-		lbl.text = "▲ Army %s [%s]%s" % [army.format_strength(), army.get_unit_count_summary(), ord_str]
+		var ord_str: String = "  -> Ordered to #%d" % ord.to_province_id if ord != null else "  (Idle)"
+		lbl.text = "Army %s [%s]%s" % [army.format_strength(), army.get_unit_count_summary(), ord_str]
 		row.add_child(lbl)
 
 		var move_btn: Button = Button.new()
@@ -332,7 +336,7 @@ func _rebuild_orders_pane(prov: ProvinceData) -> void:
 			var lbl_f: Label = Label.new()
 			lbl_f.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			var ord_f: OrderData = _world.get_order_for_unit(fleet.id)
-			lbl_f.text = "⚓ Fleet %s%s" % [fleet.format_strength(), "  → Sea #%d" % ord_f.to_province_id if ord_f != null else "  (Anchored)"]
+			lbl_f.text = "Fleet %s%s" % [fleet.format_strength(), "  -> Sea #%d" % ord_f.to_province_id if ord_f != null else "  (Anchored)"]
 			row_f.add_child(lbl_f)
 
 			var move_f: Button = Button.new()
@@ -361,7 +365,7 @@ func _rebuild_orders_pane(prov: ProvinceData) -> void:
 		var lbl_a: Label = Label.new()
 		lbl_a.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		var ord_a: OrderData = _world.get_order_for_unit(wing.id)
-		lbl_a.text = "✈ Wing %s (%s)" % [wing.format_strength(), wing.mission if ord_a == null else "→ #%d %s" % [ord_a.to_province_id, ord_a.mission]]
+		lbl_a.text = "Wing %s (%s)" % [wing.format_strength(), wing.mission if ord_a == null else "-> #%d %s" % [ord_a.to_province_id, ord_a.mission]]
 		row_a.add_child(lbl_a)
 
 		var w_id: String = wing.id

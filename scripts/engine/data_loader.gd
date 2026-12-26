@@ -144,6 +144,17 @@ static func _validate_scenario_mod_doc(doc: Dictionary) -> String:
 		var nd: Dictionary = item as Dictionary
 		if String(nd.get("id", "")).strip_edges() == "":
 			return "nation missing id"
+		if String(nd.get("name", "")).strip_edges() == "":
+			return "nation '%s' missing name" % String(nd.get("id", "?"))
+		var c_hex: String = String(nd.get("color_hex", ""))
+		if c_hex == "" or (not Color.html_is_valid(c_hex)):
+			return "nation '%s' has invalid color_hex '%s'" % [String(nd.get("id", "?")), c_hex]
+		var raw_fc: Variant = nd.get("flag_colors", [])
+		if raw_fc is Array:
+			for fh_v: Variant in (raw_fc as Array):
+				var fh: String = String(fh_v)
+				if fh != "" and (not Color.html_is_valid(fh)):
+					return "nation '%s' has invalid flag color '%s'" % [String(nd.get("id", "?")), fh]
 		var raw_p: Variant = nd.get("starting_provinces", null)
 		if not (raw_p is Array) or (raw_p as Array).is_empty():
 			return "nation '%s' has no starting provinces" % String(nd.get("id", "?"))
@@ -336,17 +347,30 @@ static func validate_and_export_scenario_mod(
 	for nat_id: String in world.ordered_nation_ids:
 		owned_by_nation[nat_id] = []
 
+	var unowned_land: int = 0
 	for p_id: int in world.ordered_province_ids:
 		var prov: ProvinceData = world.get_province(p_id)
 		if prov == null or prov.is_sea:
 			continue
 		if owned_by_nation.has(prov.owner_id):
 			(owned_by_nation[prov.owner_id] as Array).append(p_id)
+		else:
+			unowned_land += 1
 
+	if unowned_land > 0:
+		errors.append("%d land province(s) have no valid owner." % unowned_land)
+
+	var valid_nation_ids: Dictionary = {}
 	var nations_arr: Array[Dictionary] = []
 	for nat_id: String in world.ordered_nation_ids:
 		var nat: NationData = world.get_nation(nat_id)
 		if nat == null:
+			continue
+		if nat.name.strip_edges() == "":
+			errors.append("Nation '%s' must have a non-empty name." % nat.id)
+			continue
+		if nat.color_hex == "" or (not Color.html_is_valid(nat.color_hex)):
+			errors.append("Nation '%s' has invalid color '%s'." % [nat.name, nat.color_hex])
 			continue
 		var p_list: Array = owned_by_nation.get(nat_id, []) as Array
 		if p_list.is_empty():
@@ -359,7 +383,8 @@ static func validate_and_export_scenario_mod(
 
 		var f_colors: Array[String] = []
 		for ch: String in nat.flag_colors:
-			f_colors.append(ch)
+			if ch != "" and Color.html_is_valid(ch):
+				f_colors.append(ch)
 		if f_colors.is_empty():
 			f_colors = [nat.color_hex, "#EDE2C8", "#1E2531"]
 
@@ -368,10 +393,11 @@ static func validate_and_export_scenario_mod(
 			sorted_provs.append(int(pid_v))
 		sorted_provs.sort()
 
+		valid_nation_ids[nat.id] = true
 		nations_arr.append({
 			"id": nat.id,
-			"name": nat.name,
-			"adjective": nat.adjective if nat.adjective != "" else nat.name,
+			"name": nat.name.strip_edges(),
+			"adjective": nat.adjective.strip_edges() if nat.adjective.strip_edges() != "" else nat.name.strip_edges(),
 			"color_hex": nat.color_hex,
 			"ideology": PolicyEngine.normalize_ideology(nat.ideology),
 			"capital_id": nat.capital_id,
@@ -387,6 +413,19 @@ static func validate_and_export_scenario_mod(
 
 	if not errors.is_empty():
 		return {"ok": false, "slug": clean_slug, "path": "", "errors": errors}
+
+	# Prune diplomacy pairs and starting armies to only valid nations.
+	var pruned_diplo: Array[Dictionary] = []
+	for dp: Dictionary in diplomacy_pairs:
+		var da: String = String(dp.get("a", ""))
+		var db: String = String(dp.get("b", ""))
+		if valid_nation_ids.has(da) and valid_nation_ids.has(db) and da != db:
+			pruned_diplo.append(dp)
+	var pruned_armies: Dictionary = {}
+	for ak: Variant in starting_armies.keys():
+		var aks: String = String(ak)
+		if valid_nation_ids.has(aks):
+			pruned_armies[aks] = starting_armies[ak]
 
 	var dir_path: String = "%s/%s" % [mods_root, clean_slug]
 	var mk_err: Error = DirAccess.make_dir_recursive_absolute(dir_path)
@@ -407,8 +446,8 @@ static func validate_and_export_scenario_mod(
 		"player_nation_id": nations_arr[0]["id"],
 		"nations": nations_arr,
 		"active_occupations": [],
-		"starting_diplomacy": diplomacy_pairs,
-		"starting_armies": starting_armies,
+		"starting_diplomacy": pruned_diplo,
+		"starting_armies": pruned_armies,
 	}
 	var mod_meta_doc: Dictionary = {
 		"schema_version": "1.0.0",
@@ -440,16 +479,18 @@ static func validate_and_export_scenario_mod(
 static func _sanitize_slug(raw: String) -> String:
 	var s: String = raw.strip_edges().to_lower()
 	var out: String = ""
+	var has_alnum: bool = false
 	for i: int in range(s.length()):
 		var ch: String = s.substr(i, 1)
-		if (ch >= "a" and ch <= "z") or (ch >= "0" and ch <= "9") or ch == "_" or ch == "-":
+		if (ch >= "a" and ch <= "z") or (ch >= "0" and ch <= "9"):
 			out += ch
-		elif ch == " ":
-			out += "_"
-	while out.contains("__"):
-		out = out.replace("__", "_")
-	out = out.strip_edges()
-	if out == "":
+			has_alnum = true
+		elif ch == "_" or ch == "-" or ch == " ":
+			if out != "" and (not out.ends_with("_")):
+				out += "_"
+	while out.ends_with("_") or out.ends_with("-"):
+		out = out.substr(0, out.length() - 1)
+	if (not has_alnum) or out == "":
 		return "custom_scenario"
 	return out
 
@@ -461,7 +502,10 @@ static func _seed_starting_infrastructure_and_forces(world: WorldState, custom_a
 			continue
 		var has_custom: bool = custom_armies.has(nat_id) and (custom_armies[nat_id] is Dictionary)
 		var custom_cfg: Dictionary = (custom_armies[nat_id] as Dictionary) if has_custom else {}
-		var cap_regs: int = int(custom_cfg.get("capital_regiments", 2)) if has_custom else 2
+		var owned_cnt: int = world.get_nation_provinces(nat_id).size()
+		var is_major: bool = (owned_cnt >= 9)
+		var default_cap_regs: int = 2 if is_major else 3
+		var cap_regs: int = int(custom_cfg.get("capital_regiments", default_cap_regs)) if has_custom else default_cap_regs
 		var border_regs: int = int(custom_cfg.get("border_regiments", 2)) if has_custom else 2
 
 		var cap: ProvinceData = world.get_province(nat.capital_id)
@@ -479,13 +523,13 @@ static func _seed_starting_infrastructure_and_forces(world: WorldState, custom_a
 				cap_army.nation_id = nat_id
 				cap_army.province_id = cap.id
 				cap_army.add_regiment("infantry", cap_regs * 1500)
-				if nat_id == world.player_nation_id or nat_id in ["solaria", "iron_pact", "aurelia"]:
+				if is_major:
 					cap_army.add_regiment("armor", 750)
-					cap_army.add_regiment("artillery", 600)
+				cap_army.add_regiment("artillery", 600)
 				cap_army.entrenchment = 1
 				world.armies[cap_army.id] = cap_army
 
-			if nat_id == world.player_nation_id or nat_id in ["solaria", "iron_pact", "aurelia"]:
+			if is_major:
 				var wing: AirWingData = AirWingData.new()
 				wing.id = world.allocate_uid("air")
 				wing.nation_id = nat_id
@@ -500,16 +544,20 @@ static func _seed_starting_infrastructure_and_forces(world: WorldState, custom_a
 			front_army.nation_id = nat_id
 			front_army.province_id = front_id
 			front_army.add_regiment("infantry", border_regs * 1500)
-			if nat_id == world.player_nation_id:
-				front_army.add_regiment("artillery", 600)
+			if not is_major:
+				front_army.entrenchment = 1
 			world.armies[front_army.id] = front_army
 
+		var coastal_cnt: int = 0
+		for p_info: ProvinceData in world.get_nation_provinces(nat_id):
+			if p_info.is_coastal:
+				coastal_cnt += 1
 		var coastal_id: int = _find_coastal_province(world, nat_id, cap.id if cap != null else -1)
 		if coastal_id > 0:
 			var c_prov: ProvinceData = world.get_province(coastal_id)
 			if c_prov != null and c_prov.port_lvl < 1:
 				c_prov.port_lvl = 1
-			if nat_id in [world.player_nation_id, "nordmark", "aurelia", "corsair", "myrthos"]:
+			if coastal_cnt >= 2 or (cap != null and cap.is_coastal):
 				if c_prov != null and (not c_prov.adjacent_sea_zones.is_empty()):
 					var sea_id: int = c_prov.adjacent_sea_zones[0]
 					if world.get_nation_fleet_in_sea_zone(nat_id, sea_id) == null:

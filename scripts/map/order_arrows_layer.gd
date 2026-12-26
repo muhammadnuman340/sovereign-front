@@ -25,7 +25,7 @@ func set_valid_targets(targets: PackedInt32Array) -> void:
 
 
 func _process(delta: float) -> void:
-	if _target_ids.size() > 0 or (_world != null and not _world.pending_orders.is_empty()):
+	if _target_ids.size() > 0:
 		_pulse_time += delta
 		queue_redraw()
 

@@ -35,7 +35,7 @@ text = "IDEOLOGY & NATIONAL POLICIES"
 [node name="CloseButton" type="Button" parent="VBox/Header"]
 custom_minimum_size = Vector2(48, 48)
 layout_mode = 2
-text = "✕"
+text = "X"
 
 [node name="IdeoPanel" type="PanelContainer" parent="VBox"]
 layout_mode = 2

@@ -115,7 +115,13 @@ static func _compute_nation_upkeep(
 	return int(round(final_upkeep))
 
 
-static func recruit_unit(world: WorldState, nation_id: String, province_id: int, unit_type: String) -> Dictionary:
+static func recruit_unit(
+	world: WorldState,
+	nation_id: String,
+	province_id: int,
+	unit_type: String,
+	defer_recompute: bool = false
+) -> Dictionary:
 	var nat: NationData = world.get_nation(nation_id)
 	var prov: ProvinceData = world.get_province(province_id)
 	if nat == null or prov == null or prov.is_sea:
@@ -172,12 +178,19 @@ static func recruit_unit(world: WorldState, nation_id: String, province_id: int,
 
 	nat.treasury -= cost_t
 	nat.manpower -= cost_m
-	SupplyEngine.recompute_all_supply(world)
-	compute_economy_preview(world)
+	if not defer_recompute:
+		SupplyEngine.recompute_all_supply(world)
+		compute_economy_preview(world)
 	return {"ok": true, "reason": ""}
 
 
-static func construct_building(world: WorldState, nation_id: String, province_id: int, building_type: String) -> Dictionary:
+static func construct_building(
+	world: WorldState,
+	nation_id: String,
+	province_id: int,
+	building_type: String,
+	defer_recompute: bool = false
+) -> Dictionary:
 	var nat: NationData = world.get_nation(nation_id)
 	var prov: ProvinceData = world.get_province(province_id)
 	if nat == null or prov == null or prov.is_sea:
@@ -195,8 +208,9 @@ static func construct_building(world: WorldState, nation_id: String, province_id
 
 	nat.treasury -= cost
 	prov.set_building_level(building_type, curr_lvl + 1)
-	SupplyEngine.recompute_all_supply(world)
-	compute_economy_preview(world)
+	if not defer_recompute:
+		SupplyEngine.recompute_all_supply(world)
+		compute_economy_preview(world)
 	return {"ok": true, "reason": "", "new_level": curr_lvl + 1}
 
 
@@ -230,6 +244,7 @@ static func execute_turn(world: WorldState) -> Array[Dictionary]:
 	# Phase 1.5: Multi-layer Strategic AI (never controls player_nation_id).
 	if world.ai_enabled:
 		AIController.run_ai_turn(world)
+		SupplyEngine.recompute_all_supply(world)
 
 	# Phase 2: Air Missions.
 	var air_support_map: Dictionary = _resolve_air_missions(world, reports)
@@ -277,14 +292,44 @@ static func execute_turn(world: WorldState) -> Array[Dictionary]:
 		world.year += 1
 
 	DiplomacyEngine.process_turn_diplomacy(world)
-	if world.player_nation_id != "":
+	_evaluate_campaign_outcome(world)
+	if world.player_nation_id != "" and world.campaign_outcome == "":
 		EventEngine.evaluate_triggers_for_nation(world, world.player_nation_id)
 
+	world.total_battles_fought += reports.size()
 	world.battle_reports = reports
 	compute_economy_preview(world)
 	FogEngine.compute_visibility(world, world.player_nation_id)
 	world.record_history_snapshot()
 	return reports
+
+
+static func _evaluate_campaign_outcome(world: WorldState) -> void:
+	if world == null or world.player_nation_id == "" or world.campaign_outcome != "":
+		return
+	var p_id: String = world.player_nation_id
+	var total_land: int = 0
+	var player_owned: int = 0
+	var player_ctrl: int = 0
+	var friendly_ctrl: int = 0
+	for prov_id: int in world.ordered_province_ids:
+		var prov: ProvinceData = world.get_province(prov_id)
+		if prov == null or prov.is_sea:
+			continue
+		total_land += 1
+		if prov.owner_id == p_id:
+			player_owned += 1
+		if prov.controller_id == p_id:
+			player_ctrl += 1
+			friendly_ctrl += 1
+		elif prov.controller_id != "":
+			var st: String = DiplomacyEngine.get_status(world, p_id, prov.controller_id)
+			if st == DiplomacyEngine.STATUS_ALLIED or st == DiplomacyEngine.STATUS_VASSAL:
+				friendly_ctrl += 1
+	if player_owned == 0 and player_ctrl == 0:
+		world.campaign_outcome = "defeat"
+	elif total_land > 0 and friendly_ctrl == total_land:
+		world.campaign_outcome = "victory"
 
 
 static func _cleanup_eliminated_and_orphans(world: WorldState) -> void:
@@ -491,20 +536,33 @@ static func _execute_fleet_order(world: WorldState, ord: OrderData, reports: Arr
 	if not world.fleets.has(ord.unit_id):
 		return
 	var fleet: FleetData = world.fleets[ord.unit_id] as FleetData
-	if fleet == null or fleet.ships <= 0:
+	if fleet == null or fleet.ships <= 0 or fleet.moved_this_turn:
 		return
 	var sea: ProvinceData = world.get_province(ord.to_province_id)
 	if sea == null or (not sea.is_sea):
+		return
+	# Re-validate reachability so fleets forced to retreat earlier this turn cannot teleport.
+	if not world.get_valid_move_targets_for_fleet(fleet.id).has(sea.id):
 		return
 
 	var enemies: Array[FleetData] = []
 	for other: FleetData in world.get_fleets_in_sea_zone(sea.id):
 		if other.nation_id != fleet.nation_id and DiplomacyEngine.is_at_war(world, fleet.nation_id, other.nation_id):
 			enemies.append(other)
+	enemies.sort_custom(func(a: FleetData, b: FleetData) -> bool: return a.id < b.id)
 
 	if not enemies.is_empty():
-		var report: Dictionary = CombatResolver.resolve_naval_battle(world, fleet, enemies[0], sea)
-		reports.append(report)
+		for e_idx: int in range(enemies.size()):
+			if not world.fleets.has(fleet.id) or fleet.ships <= 0:
+				break
+			var enemy_f: FleetData = enemies[e_idx]
+			if not world.fleets.has(enemy_f.id) or enemy_f.ships <= 0 or enemy_f.sea_zone_id != sea.id:
+				continue
+			var is_last_enemy: bool = (e_idx == enemies.size() - 1)
+			var report: Dictionary = CombatResolver.resolve_naval_battle(world, fleet, enemy_f, sea, is_last_enemy)
+			reports.append(report)
+			if not bool(report.get("attacker_won", false)):
+				break
 	else:
 		var merge_target: FleetData = world.get_nation_fleet_in_sea_zone(fleet.nation_id, sea.id)
 		if merge_target != null and merge_target.id != fleet.id:
@@ -525,10 +583,13 @@ static func _execute_army_order(
 	if not world.armies.has(ord.unit_id):
 		return
 	var army: ArmyData = world.armies[ord.unit_id] as ArmyData
-	if army == null or army.get_total_strength() <= 0:
+	if army == null or army.get_total_strength() <= 0 or army.moved_this_turn:
 		return
 	var target: ProvinceData = world.get_province(ord.to_province_id)
 	if target == null or target.is_sea:
+		return
+	# Re-validate reachability so armies forced to retreat earlier this turn cannot teleport.
+	if not world.get_valid_move_targets_for_army(army.id).has(target.id):
 		return
 
 	# War Gating: reject moving into non-allied territory without a declaration of war.
@@ -540,16 +601,26 @@ static func _execute_army_order(
 	for other: ArmyData in world.get_armies_in_province(target.id):
 		if other.nation_id != army.nation_id and DiplomacyEngine.is_at_war(world, army.nation_id, other.nation_id):
 			defenders.append(other)
+	defenders.sort_custom(func(a: ArmyData, b: ArmyData) -> bool: return a.id < b.id)
 
 	var is_amphib: bool = ord.order_type == OrderData.TYPE_AMPHIBIOUS_ASSAULT
 	if not defenders.is_empty():
 		var prov_air: Dictionary = air_support_map.get(target.id, {}) as Dictionary
 		var atk_air: float = float(prov_air.get(army.nation_id, 0.0))
-		var def_air: float = float(prov_air.get(defenders[0].nation_id, 0.0))
-		var report: Dictionary = CombatResolver.resolve_land_battle(
-			world, army, defenders[0], target, is_amphib, atk_air, def_air
-		)
-		reports.append(report)
+		for d_idx: int in range(defenders.size()):
+			if not world.armies.has(army.id) or army.get_total_strength() <= 0:
+				break
+			var dfd: ArmyData = defenders[d_idx]
+			if not world.armies.has(dfd.id) or dfd.get_total_strength() <= 0 or dfd.province_id != target.id:
+				continue
+			var def_air: float = float(prov_air.get(dfd.nation_id, 0.0))
+			var is_last_def: bool = (d_idx == defenders.size() - 1)
+			var report: Dictionary = CombatResolver.resolve_land_battle(
+				world, army, dfd, target, is_amphib, atk_air, def_air, is_last_def
+			)
+			reports.append(report)
+			if not bool(report.get("attacker_won", false)):
+				break
 	elif target.controller_id != army.nation_id and DiplomacyEngine.is_at_war(world, army.nation_id, target.controller_id):
 		var merge_t: ArmyData = world.get_nation_army_in_province(army.nation_id, target.id)
 		if merge_t != null and merge_t.id != army.id:

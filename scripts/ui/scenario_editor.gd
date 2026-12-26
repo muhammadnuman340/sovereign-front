@@ -30,6 +30,7 @@ var _paint_enabled: bool = true
 var _setting_capital: bool = false
 var _starting_armies: Dictionary = {}
 var _diplomacy_overrides: Dictionary = {} # pair_key -> "AT_WAR" | "ALLIED"
+var _next_custom_nation_idx: int = 1
 
 var _capture_path: String = ""
 var _capture_frames_left: int = -1
@@ -55,6 +56,7 @@ func _ready() -> void:
 		return
 	_world.fog_of_war_enabled = false
 	FogEngine.compute_visibility(_world, "")
+	_next_custom_nation_idx = _world.ordered_nation_ids.size() + 1
 
 	for nat_id: String in _world.ordered_nation_ids:
 		_starting_armies[nat_id] = {"capital_regiments": 2, "border_regiments": 2}
@@ -89,7 +91,11 @@ func _process(_delta: float) -> void:
 			if img != null:
 				img.save_png(_capture_path)
 				print("ScenarioEditor: Saved preview screenshot to %s (%dx%d)" % [_capture_path, img.get_width(), img.get_height()])
-			get_tree().quit(0)
+			var am: Node = get_node_or_null("/root/AudioManager")
+			if am != null and am.has_method("request_quit"):
+				am.call("request_quit", 0)
+			else:
+				get_tree().quit(0)
 
 
 func _notification(what: int) -> void:
@@ -367,6 +373,56 @@ func _build_nation_tab() -> void:
 	)
 	_dock_body.add_child(cap_btn)
 
+	var del_btn: Button = Button.new()
+	del_btn.custom_minimum_size = Vector2(0, 48)
+	del_btn.text = "Delete Nation"
+	del_btn.disabled = _world.ordered_nation_ids.size() <= 1
+	del_btn.add_theme_color_override("font_color", Color(0.95, 0.44, 0.36, 1.0))
+	del_btn.pressed.connect(_on_delete_nation.bind(nat.id))
+	_dock_body.add_child(del_btn)
+
+
+func _on_delete_nation(nat_id: String) -> void:
+	if _world == null or _world.ordered_nation_ids.size() <= 1:
+		return
+	EventBus.ui_click_sfx.emit()
+	var fallback_id: String = ""
+	for oid: String in _world.ordered_nation_ids:
+		if oid != nat_id:
+			fallback_id = oid
+			break
+	if fallback_id == "":
+		return
+	var fallback_nat: NationData = _world.get_nation(fallback_id)
+	for p_id: int in _world.ordered_province_ids:
+		var p: ProvinceData = _world.get_province(p_id)
+		if p != null and (not p.is_sea):
+			if p.owner_id == nat_id:
+				p.owner_id = fallback_id
+			if p.controller_id == nat_id:
+				p.controller_id = fallback_id
+	if fallback_nat != null and fallback_nat.capital_id <= 0:
+		var fb_provs: Array[ProvinceData] = _world.get_nation_provinces(fallback_id)
+		if not fb_provs.is_empty():
+			fallback_nat.capital_id = fb_provs[0].id
+	_world.nations.erase(nat_id)
+	_world.ordered_nation_ids.erase(nat_id)
+	_starting_armies.erase(nat_id)
+	var prune_keys: Array[String] = []
+	for pk_v: Variant in _diplomacy_overrides.keys():
+		var pk: String = String(pk_v)
+		var parts: PackedStringArray = pk.split("|")
+		if parts.has(nat_id):
+			prune_keys.append(pk)
+	for pk_rm: String in prune_keys:
+		_diplomacy_overrides.erase(pk_rm)
+	_brush_nation_id = fallback_id
+	_setting_capital = false
+	_world_map.refresh_palette()
+	_world_map.rebuild_labels()
+	_rebuild_dock()
+	_set_status("Deleted %s; reassigned provinces to %s." % [nat_id, fallback_nat.name if fallback_nat != null else fallback_id], true)
+
 
 func _build_diplo_tab() -> void:
 	var nat: NationData = _world.get_nation(_brush_nation_id)
@@ -433,8 +489,13 @@ func _build_diplo_tab() -> void:
 
 func _on_add_new_nation() -> void:
 	EventBus.ui_click_sfx.emit()
-	var idx: int = _world.ordered_nation_ids.size() + 1
+	var idx: int = _next_custom_nation_idx
+	_next_custom_nation_idx += 1
 	var nid: String = "custom_nation_%d" % idx
+	while _world.nations.has(nid):
+		idx = _next_custom_nation_idx
+		_next_custom_nation_idx += 1
+		nid = "custom_nation_%d" % idx
 	var n: NationData = NationData.new()
 	n.id = nid
 	n.name = "Free State %d" % idx

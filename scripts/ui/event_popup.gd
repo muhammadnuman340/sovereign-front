@@ -36,7 +36,7 @@ func show_event(ev_doc: Dictionary) -> void:
 			var pills: Array[Dictionary] = EventEngine.format_effect_pills(effects)
 			var pill_texts: Array[String] = []
 			for pill: Dictionary in pills:
-				var sign_dot: String = "▲ " if bool(pill["positive"]) else "▼ "
+				var sign_dot: String = "+ " if bool(pill["positive"]) else "- "
 				pill_texts.append(sign_dot + String(pill["text"]))
 			btn.text = "%s\n%s" % [
 				String(c.get("label", "Option %d" % (idx + 1))),

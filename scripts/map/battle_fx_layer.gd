@@ -6,6 +6,14 @@ extends Node2D
 var _active_fx: Array[Dictionary] = []
 
 
+func clear_all() -> void:
+	for item: Dictionary in _active_fx:
+		var node: Node2D = item.get("node", null) as Node2D
+		if node != null and is_instance_valid(node):
+			node.queue_free()
+	_active_fx.clear()
+
+
 func spawn_battle_fx(world_pos: Vector2, losses_total: int, captured: bool, domain: String) -> void:
 	var marker: Node2D = Node2D.new()
 	marker.position = world_pos
@@ -13,14 +21,14 @@ func spawn_battle_fx(world_pos: Vector2, losses_total: int, captured: bool, doma
 
 	var swords: Label = Label.new()
 	if domain == "naval":
-		swords.text = "⚓"
+		swords.text = "SEA"
 	elif domain == "air":
-		swords.text = "✈"
+		swords.text = "AIR"
 	else:
-		swords.text = "⚔"
+		swords.text = "X"
 	swords.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	swords.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	swords.add_theme_font_size_override("font_size", 24)
+	swords.add_theme_font_size_override("font_size", 20 if domain == "land" else 13)
 	swords.add_theme_color_override("font_color", Color(0.98, 0.82, 0.42, 1.0) if captured else Color(0.96, 0.40, 0.34, 1.0))
 	swords.add_theme_color_override("font_outline_color", Color(0.05, 0.05, 0.07, 0.95))
 	swords.add_theme_constant_override("outline_size", 4)

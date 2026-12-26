@@ -87,17 +87,18 @@ var _unit_counter_nodes: Array[UnitCounter] = []
 
 func _ready() -> void:
 	_shader_mat = _map_sprite.material as ShaderMaterial
-	EventBus.province_selected.connect(_on_province_selected)
-	EventBus.map_palette_dirty.connect(refresh_palette)
-	EventBus.focus_province_requested.connect(focus_province)
-	EventBus.reset_camera_requested.connect(reset_camera)
-	EventBus.order_targeting_started.connect(_on_order_targeting_started)
-	EventBus.order_targeting_cancelled.connect(_on_order_targeting_cancelled)
-	EventBus.orders_changed.connect(_on_orders_changed)
-	EventBus.units_changed.connect(rebuild_unit_counters)
-	EventBus.turn_resolved.connect(_on_turn_resolved)
-	EventBus.map_mode_changed.connect(_on_map_mode_changed)
-	EventBus.fog_of_war_toggled.connect(_on_fog_of_war_toggled)
+	if (not attract_mode) and (not editor_mode):
+		EventBus.province_selected.connect(_on_province_selected)
+		EventBus.map_palette_dirty.connect(refresh_palette)
+		EventBus.focus_province_requested.connect(focus_province)
+		EventBus.reset_camera_requested.connect(reset_camera)
+		EventBus.order_targeting_started.connect(_on_order_targeting_started)
+		EventBus.order_targeting_cancelled.connect(_on_order_targeting_cancelled)
+		EventBus.orders_changed.connect(_on_orders_changed)
+		EventBus.units_changed.connect(rebuild_unit_counters)
+		EventBus.turn_resolved.connect(_on_turn_resolved)
+		EventBus.map_mode_changed.connect(_on_map_mode_changed)
+		EventBus.fog_of_war_toggled.connect(_on_fog_of_war_toggled)
 	get_viewport().size_changed.connect(_on_viewport_resized)
 
 
@@ -188,14 +189,25 @@ func rebuild_labels() -> void:
 	_update_lod_visuals(_camera.zoom.x)
 
 
+func _get_pooled_counter(idx: int) -> UnitCounter:
+	while _unit_counter_nodes.size() <= idx:
+		var c: UnitCounter = UnitCounter.new()
+		_units_layer.add_child(c)
+		_unit_counter_nodes.append(c)
+	var counter: UnitCounter = _unit_counter_nodes[idx]
+	counter.visible = true
+	return counter
+
+
 func rebuild_unit_counters() -> void:
-	for child: Node in _units_layer.get_children():
-		child.queue_free()
-	_unit_counter_nodes.clear()
 	if _world == null or attract_mode or editor_mode:
+		for c_hide: UnitCounter in _unit_counter_nodes:
+			if is_instance_valid(c_hide):
+				c_hide.visible = false
 		return
 
 	var inv_scale: float = clampf(1.0 / maxf(_camera.zoom.x * 0.85, 0.68), 0.38, 1.12)
+	var pool_idx: int = 0
 
 	# Land armies (respect Fog of War).
 	for key: Variant in _world.armies.keys():
@@ -211,7 +223,8 @@ func rebuild_unit_counters() -> void:
 		var near_here: bool = (not visible_here) and FogEngine.is_province_near_visible(_world, army.province_id)
 		if (not visible_here) and (not near_here):
 			continue
-		var counter: UnitCounter = UnitCounter.new()
+		var counter: UnitCounter = _get_pooled_counter(pool_idx)
+		pool_idx += 1
 		counter.position = prov.get_center() + Vector2(0.0, -8.0)
 		counter.scale = Vector2(inv_scale, inv_scale)
 		if visible_here:
@@ -226,8 +239,6 @@ func rebuild_unit_counters() -> void:
 			)
 		else:
 			counter.setup_unknown(nat.get_color())
-		_units_layer.add_child(counter)
-		_unit_counter_nodes.append(counter)
 
 	# Naval fleets (respect Fog of War).
 	for key: Variant in _world.fleets.keys():
@@ -241,7 +252,8 @@ func rebuild_unit_counters() -> void:
 		var is_mine_f: bool = fleet.nation_id == _world.player_nation_id
 		if (not is_mine_f) and (not FogEngine.is_province_visible(_world, fleet.sea_zone_id)):
 			continue
-		var counter: UnitCounter = UnitCounter.new()
+		var counter: UnitCounter = _get_pooled_counter(pool_idx)
+		pool_idx += 1
 		counter.position = sea.get_center()
 		counter.scale = Vector2(inv_scale, inv_scale)
 		counter.setup(
@@ -253,8 +265,6 @@ func rebuild_unit_counters() -> void:
 			is_mine_f,
 			_world.get_order_for_unit(fleet.id) != null
 		)
-		_units_layer.add_child(counter)
-		_unit_counter_nodes.append(counter)
 
 	# Air wings (respect Fog of War).
 	for key: Variant in _world.air_wings.keys():
@@ -268,7 +278,8 @@ func rebuild_unit_counters() -> void:
 		var is_mine_a: bool = wing.nation_id == _world.player_nation_id
 		if (not is_mine_a) and (not FogEngine.is_province_visible(_world, wing.base_province_id)):
 			continue
-		var counter: UnitCounter = UnitCounter.new()
+		var counter: UnitCounter = _get_pooled_counter(pool_idx)
+		pool_idx += 1
 		counter.position = prov.get_center() + Vector2(0.0, 18.0)
 		counter.scale = Vector2(inv_scale * 0.90, inv_scale * 0.90)
 		counter.setup(
@@ -280,8 +291,10 @@ func rebuild_unit_counters() -> void:
 			wing.nation_id == _world.player_nation_id,
 			_world.get_order_for_unit(wing.id) != null
 		)
-		_units_layer.add_child(counter)
-		_unit_counter_nodes.append(counter)
+
+	for i: int in range(pool_idx, _unit_counter_nodes.size()):
+		if is_instance_valid(_unit_counter_nodes[i]):
+			_unit_counter_nodes[i].visible = false
 
 
 func trigger_capture_shake(duration: float = 0.28, strength: float = 6.0) -> void:
@@ -457,7 +470,8 @@ func _handle_screen_drag(ev: InputEventScreenDrag) -> void:
 			var delta_screen: Vector2 = ev.position - _single_touch_last_pos
 			var delta_world: Vector2 = -delta_screen / _camera.zoom.x
 			_camera.position += delta_world
-			_pan_velocity = delta_world / maxf(get_process_delta_time(), 0.008)
+			var inst_vel: Vector2 = delta_world / maxf(get_process_delta_time(), 0.016)
+			_pan_velocity = _pan_velocity.lerp(inst_vel.limit_length(2200.0), 0.45)
 			_clamp_camera()
 		_single_touch_last_pos = ev.position
 
@@ -544,7 +558,8 @@ func _handle_mouse_motion(ev: InputEventMouseMotion) -> void:
 			var delta_screen: Vector2 = ev.position - _mouse_last_pos
 			var delta_world: Vector2 = -delta_screen / _camera.zoom.x
 			_camera.position += delta_world
-			_pan_velocity = delta_world / maxf(get_process_delta_time(), 0.008)
+			var inst_vel: Vector2 = delta_world / maxf(get_process_delta_time(), 0.016)
+			_pan_velocity = _pan_velocity.lerp(inst_vel.limit_length(2200.0), 0.45)
 			_clamp_camera()
 		_mouse_last_pos = ev.position
 	else:
@@ -650,6 +665,20 @@ func _clear_targeting() -> void:
 	_highlighted_ids.clear()
 	_order_arrows.set_valid_targets(PackedInt32Array())
 	refresh_palette()
+
+
+func reset_interaction_state() -> void:
+	_selected_province_id = -1
+	_hovered_province_id = -1
+	_pan_velocity = Vector2.ZERO
+	_focus_active = false
+	_map_mode = PaletteEncoder.MODE_POLITICAL
+	if _shader_mat != null:
+		_shader_mat.set_shader_parameter("selected_province_id", -1)
+		_shader_mat.set_shader_parameter("hovered_province_id", -1)
+	if _battle_fx != null:
+		_battle_fx.clear_all()
+	_clear_targeting()
 
 
 func _on_orders_changed() -> void:

@@ -143,6 +143,7 @@ static func declare_war(world: WorldState, attacker_id: String, defender_id: Str
 	rec["status"] = STATUS_AT_WAR
 	rec["war_start_turn"] = world.turn_number
 	rec["battles_won"] = {attacker_id: 0, defender_id: 0}
+	rec["overlord_id"] = ""
 	rec["relations"] = clampi(int(rec.get("relations", 0)) - 60, -100, 100)
 	return {"ok": true, "reason": "War declared on %s!" % defender_id.to_upper()}
 
@@ -241,6 +242,10 @@ static func execute_peace_treaty(
 	if total_cost > ws_budget and (not valid_annex.is_empty() or demand_reparations or demand_vassalize):
 		return {"ok": false, "reason": "War Score cost (%d) exceeds budget (%d)." % [total_cost, ws_budget]}
 
+	var loser_owned_cnt: int = world.get_nation_provinces(loser_id).size()
+	if demand_vassalize and valid_annex.size() >= loser_owned_cnt:
+		return {"ok": false, "reason": "Cannot vassalize a nation being completely annexed."}
+
 	var loser_nat: NationData = world.get_nation(loser_id)
 	var capital_taken: bool = false
 
@@ -276,15 +281,22 @@ static func execute_peace_treaty(
 			prov.controller_id = prov.owner_id
 			prov.unrest = maxf(0.0, prov.unrest - 0.30)
 
-	# Relocate displaced armies back to friendly territory (or erase if nation has none left).
+	# Relocate any displaced armies (belligerents or third-party) whose current province is no longer enterable.
 	for key: Variant in world.armies.keys().duplicate():
 		var army: ArmyData = world.armies[key] as ArmyData
 		if army == null:
 			continue
-		if army.nation_id != victor_id and army.nation_id != loser_id:
-			continue
 		var cur_p: ProvinceData = world.get_province(army.province_id)
-		if cur_p == null or cur_p.is_sea or cur_p.controller_id != army.nation_id:
+		var must_relocate: bool = false
+		if cur_p == null or cur_p.is_sea:
+			must_relocate = true
+		elif army.nation_id == victor_id or army.nation_id == loser_id:
+			must_relocate = (cur_p.controller_id != army.nation_id)
+		else:
+			var st: String = get_status(world, army.nation_id, cur_p.controller_id)
+			must_relocate = (cur_p.controller_id != army.nation_id and st != STATUS_ALLIED and st != STATUS_VASSAL and st != STATUS_MILITARY_ACCESS and st != STATUS_AT_WAR)
+
+		if must_relocate:
 			var nat: NationData = world.get_nation(army.nation_id)
 			var dest_id: int = -1
 			if nat != null and nat.capital_id > 0:
@@ -301,6 +313,20 @@ static func execute_peace_treaty(
 				army.province_id = dest_id
 			else:
 				world.armies.erase(key)
+
+	# Relocate any displaced air wings whose base province is no longer controlled by their nation.
+	for key: Variant in world.air_wings.keys().duplicate():
+		var wing: AirWingData = world.air_wings[key] as AirWingData
+		if wing == null:
+			continue
+		var bp: ProvinceData = world.get_province(wing.base_province_id)
+		if bp == null or bp.is_sea or bp.controller_id != wing.nation_id:
+			var w_dest: int = TurnEngine._find_air_wing_fallback_base(world, wing.nation_id)
+			if w_dest > 0:
+				wing.base_province_id = w_dest
+				wing.target_province_id = -1
+			else:
+				world.air_wings.erase(key)
 
 	# Update diplomatic record with truce, reparations, or vassalization.
 	var rec: Dictionary = get_relation_record(world, victor_id, loser_id)

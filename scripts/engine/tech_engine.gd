@@ -7,16 +7,19 @@ const RP_PER_INDUSTRY_LVL: float = 2.5
 
 
 static func get_tech_def(world: WorldState, tech_id: String) -> Dictionary:
-	if world == null:
+	if world == null or tech_id == "":
 		return {}
-	var raw_list: Variant = world.tech_defs.get("technologies", [])
-	if raw_list is Array:
-		var arr: Array = raw_list as Array
-		for item: Variant in arr:
-			if item is Dictionary:
-				var d: Dictionary = item as Dictionary
-				if String(d.get("id", "")) == tech_id:
-					return d
+	if world._tech_def_cache.is_empty():
+		var raw_list: Variant = world.tech_defs.get("technologies", [])
+		if raw_list is Array:
+			for item: Variant in (raw_list as Array):
+				if item is Dictionary:
+					var d: Dictionary = item as Dictionary
+					var tid: String = String(d.get("id", ""))
+					if tid != "":
+						world._tech_def_cache[tid] = d
+	if world._tech_def_cache.has(tech_id):
+		return world._tech_def_cache[tech_id] as Dictionary
 	return {}
 
 

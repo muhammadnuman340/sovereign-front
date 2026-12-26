@@ -4,10 +4,10 @@
 [ext_resource type="Script" path="res://scripts/ui/map_mode_bar.gd" id="2_script"]
 
 [node name="MapModeBar" type="VBoxContainer"]
-custom_minimum_size = Vector2(138, 0)
+custom_minimum_size = Vector2(166, 0)
 mouse_filter = 2
 theme = ExtResource("1_theme")
-theme_override_constants/separation = 8
+theme_override_constants/separation = 6
 script = ExtResource("2_script")
 
 [node name="BarPanel" type="PanelContainer" parent="."]
@@ -24,15 +24,17 @@ theme_override_font_size = 10
 text = "MAP MODES"
 horizontal_alignment = 1
 
-[node name="ModesList" type="VBoxContainer" parent="BarPanel/VBox"]
+[node name="ModesList" type="GridContainer" parent="BarPanel/VBox"]
 layout_mode = 2
-theme_override_constants/separation = 4
+theme_override_constants/h_separation = 4
+theme_override_constants/v_separation = 4
+columns = 2
 
 [node name="HSeparator" type="HSeparator" parent="BarPanel/VBox"]
 layout_mode = 2
 
 [node name="FogButton" type="Button" parent="BarPanel/VBox"]
-custom_minimum_size = Vector2(114, 48)
+custom_minimum_size = Vector2(148, 48)
 layout_mode = 2
 theme_override_font_size = 12
 text = "Fog: ON"

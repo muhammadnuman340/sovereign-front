@@ -246,7 +246,7 @@ static func _pass_economy_tech_policy(
 			var rebate: int = raw_cost - eff_cost
 			if rebate > 0:
 				nat.treasury += rebate
-			var res: Dictionary = TurnEngine.construct_building(world, nat.id, target_prov.id, build_type)
+			var res: Dictionary = TurnEngine.construct_building(world, nat.id, target_prov.id, build_type, true)
 			if bool(res.get("ok", false)):
 				builds_done += 1
 			elif rebate > 0:
@@ -274,7 +274,7 @@ static func _pass_economy_tech_policy(
 				var rebate_t: int = cost_t - eff_t
 				if rebate_t > 0:
 					nat.treasury += rebate_t
-				var r_res: Dictionary = TurnEngine.recruit_unit(world, nat.id, recruit_prov.id, u_type)
+				var r_res: Dictionary = TurnEngine.recruit_unit(world, nat.id, recruit_prov.id, u_type, true)
 				if (not bool(r_res.get("ok", false))) and rebate_t > 0:
 					nat.treasury -= rebate_t
 			else:

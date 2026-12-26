@@ -14,21 +14,27 @@ var _world: WorldState = null
 var _node_positions: Dictionary = {}
 
 const NODE_W: float = 216.0
-const NODE_H: float = 96.0
+const NODE_H: float = 116.0
 const COL_GAP: float = 46.0
-const ROW_GAP: float = 24.0
+const ROW_GAP: float = 18.0
 const LEFT_LABEL_W: float = 156.0
 const TOP_PAD: float = 16.0
 
 
 func _ready() -> void:
 	visible = false
-	_close_btn.pressed.connect(func() -> void: visible = false)
+	_close_btn.pressed.connect(_on_close_pressed)
 	EventBus.open_tech_modal_requested.connect(open_modal)
-	EventBus.world_state_changed.connect(func() -> void:
-		if visible:
-			refresh()
-	)
+	EventBus.world_state_changed.connect(_on_world_state_changed)
+
+
+func _on_close_pressed() -> void:
+	visible = false
+
+
+func _on_world_state_changed() -> void:
+	if visible:
+		refresh()
 
 
 func set_world(world: WorldState) -> void:
@@ -191,11 +197,11 @@ func _make_tech_card(nat: NationData, t_dict: Dictionary, state: String) -> Pane
 	vb.add_child(desc)
 
 	var btn: Button = Button.new()
-	btn.custom_minimum_size = Vector2(0.0, 28.0)
-	btn.add_theme_font_size_override("font_size", 10)
+	btn.custom_minimum_size = Vector2(0.0, 48.0)
+	btn.add_theme_font_size_override("font_size", 11)
 	match state:
 		"completed":
-			btn.text = "✓ COMPLETED"
+			btn.text = "COMPLETED"
 			btn.disabled = true
 		"researching":
 			btn.text = "ACTIVE (%dT left)" % turns

@@ -14,10 +14,15 @@ var _sfx_players: Array[AudioStreamPlayer] = []
 var _sfx_cursor: int = 0
 var _music_player: AudioStreamPlayer = null
 var _is_headless: bool = false
+var _is_web: bool = false
+var _audio_unlocked: bool = false
+var _desired_music_vol: float = 0.35
 
 
 func _ready() -> void:
 	_is_headless = (DisplayServer.get_name() == "headless")
+	_is_web = OS.has_feature("web")
+	_audio_unlocked = (not _is_web)
 	_ensure_buses()
 	_synthesize_all_clips()
 	_setup_players()
@@ -32,6 +37,59 @@ func _ready() -> void:
 		)
 	else:
 		apply_volumes(0.85, 0.35, 0.85)
+
+
+func _input(event: InputEvent) -> void:
+	if _audio_unlocked or _is_headless:
+		return
+	var is_gesture: bool = false
+	if event is InputEventMouseButton and (event as InputEventMouseButton).pressed:
+		is_gesture = true
+	elif event is InputEventScreenTouch and (event as InputEventScreenTouch).pressed:
+		is_gesture = true
+	elif event is InputEventKey and (event as InputEventKey).pressed:
+		is_gesture = true
+	if is_gesture:
+		_audio_unlocked = true
+		if _desired_music_vol > 0.005 and _music_player != null and _music_player.stream != null and (not _music_player.playing):
+			_music_player.play()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		_release_audio_resources()
+
+
+func _exit_tree() -> void:
+	_release_audio_resources()
+
+
+## Stops all playback, lets AudioServer drain queued playback deletions over a
+## few frames, then quits. Prevents AudioStreamPlaybackWAV leaks on fast exits.
+func request_quit(exit_code: int = 0) -> void:
+	_release_audio_resources()
+	for p: AudioStreamPlayer in _sfx_players:
+		if p != null and is_instance_valid(p):
+			p.queue_free()
+	_sfx_players.clear()
+	if _music_player != null and is_instance_valid(_music_player):
+		_music_player.queue_free()
+	_music_player = null
+	for _i: int in range(4):
+		await get_tree().process_frame
+	await get_tree().create_timer(0.1).timeout
+	get_tree().quit(exit_code)
+
+
+func _release_audio_resources() -> void:
+	if _music_player != null and is_instance_valid(_music_player):
+		_music_player.stop()
+		_music_player.stream = null
+	for p: AudioStreamPlayer in _sfx_players:
+		if p != null and is_instance_valid(p):
+			p.stop()
+			p.stream = null
+	_clips.clear()
 
 
 func _ensure_buses() -> void:
@@ -61,47 +119,70 @@ func _setup_players() -> void:
 	_music_player.stream = _clips.get("war_room_drone", null) as AudioStreamWAV
 	add_child(_music_player)
 
-	if (not _is_headless) and _music_player.stream != null:
+	if (not _is_headless) and _audio_unlocked and _music_player.stream != null:
 		_music_player.play()
 
 
 func _connect_event_bus() -> void:
-	EventBus.province_selected.connect(func(pid: int) -> void:
-		if pid > 0:
-			play_sfx("province_select")
-	)
-	EventBus.orders_changed.connect(func() -> void:
-		play_sfx("order_queued")
-	)
-	EventBus.turn_resolved.connect(func(_turn_num: int, battle_reports: Array) -> void:
-		if battle_reports.is_empty():
-			play_sfx("turn_advance")
-		else:
-			play_sfx("battle_clash")
-	)
-	EventBus.diplomacy_action_requested.connect(func(_target_id: String, action: String) -> void:
-		if action == "war":
-			play_sfx("war_declared")
-		else:
-			play_sfx("ui_click")
-	)
-	EventBus.peace_treaty_signed.connect(func(_l: String, _p: PackedInt32Array, _r: bool, _v: bool) -> void:
-		play_sfx("victory_chime")
-	)
-	EventBus.ui_click_sfx.connect(func() -> void: play_sfx("ui_click"))
-	EventBus.war_declared_sfx.connect(func() -> void: play_sfx("war_declared"))
-	EventBus.victory_chime_sfx.connect(func() -> void: play_sfx("victory_chime"))
+	EventBus.province_selected.connect(_on_province_selected)
+	EventBus.orders_changed.connect(_on_orders_changed)
+	EventBus.turn_resolved.connect(_on_turn_resolved)
+	EventBus.diplomacy_action_requested.connect(_on_diplomacy_action)
+	EventBus.peace_treaty_signed.connect(_on_peace_signed)
+	EventBus.ui_click_sfx.connect(_on_ui_click_sfx)
+	EventBus.war_declared_sfx.connect(_on_war_declared_sfx)
+	EventBus.victory_chime_sfx.connect(_on_victory_chime_sfx)
+
+
+func _on_province_selected(pid: int) -> void:
+	if pid > 0:
+		play_sfx("province_select")
+
+
+func _on_orders_changed() -> void:
+	play_sfx("order_queued")
+
+
+func _on_turn_resolved(_turn_num: int, battle_reports: Array) -> void:
+	if battle_reports.is_empty():
+		play_sfx("turn_advance")
+	else:
+		play_sfx("battle_clash")
+
+
+func _on_diplomacy_action(_target_id: String, action: String) -> void:
+	if action == "war":
+		play_sfx("war_declared")
+	else:
+		play_sfx("ui_click")
+
+
+func _on_peace_signed(_l: String, _p: PackedInt32Array, _r: bool, _v: bool) -> void:
+	play_sfx("victory_chime")
+
+
+func _on_ui_click_sfx() -> void:
+	play_sfx("ui_click")
+
+
+func _on_war_declared_sfx() -> void:
+	play_sfx("war_declared")
+
+
+func _on_victory_chime_sfx() -> void:
+	play_sfx("victory_chime")
 
 
 func apply_volumes(master_lin: float, music_lin: float, sfx_lin: float) -> void:
+	_desired_music_vol = clampf(music_lin, 0.0, 1.0)
 	_set_bus_linear(BUS_MASTER, master_lin)
-	_set_bus_linear(BUS_MUSIC, music_lin)
+	_set_bus_linear(BUS_MUSIC, _desired_music_vol)
 	_set_bus_linear(BUS_SFX, sfx_lin)
 	if _music_player != null and (not _is_headless):
-		if music_lin <= 0.005:
+		if _desired_music_vol <= 0.005:
 			if _music_player.playing:
 				_music_player.stop()
-		elif not _music_player.playing and _music_player.stream != null:
+		elif _audio_unlocked and (not _music_player.playing) and _music_player.stream != null:
 			_music_player.play()
 
 

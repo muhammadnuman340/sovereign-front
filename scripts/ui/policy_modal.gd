@@ -16,12 +16,18 @@ var _world: WorldState = null
 
 func _ready() -> void:
 	visible = false
-	_close_btn.pressed.connect(func() -> void: visible = false)
+	_close_btn.pressed.connect(_on_close_pressed)
 	EventBus.open_policy_modal_requested.connect(open_modal)
-	EventBus.world_state_changed.connect(func() -> void:
-		if visible:
-			refresh()
-	)
+	EventBus.world_state_changed.connect(_on_world_state_changed)
+
+
+func _on_close_pressed() -> void:
+	visible = false
+
+
+func _on_world_state_changed() -> void:
+	if visible:
+		refresh()
 
 
 func set_world(world: WorldState) -> void:

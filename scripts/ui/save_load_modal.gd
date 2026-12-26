@@ -2,7 +2,7 @@ class_name SaveLoadModal
 extends Control
 ## Slot Manager displaying 5 manual slots + 3 rolling autosaves with SHA-256 verification.
 
-signal slot_loaded(world: WorldState, slot_id: String)
+signal slot_loaded(world: WorldState, slot_id: String, loaded_mods: PackedStringArray)
 signal slot_saved(slot_id: String)
 
 @onready var _title_lbl: Label = $Panel/VBox/Header/Title
@@ -12,6 +12,7 @@ signal slot_saved(slot_id: String)
 
 var _world: WorldState = null
 var _allow_save: bool = false
+var _active_mods: PackedStringArray = PackedStringArray()
 
 
 func _ready() -> void:
@@ -19,9 +20,10 @@ func _ready() -> void:
 	_close_btn.pressed.connect(close_modal)
 
 
-func open_modal(world: WorldState, allow_save: bool) -> void:
+func open_modal(world: WorldState, allow_save: bool, active_mods: PackedStringArray = PackedStringArray()) -> void:
 	_world = world
 	_allow_save = allow_save
+	_active_mods = active_mods.duplicate()
 	_title_lbl.text = "SAVE / LOAD CAMPAIGN" if allow_save else "LOAD CAMPAIGN"
 	_status_lbl.text = ""
 	_rebuild_slots()
@@ -127,7 +129,7 @@ func _on_save_pressed(slot_id: String) -> void:
 	if _world == null:
 		return
 	EventBus.ui_click_sfx.emit()
-	var res: Dictionary = SaveManager.save_slot(_world, slot_id)
+	var res: Dictionary = SaveManager.save_slot(_world, slot_id, SaveManager.SAVES_DIR, _active_mods)
 	if bool(res.get("ok", false)):
 		_status_lbl.text = "Saved to %s (SHA-256 verified)." % slot_id.to_upper()
 		_status_lbl.add_theme_color_override("font_color", Color(0.55, 0.88, 0.58, 1.0))
@@ -143,7 +145,8 @@ func _on_load_pressed(slot_id: String) -> void:
 	var res: Dictionary = SaveManager.load_slot(slot_id)
 	if bool(res.get("ok", false)) and res.get("world") is WorldState:
 		visible = false
-		slot_loaded.emit(res["world"] as WorldState, slot_id)
+		var loaded_mods: PackedStringArray = res.get("active_mods", PackedStringArray()) as PackedStringArray
+		slot_loaded.emit(res["world"] as WorldState, slot_id, loaded_mods)
 	else:
 		_status_lbl.text = "Load failed: %s" % String(res.get("error", "Corrupted save"))
 		_status_lbl.add_theme_color_override("font_color", Color(0.95, 0.44, 0.36, 1.0))

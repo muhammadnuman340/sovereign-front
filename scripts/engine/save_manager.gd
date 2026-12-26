@@ -69,7 +69,12 @@ static func compute_world_sha256(world: WorldState) -> String:
 	return compute_dict_sha256(world.to_dict())
 
 
-static func save_slot(world: WorldState, slot_id: String, saves_dir: String = SAVES_DIR) -> Dictionary:
+static func save_slot(
+	world: WorldState,
+	slot_id: String,
+	saves_dir: String = SAVES_DIR,
+	active_mods: PackedStringArray = PackedStringArray()
+) -> Dictionary:
 	if world == null or slot_id == "":
 		return {"ok": false, "slot_id": slot_id, "sha256": "", "path": "", "error": "Invalid world or slot id."}
 
@@ -83,6 +88,10 @@ static func save_slot(world: WorldState, slot_id: String, saves_dir: String = SA
 	var nat_name: String = player_nat.name if player_nat != null else "Observer"
 	var nat_color: String = player_nat.color_hex if player_nat != null else "#C5A059"
 	var prov_cnt: int = world.get_controlled_provinces(world.player_nation_id).size() if player_nat != null else world.get_land_count()
+	var mods_arr: Array[String] = []
+	for m: String in active_mods:
+		if m != "":
+			mods_arr.append(m)
 
 	var envelope: Dictionary = {
 		"schema_version": SCHEMA_VERSION,
@@ -96,6 +105,7 @@ static func save_slot(world: WorldState, slot_id: String, saves_dir: String = SA
 		"province_count": prov_cnt,
 		"scenario_id": world.scenario_id,
 		"scenario_name": world.scenario_name,
+		"active_mods": mods_arr,
 		"state_sha256": sha,
 		"state": canon_state,
 	}
@@ -103,6 +113,7 @@ static func save_slot(world: WorldState, slot_id: String, saves_dir: String = SA
 	var payload: String = JSON.stringify(envelope, "", true)
 	var tmp_path: String = "%s/%s.tmp" % [saves_dir, slot_id]
 	var dst_path: String = "%s/%s.json" % [saves_dir, slot_id]
+	var bak_path: String = "%s/%s.bak" % [saves_dir, slot_id]
 
 	var f: FileAccess = FileAccess.open(tmp_path, FileAccess.WRITE)
 	if f == null:
@@ -111,50 +122,81 @@ static func save_slot(world: WorldState, slot_id: String, saves_dir: String = SA
 	f.flush()
 	f.close()
 
-	# Re-open temporary file to verify valid JSON and matching SHA-256 before swapping.
+	# Re-open temporary file to verify valid JSON and matching SHA-256 before touching prior save.
 	var verify_res: Dictionary = _read_and_verify_file(tmp_path)
 	if not bool(verify_res.get("ok", false)):
 		DirAccess.remove_absolute(tmp_path)
 		return {"ok": false, "slot_id": slot_id, "sha256": "", "path": dst_path, "error": "Write verification failed: %s" % String(verify_res.get("error", ""))}
 
-	var renamed: bool = false
 	var dir: DirAccess = DirAccess.open(saves_dir)
+	var had_prev: bool = FileAccess.file_exists(dst_path)
+	if had_prev:
+		if FileAccess.file_exists(bak_path):
+			DirAccess.remove_absolute(bak_path)
+		var prev_bytes: PackedByteArray = FileAccess.get_file_as_bytes(dst_path)
+		if not prev_bytes.is_empty():
+			var bf: FileAccess = FileAccess.open(bak_path, FileAccess.WRITE)
+			if bf != null:
+				bf.store_buffer(prev_bytes)
+				bf.flush()
+				bf.close()
+
+	var swapped: bool = false
 	if dir != null:
 		if FileAccess.file_exists(dst_path):
 			dir.remove(slot_id + ".json")
 		var r_err: Error = dir.rename(slot_id + ".tmp", slot_id + ".json")
-		renamed = (r_err == OK)
+		swapped = (r_err == OK)
 
-	if not renamed:
+	if not swapped:
 		var df: FileAccess = FileAccess.open(dst_path, FileAccess.WRITE)
 		if df == null:
+			_restore_backup(bak_path, dst_path)
 			DirAccess.remove_absolute(tmp_path)
 			return {"ok": false, "slot_id": slot_id, "sha256": "", "path": dst_path, "error": "Failed to commit save file."}
 		df.store_string(payload)
 		df.flush()
 		df.close()
 		DirAccess.remove_absolute(tmp_path)
-		var final_verify: Dictionary = _read_and_verify_file(dst_path)
-		if not bool(final_verify.get("ok", false)):
-			return {"ok": false, "slot_id": slot_id, "sha256": "", "path": dst_path, "error": "Final save verification failed."}
 
+	var final_verify: Dictionary = _read_and_verify_file(dst_path)
+	if not bool(final_verify.get("ok", false)):
+		_restore_backup(bak_path, dst_path)
+		return {"ok": false, "slot_id": slot_id, "sha256": "", "path": dst_path, "error": "Final save verification failed; prior backup restored."}
+
+	if FileAccess.file_exists(bak_path):
+		DirAccess.remove_absolute(bak_path)
 	return {"ok": true, "slot_id": slot_id, "sha256": sha, "path": dst_path, "error": ""}
+
+
+static func _restore_backup(bak_path: String, dst_path: String) -> void:
+	if not FileAccess.file_exists(bak_path):
+		return
+	var bak_bytes: PackedByteArray = FileAccess.get_file_as_bytes(bak_path)
+	if bak_bytes.is_empty():
+		return
+	var df: FileAccess = FileAccess.open(dst_path, FileAccess.WRITE)
+	if df != null:
+		df.store_buffer(bak_bytes)
+		df.flush()
+		df.close()
 
 
 static func load_slot(slot_id: String, saves_dir: String = SAVES_DIR) -> Dictionary:
 	var path: String = "%s/%s.json" % [saves_dir, slot_id]
 	if not FileAccess.file_exists(path):
-		return {"ok": false, "world": null, "meta": {}, "error": "Save slot is empty."}
+		return {"ok": false, "world": null, "meta": {}, "active_mods": PackedStringArray(), "error": "Save slot is empty."}
 
 	var ver: Dictionary = _read_and_verify_file(path)
 	if not bool(ver.get("ok", false)):
-		return {"ok": false, "world": null, "meta": {}, "error": String(ver.get("error", "Save corrupted."))}
+		return {"ok": false, "world": null, "meta": {}, "active_mods": PackedStringArray(), "error": String(ver.get("error", "Save corrupted."))}
 
 	var parsed: Dictionary = ver["envelope"] as Dictionary
 	var state_dict: Dictionary = parsed["state"] as Dictionary
 	var world: WorldState = WorldState.from_dict(state_dict)
 	var meta: Dictionary = _extract_meta(parsed, slot_id, true, "")
-	return {"ok": true, "world": world, "meta": meta, "error": ""}
+	var mods: PackedStringArray = meta.get("active_mods", PackedStringArray()) as PackedStringArray
+	return {"ok": true, "world": world, "meta": meta, "active_mods": mods, "error": ""}
 
 
 static func peek_slot_meta(slot_id: String, saves_dir: String = SAVES_DIR) -> Dictionary:
@@ -203,7 +245,11 @@ static func get_latest_valid_slot(saves_dir: String = SAVES_DIR) -> Dictionary:
 	return best
 
 
-static func autosave_rolling(world: WorldState, saves_dir: String = SAVES_DIR) -> Dictionary:
+static func autosave_rolling(
+	world: WorldState,
+	saves_dir: String = SAVES_DIR,
+	active_mods: PackedStringArray = PackedStringArray()
+) -> Dictionary:
 	var chosen: String = AUTO_SLOTS[0]
 	var oldest_ts: int = 9223372036854775807
 	for slot_id: String in AUTO_SLOTS:
@@ -215,7 +261,7 @@ static func autosave_rolling(world: WorldState, saves_dir: String = SAVES_DIR) -
 		if ts < oldest_ts:
 			oldest_ts = ts
 			chosen = slot_id
-	return save_slot(world, chosen, saves_dir)
+	return save_slot(world, chosen, saves_dir, active_mods)
 
 
 static func delete_slot(slot_id: String, saves_dir: String = SAVES_DIR) -> bool:
@@ -256,6 +302,13 @@ static func _read_and_verify_file(path: String) -> Dictionary:
 
 
 static func _extract_meta(parsed: Dictionary, slot_id: String, valid: bool, err_msg: String) -> Dictionary:
+	var mods_out: PackedStringArray = PackedStringArray()
+	var raw_mods: Variant = parsed.get("active_mods", [])
+	if raw_mods is Array:
+		for m: Variant in (raw_mods as Array):
+			var ms: String = String(m)
+			if ms != "":
+				mods_out.append(ms)
 	return {
 		"slot_id": slot_id,
 		"is_auto": slot_id.begins_with("auto_"),
@@ -273,5 +326,6 @@ static func _extract_meta(parsed: Dictionary, slot_id: String, valid: bool, err_
 		"province_count": int(parsed.get("province_count", 0)),
 		"scenario_id": String(parsed.get("scenario_id", "default")),
 		"scenario_name": String(parsed.get("scenario_name", "")),
+		"active_mods": mods_out,
 		"state_sha256": String(parsed.get("state_sha256", "")),
 	}
