@@ -1,2914 +1,2826 @@
 {
-	"land_count": 100.0,
-	"map_height": 1024.0,
-	"map_width": 2048.0,
+	"land_count": 100,
+	"map_height": 1024,
+	"map_width": 2048,
 	"provinces": [
 		{
-			"adjacent_sea_zones": [],
-			"base_manpower": 4.0,
-			"base_tax": 4.0,
-			"center_x": 269.5,
-			"center_y": 390.5,
-			"id": 1.0,
-			"is_coastal": false,
-			"is_sea": false,
-			"is_vp": true,
-			"name": "Aleppo",
-			"neighbors": [
-				33.0,
-				40.0,
-				45.0,
-				47.0,
-				63.0,
-				64.0,
-				91.0
-			],
-			"supply_limit": 19.0,
-			"terrain": "forest"
-		},
-		{
 			"adjacent_sea_zones": [
-				106.0,
-				115.0
+				107
 			],
-			"base_manpower": 4.0,
-			"base_tax": 4.0,
-			"center_x": 1855.0,
-			"center_y": 767.0,
-			"id": 2.0,
+			"base_manpower": 6,
+			"base_tax": 7,
+			"center_x": 501.0,
+			"center_y": 209.0,
+			"id": 1,
 			"is_coastal": true,
 			"is_sea": false,
 			"is_vp": true,
-			"name": "Golconda",
+			"name": "Constantinople",
 			"neighbors": [
-				39.0,
-				69.0,
-				76.0,
-				94.0,
-				106.0,
-				115.0
+				2,
+				4,
+				13,
+				107
 			],
-			"supply_limit": 16.0,
-			"terrain": "mountains"
+			"supply_limit": 27,
+			"terrain": "urban"
 		},
 		{
 			"adjacent_sea_zones": [
-				107.0,
-				118.0
+				105,
+				107
 			],
-			"base_manpower": 5.0,
-			"base_tax": 5.0,
-			"center_x": 1199.0,
-			"center_y": 132.0,
-			"id": 3.0,
-			"is_coastal": true,
-			"is_sea": false,
-			"is_vp": false,
-			"name": "Madurai",
-			"neighbors": [
-				46.0,
-				73.0,
-				78.0,
-				107.0,
-				118.0
-			],
-			"supply_limit": 20.0,
-			"terrain": "plains"
-		},
-		{
-			"adjacent_sea_zones": [
-				117.0,
-				120.0
-			],
-			"base_manpower": 3.0,
-			"base_tax": 6.0,
-			"center_x": 869.0,
-			"center_y": 759.0,
-			"id": 4.0,
-			"is_coastal": true,
-			"is_sea": false,
-			"is_vp": false,
-			"name": "Hormuz",
-			"neighbors": [
-				38.0,
-				51.0,
-				117.0,
-				120.0
-			],
-			"supply_limit": 20.0,
-			"terrain": "plains"
-		},
-		{
-			"adjacent_sea_zones": [
-				119.0
-			],
-			"base_manpower": 4.0,
-			"base_tax": 5.0,
-			"center_x": 1378.5,
-			"center_y": 597.5,
-			"id": 5.0,
-			"is_coastal": true,
-			"is_sea": false,
-			"is_vp": true,
-			"name": "Kabul",
-			"neighbors": [
-				36.0,
-				37.0,
-				71.0,
-				86.0,
-				96.0,
-				119.0
-			],
-			"supply_limit": 21.0,
-			"terrain": "forest"
-		},
-		{
-			"adjacent_sea_zones": [
-				103.0,
-				121.0
-			],
-			"base_manpower": 4.0,
-			"base_tax": 7.0,
-			"center_x": 699.5,
-			"center_y": 157.5,
-			"id": 6.0,
+			"base_manpower": 4,
+			"base_tax": 4,
+			"center_x": 467.0,
+			"center_y": 197.0,
+			"id": 2,
 			"is_coastal": true,
 			"is_sea": false,
 			"is_vp": true,
 			"name": "Edirne",
 			"neighbors": [
-				35.0,
-				55.0,
-				81.0,
-				87.0,
-				103.0,
-				121.0
+				1,
+				6,
+				7,
+				9,
+				12,
+				105,
+				107
 			],
-			"supply_limit": 21.0,
-			"terrain": "forest"
-		},
-		{
-			"adjacent_sea_zones": [
-				108.0,
-				114.0,
-				122.0
-			],
-			"base_manpower": 3.0,
-			"base_tax": 4.0,
-			"center_x": 463.5,
-			"center_y": 769.0,
-			"id": 7.0,
-			"is_coastal": true,
-			"is_sea": false,
-			"is_vp": false,
-			"name": "Graz",
-			"neighbors": [
-				43.0,
-				53.0,
-				66.0,
-				79.0,
-				108.0,
-				114.0,
-				122.0
-			],
-			"supply_limit": 15.0,
-			"terrain": "hills"
-		},
-		{
-			"adjacent_sea_zones": [],
-			"base_manpower": 6.0,
-			"base_tax": 6.0,
-			"center_x": 928.0,
-			"center_y": 409.0,
-			"id": 8.0,
-			"is_coastal": false,
-			"is_sea": false,
-			"is_vp": true,
-			"name": "Jaipur",
-			"neighbors": [
-				25.0,
-				42.0,
-				57.0,
-				68.0,
-				74.0,
-				83.0
-			],
-			"supply_limit": 22.0,
+			"supply_limit": 20,
 			"terrain": "plains"
 		},
 		{
-			"adjacent_sea_zones": [
-				101.0,
-				112.0
-			],
-			"base_manpower": 3.0,
-			"base_tax": 6.0,
-			"center_x": 1724.5,
-			"center_y": 460.5,
-			"id": 9.0,
-			"is_coastal": true,
-			"is_sea": false,
-			"is_vp": true,
-			"name": "Ragusa",
-			"neighbors": [
-				48.0,
-				75.0,
-				85.0,
-				95.0,
-				101.0,
-				112.0
-			],
-			"supply_limit": 19.0,
-			"terrain": "hills"
-		},
-		{
 			"adjacent_sea_zones": [],
-			"base_manpower": 4.0,
-			"base_tax": 5.0,
-			"center_x": 623.0,
-			"center_y": 471.5,
-			"id": 10.0,
+			"base_manpower": 4,
+			"base_tax": 4,
+			"center_x": 321.0,
+			"center_y": 139.0,
+			"id": 3,
 			"is_coastal": false,
-			"is_sea": false,
-			"is_vp": true,
-			"name": "Prague",
-			"neighbors": [
-				41.0,
-				52.0,
-				61.0,
-				77.0,
-				82.0,
-				92.0
-			],
-			"supply_limit": 22.0,
-			"terrain": "plains"
-		},
-		{
-			"adjacent_sea_zones": [
-				116.0
-			],
-			"base_manpower": 2.0,
-			"base_tax": 4.0,
-			"center_x": 1592.5,
-			"center_y": 845.5,
-			"id": 11.0,
-			"is_coastal": true,
-			"is_sea": false,
-			"is_vp": false,
-			"name": "Alexandria",
-			"neighbors": [
-				58.0,
-				59.0,
-				80.0,
-				116.0
-			],
-			"supply_limit": 14.0,
-			"terrain": "desert"
-		},
-		{
-			"adjacent_sea_zones": [
-				111.0
-			],
-			"base_manpower": 6.0,
-			"base_tax": 6.0,
-			"center_x": 370.0,
-			"center_y": 144.5,
-			"id": 12.0,
-			"is_coastal": true,
 			"is_sea": false,
 			"is_vp": true,
 			"name": "Belgrade",
 			"neighbors": [
-				31.0,
-				47.0,
-				67.0,
-				72.0,
-				111.0
+				6,
+				7,
+				20,
+				27,
+				29
 			],
-			"supply_limit": 24.0,
+			"supply_limit": 18,
 			"terrain": "plains"
 		},
 		{
 			"adjacent_sea_zones": [
-				112.0,
-				124.0
+				106
 			],
-			"base_manpower": 5.0,
-			"base_tax": 6.0,
-			"center_x": 1433.5,
-			"center_y": 367.0,
-			"id": 13.0,
-			"is_coastal": true,
-			"is_sea": false,
-			"is_vp": true,
-			"name": "Agra",
-			"neighbors": [
-				36.0,
-				60.0,
-				70.0,
-				89.0,
-				112.0,
-				124.0
-			],
-			"supply_limit": 19.0,
-			"terrain": "hills"
-		},
-		{
-			"adjacent_sea_zones": [
-				110.0,
-				122.0
-			],
-			"base_manpower": 4.0,
-			"base_tax": 6.0,
-			"center_x": 243.0,
-			"center_y": 635.0,
-			"id": 14.0,
+			"base_manpower": 4,
+			"base_tax": 4,
+			"center_x": 537.0,
+			"center_y": 257.0,
+			"id": 4,
 			"is_coastal": true,
 			"is_sea": false,
 			"is_vp": true,
 			"name": "Bursa",
 			"neighbors": [
-				40.0,
-				43.0,
-				62.0,
-				110.0,
-				122.0
+				1,
+				12,
+				13,
+				14,
+				106
 			],
-			"supply_limit": 19.0,
+			"supply_limit": 20,
 			"terrain": "hills"
 		},
 		{
 			"adjacent_sea_zones": [
-				104.0,
-				116.0,
-				119.0
+				106
 			],
-			"base_manpower": 4.0,
-			"base_tax": 5.0,
-			"center_x": 1368.5,
-			"center_y": 840.0,
-			"id": 15.0,
+			"base_manpower": 4,
+			"base_tax": 5,
+			"center_x": 725.0,
+			"center_y": 293.0,
+			"id": 5,
 			"is_coastal": true,
 			"is_sea": false,
 			"is_vp": true,
-			"name": "Damascus",
+			"name": "Aleppo",
 			"neighbors": [
-				30.0,
-				44.0,
-				59.0,
-				71.0,
-				104.0,
-				116.0,
-				119.0
+				13,
+				14,
+				15,
+				16,
+				17,
+				31,
+				50,
+				106
 			],
-			"supply_limit": 19.0,
-			"terrain": "hills"
-		},
-		{
-			"adjacent_sea_zones": [],
-			"base_manpower": 7.0,
-			"base_tax": 9.0,
-			"center_x": 1210.5,
-			"center_y": 422.0,
-			"id": 16.0,
-			"is_coastal": false,
-			"is_sea": false,
-			"is_vp": true,
-			"name": "Delhi",
-			"neighbors": [
-				34.0,
-				37.0,
-				49.0,
-				60.0,
-				65.0,
-				90.0
-			],
-			"supply_limit": 26.0,
-			"terrain": "urban"
-		},
-		{
-			"adjacent_sea_zones": [
-				103.0,
-				118.0
-			],
-			"base_manpower": 3.0,
-			"base_tax": 6.0,
-			"center_x": 961.5,
-			"center_y": 159.5,
-			"id": 17.0,
-			"is_coastal": true,
-			"is_sea": false,
-			"is_vp": true,
-			"name": "Isfahan",
-			"neighbors": [
-				42.0,
-				46.0,
-				84.0,
-				97.0,
-				103.0,
-				118.0
-			],
-			"supply_limit": 19.0,
-			"terrain": "hills"
-		},
-		{
-			"adjacent_sea_zones": [],
-			"base_manpower": 3.0,
-			"base_tax": 1.0,
-			"center_x": 1668.5,
-			"center_y": 663.0,
-			"id": 18.0,
-			"is_coastal": false,
-			"is_sea": false,
-			"is_vp": false,
-			"name": "Frostmere",
-			"neighbors": [
-				39.0,
-				48.0,
-				54.0,
-				58.0,
-				69.0,
-				85.0
-			],
-			"supply_limit": 10.0,
-			"terrain": "mountains"
-		},
-		{
-			"adjacent_sea_zones": [
-				108.0,
-				120.0
-			],
-			"base_manpower": 4.0,
-			"base_tax": 4.0,
-			"center_x": 687.0,
-			"center_y": 752.5,
-			"id": 19.0,
-			"is_coastal": true,
-			"is_sea": false,
-			"is_vp": false,
-			"name": "Diu",
-			"neighbors": [
-				38.0,
-				51.0,
-				53.0,
-				88.0,
-				108.0,
-				120.0
-			],
-			"supply_limit": 17.0,
-			"terrain": "forest"
-		},
-		{
-			"adjacent_sea_zones": [
-				115.0
-			],
-			"base_manpower": 3.0,
-			"base_tax": 6.0,
-			"center_x": 1865.5,
-			"center_y": 595.0,
-			"id": 20.0,
-			"is_coastal": true,
-			"is_sea": false,
-			"is_vp": false,
-			"name": "Candia",
-			"neighbors": [
-				48.0,
-				69.0,
-				76.0,
-				95.0,
-				115.0
-			],
-			"supply_limit": 20.0,
-			"terrain": "plains"
-		},
-		{
-			"adjacent_sea_zones": [],
-			"base_manpower": 2.0,
-			"base_tax": 3.0,
-			"center_x": 466.0,
-			"center_y": 312.0,
-			"id": 21.0,
-			"is_coastal": false,
-			"is_sea": false,
-			"is_vp": false,
-			"name": "Dawnmoor",
-			"neighbors": [
-				31.0,
-				50.0,
-				61.0,
-				63.0,
-				67.0,
-				87.0,
-				92.0
-			],
-			"supply_limit": 13.0,
-			"terrain": "hills"
-		},
-		{
-			"adjacent_sea_zones": [],
-			"base_manpower": 3.0,
-			"base_tax": 4.0,
-			"center_x": 424.5,
-			"center_y": 564.0,
-			"id": 22.0,
-			"is_coastal": false,
-			"is_sea": false,
-			"is_vp": false,
-			"name": "Copperhead",
-			"neighbors": [
-				45.0,
-				50.0,
-				62.0,
-				66.0,
-				77.0,
-				93.0
-			],
-			"supply_limit": 18.0,
-			"terrain": "plains"
-		},
-		{
-			"adjacent_sea_zones": [
-				109.0
-			],
-			"base_manpower": 4.0,
-			"base_tax": 5.0,
-			"center_x": 1061.5,
-			"center_y": 549.0,
-			"id": 23.0,
-			"is_coastal": true,
-			"is_sea": false,
-			"is_vp": false,
-			"name": "Lahore",
-			"neighbors": [
-				56.0,
-				65.0,
-				83.0,
-				109.0
-			],
-			"supply_limit": 20.0,
-			"terrain": "plains"
-		},
-		{
-			"adjacent_sea_zones": [
-				105.0
-			],
-			"base_manpower": 4.0,
-			"base_tax": 6.0,
-			"center_x": 189.0,
-			"center_y": 216.5,
-			"id": 24.0,
-			"is_coastal": true,
-			"is_sea": false,
-			"is_vp": false,
-			"name": "Stonebridge",
-			"neighbors": [
-				47.0,
-				64.0,
-				72.0,
-				105.0
-			],
-			"supply_limit": 20.0,
-			"terrain": "plains"
-		},
-		{
-			"adjacent_sea_zones": [],
-			"base_manpower": 2.0,
-			"base_tax": 1.0,
-			"center_x": 777.5,
-			"center_y": 331.0,
-			"id": 25.0,
-			"is_coastal": false,
-			"is_sea": false,
-			"is_vp": false,
-			"name": "Greyhaven",
-			"neighbors": [
-				8.0,
-				35.0,
-				42.0,
-				55.0,
-				57.0,
-				82.0
-			],
-			"supply_limit": 10.0,
-			"terrain": "mountains"
-		},
-		{
-			"adjacent_sea_zones": [
-				120.0
-			],
-			"base_manpower": 3.0,
-			"base_tax": 3.0,
-			"center_x": 818.0,
-			"center_y": 574.5,
-			"id": 26.0,
-			"is_coastal": true,
-			"is_sea": false,
-			"is_vp": false,
-			"name": "Mewar",
-			"neighbors": [
-				52.0,
-				56.0,
-				57.0,
-				74.0,
-				120.0
-			],
-			"supply_limit": 12.0,
-			"terrain": "mountains"
-		},
-		{
-			"adjacent_sea_zones": [],
-			"base_manpower": 4.0,
-			"base_tax": 5.0,
-			"center_x": 1085.0,
-			"center_y": 288.0,
-			"id": 27.0,
-			"is_coastal": false,
-			"is_sea": false,
-			"is_vp": false,
-			"name": "Herat",
-			"neighbors": [
-				49.0,
-				68.0,
-				73.0,
-				84.0,
-				90.0
-			],
-			"supply_limit": 18.0,
-			"terrain": "plains"
-		},
-		{
-			"adjacent_sea_zones": [],
-			"base_manpower": 4.0,
-			"base_tax": 5.0,
-			"center_x": 1570.0,
-			"center_y": 507.0,
-			"id": 28.0,
-			"is_coastal": false,
-			"is_sea": false,
-			"is_vp": false,
-			"name": "Saltmarsh",
-			"neighbors": [
-				54.0,
-				70.0,
-				75.0,
-				85.0,
-				86.0
-			],
-			"supply_limit": 18.0,
-			"terrain": "plains"
-		},
-		{
-			"adjacent_sea_zones": [
-				106.0,
-				116.0
-			],
-			"base_manpower": 2.0,
-			"base_tax": 4.0,
-			"center_x": 1745.5,
-			"center_y": 879.0,
-			"id": 29.0,
-			"is_coastal": true,
-			"is_sea": false,
-			"is_vp": false,
-			"name": "Ahmadnagar",
-			"neighbors": [
-				80.0,
-				94.0,
-				106.0,
-				116.0
-			],
-			"supply_limit": 14.0,
+			"supply_limit": 18,
 			"terrain": "desert"
 		},
 		{
 			"adjacent_sea_zones": [],
-			"base_manpower": 7.0,
-			"base_tax": 7.0,
-			"center_x": 1485.0,
-			"center_y": 758.0,
-			"id": 30.0,
-			"is_coastal": false,
-			"is_sea": false,
-			"is_vp": true,
-			"name": "Cairo",
-			"neighbors": [
-				15.0,
-				54.0,
-				58.0,
-				59.0,
-				71.0,
-				96.0
-			],
-			"supply_limit": 26.0,
-			"terrain": "urban"
-		},
-		{
-			"adjacent_sea_zones": [
-				111.0,
-				121.0
-			],
-			"base_manpower": 3.0,
-			"base_tax": 3.0,
-			"center_x": 484.5,
-			"center_y": 166.0,
-			"id": 31.0,
-			"is_coastal": true,
-			"is_sea": false,
-			"is_vp": false,
-			"name": "Verden",
-			"neighbors": [
-				12.0,
-				21.0,
-				67.0,
-				87.0,
-				111.0,
-				121.0
-			],
-			"supply_limit": 15.0,
-			"terrain": "hills"
-		},
-		{
-			"adjacent_sea_zones": [
-				107.0,
-				124.0
-			],
-			"base_manpower": 4.0,
-			"base_tax": 4.0,
-			"center_x": 1350.0,
-			"center_y": 219.5,
-			"id": 32.0,
-			"is_coastal": true,
-			"is_sea": false,
-			"is_vp": false,
-			"name": "Kaldor",
-			"neighbors": [
-				34.0,
-				78.0,
-				89.0,
-				107.0,
-				124.0
-			],
-			"supply_limit": 17.0,
-			"terrain": "forest"
-		},
-		{
-			"adjacent_sea_zones": [
-				105.0,
-				110.0
-			],
-			"base_manpower": 3.0,
-			"base_tax": 4.0,
-			"center_x": 154.5,
-			"center_y": 366.5,
-			"id": 33.0,
-			"is_coastal": true,
-			"is_sea": false,
-			"is_vp": false,
-			"name": "Larkspur",
-			"neighbors": [
-				1.0,
-				64.0,
-				91.0,
-				105.0,
-				110.0
-			],
-			"supply_limit": 15.0,
-			"terrain": "hills"
-		},
-		{
-			"adjacent_sea_zones": [],
-			"base_manpower": 2.0,
-			"base_tax": 2.0,
-			"center_x": 1258.5,
-			"center_y": 307.0,
-			"id": 34.0,
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 385.0,
+			"center_y": 167.0,
+			"id": 6,
 			"is_coastal": false,
 			"is_sea": false,
 			"is_vp": false,
-			"name": "Virella",
+			"name": "Sofia",
 			"neighbors": [
-				16.0,
-				32.0,
-				60.0,
-				78.0,
-				89.0,
-				90.0
+				2,
+				3,
+				7,
+				9,
+				10,
+				20
 			],
-			"supply_limit": 13.0,
-			"terrain": "hills"
-		},
-		{
-			"adjacent_sea_zones": [],
-			"base_manpower": 4.0,
-			"base_tax": 3.0,
-			"center_x": 670.5,
-			"center_y": 264.5,
-			"id": 35.0,
-			"is_coastal": false,
-			"is_sea": false,
-			"is_vp": false,
-			"name": "Ravenscar",
-			"neighbors": [
-				6.0,
-				25.0,
-				55.0,
-				61.0,
-				82.0,
-				87.0
-			],
-			"supply_limit": 18.0,
-			"terrain": "plains"
-		},
-		{
-			"adjacent_sea_zones": [],
-			"base_manpower": 4.0,
-			"base_tax": 5.0,
-			"center_x": 1368.5,
-			"center_y": 470.0,
-			"id": 36.0,
-			"is_coastal": false,
-			"is_sea": false,
-			"is_vp": false,
-			"name": "Panipat",
-			"neighbors": [
-				5.0,
-				13.0,
-				37.0,
-				60.0,
-				70.0,
-				86.0
-			],
-			"supply_limit": 18.0,
-			"terrain": "plains"
-		},
-		{
-			"adjacent_sea_zones": [
-				109.0,
-				119.0
-			],
-			"base_manpower": 2.0,
-			"base_tax": 2.0,
-			"center_x": 1283.5,
-			"center_y": 529.0,
-			"id": 37.0,
-			"is_coastal": true,
-			"is_sea": false,
-			"is_vp": false,
-			"name": "Margrave",
-			"neighbors": [
-				5.0,
-				16.0,
-				36.0,
-				60.0,
-				65.0,
-				109.0,
-				119.0
-			],
-			"supply_limit": 12.0,
+			"supply_limit": 15,
 			"terrain": "mountains"
 		},
 		{
 			"adjacent_sea_zones": [
-				108.0,
-				117.0
+				104,
+				105
 			],
-			"base_manpower": 6.0,
-			"base_tax": 9.0,
-			"center_x": 775.5,
-			"center_y": 808.0,
-			"id": 38.0,
-			"is_coastal": true,
-			"is_sea": false,
-			"is_vp": true,
-			"name": "Goa",
-			"neighbors": [
-				4.0,
-				19.0,
-				51.0,
-				108.0,
-				117.0
-			],
-			"supply_limit": 28.0,
-			"terrain": "urban"
-		},
-		{
-			"adjacent_sea_zones": [],
-			"base_manpower": 6.0,
-			"base_tax": 9.0,
-			"center_x": 1731.5,
-			"center_y": 756.0,
-			"id": 39.0,
-			"is_coastal": false,
-			"is_sea": false,
-			"is_vp": true,
-			"name": "Bijapur",
-			"neighbors": [
-				2.0,
-				18.0,
-				58.0,
-				69.0,
-				80.0,
-				94.0
-			],
-			"supply_limit": 26.0,
-			"terrain": "urban"
-		},
-		{
-			"adjacent_sea_zones": [
-				110.0
-			],
-			"base_manpower": 5.0,
-			"base_tax": 4.0,
-			"center_x": 204.0,
-			"center_y": 529.0,
-			"id": 40.0,
-			"is_coastal": true,
-			"is_sea": false,
-			"is_vp": false,
-			"name": "Tidewatch",
-			"neighbors": [
-				1.0,
-				14.0,
-				45.0,
-				62.0,
-				91.0,
-				110.0
-			],
-			"supply_limit": 20.0,
-			"terrain": "plains"
-		},
-		{
-			"adjacent_sea_zones": [],
-			"base_manpower": 3.0,
-			"base_tax": 2.0,
-			"center_x": 597.0,
-			"center_y": 599.5,
-			"id": 41.0,
-			"is_coastal": false,
-			"is_sea": false,
-			"is_vp": false,
-			"name": "Northmarch",
-			"neighbors": [
-				10.0,
-				52.0,
-				77.0,
-				79.0,
-				88.0,
-				93.0
-			],
-			"supply_limit": 15.0,
-			"terrain": "forest"
-		},
-		{
-			"adjacent_sea_zones": [],
-			"base_manpower": 2.0,
-			"base_tax": 3.0,
-			"center_x": 895.0,
-			"center_y": 291.0,
-			"id": 42.0,
-			"is_coastal": false,
-			"is_sea": false,
-			"is_vp": false,
-			"name": "Valenwood",
-			"neighbors": [
-				8.0,
-				17.0,
-				25.0,
-				55.0,
-				68.0,
-				84.0,
-				97.0
-			],
-			"supply_limit": 13.0,
-			"terrain": "hills"
-		},
-		{
-			"adjacent_sea_zones": [
-				122.0
-			],
-			"base_manpower": 3.0,
-			"base_tax": 4.0,
-			"center_x": 336.5,
-			"center_y": 701.5,
-			"id": 43.0,
-			"is_coastal": true,
-			"is_sea": false,
-			"is_vp": false,
-			"name": "Goldshore",
-			"neighbors": [
-				7.0,
-				14.0,
-				62.0,
-				66.0,
-				122.0
-			],
-			"supply_limit": 15.0,
-			"terrain": "hills"
-		},
-		{
-			"adjacent_sea_zones": [
-				119.0
-			],
-			"base_manpower": 2.0,
-			"base_tax": 3.0,
-			"center_x": 1297.5,
-			"center_y": 756.0,
-			"id": 44.0,
-			"is_coastal": true,
-			"is_sea": false,
-			"is_vp": false,
-			"name": "Blackrock",
-			"neighbors": [
-				15.0,
-				71.0,
-				119.0
-			],
-			"supply_limit": 14.0,
-			"terrain": "desert"
-		},
-		{
-			"adjacent_sea_zones": [],
-			"base_manpower": 3.0,
-			"base_tax": 4.0,
-			"center_x": 321.0,
-			"center_y": 494.5,
-			"id": 45.0,
-			"is_coastal": false,
-			"is_sea": false,
-			"is_vp": false,
-			"name": "Amberfield",
-			"neighbors": [
-				1.0,
-				22.0,
-				40.0,
-				50.0,
-				62.0,
-				63.0
-			],
-			"supply_limit": 15.0,
-			"terrain": "forest"
-		},
-		{
-			"adjacent_sea_zones": [
-				118.0
-			],
-			"base_manpower": 5.0,
-			"base_tax": 6.0,
-			"center_x": 1078.0,
-			"center_y": 124.0,
-			"id": 46.0,
-			"is_coastal": true,
-			"is_sea": false,
-			"is_vp": false,
-			"name": "Qazvin",
-			"neighbors": [
-				3.0,
-				17.0,
-				73.0,
-				84.0,
-				118.0
-			],
-			"supply_limit": 20.0,
-			"terrain": "plains"
-		},
-		{
-			"adjacent_sea_zones": [],
-			"base_manpower": 3.0,
-			"base_tax": 5.0,
-			"center_x": 301.5,
-			"center_y": 264.0,
-			"id": 47.0,
-			"is_coastal": false,
-			"is_sea": false,
-			"is_vp": false,
-			"name": "Starfall",
-			"neighbors": [
-				1.0,
-				12.0,
-				24.0,
-				63.0,
-				64.0,
-				67.0,
-				72.0
-			],
-			"supply_limit": 18.0,
-			"terrain": "plains"
-		},
-		{
-			"adjacent_sea_zones": [],
-			"base_manpower": 4.0,
-			"base_tax": 5.0,
-			"center_x": 1751.5,
-			"center_y": 560.5,
-			"id": 48.0,
-			"is_coastal": false,
-			"is_sea": false,
-			"is_vp": false,
-			"name": "Deepwood",
-			"neighbors": [
-				9.0,
-				18.0,
-				20.0,
-				69.0,
-				85.0,
-				95.0
-			],
-			"supply_limit": 18.0,
-			"terrain": "plains"
-		},
-		{
-			"adjacent_sea_zones": [],
-			"base_manpower": 5.0,
-			"base_tax": 5.0,
-			"center_x": 1093.5,
-			"center_y": 405.5,
-			"id": 49.0,
-			"is_coastal": false,
-			"is_sea": false,
-			"is_vp": false,
-			"name": "Wyvern Peak",
-			"neighbors": [
-				16.0,
-				27.0,
-				65.0,
-				68.0,
-				83.0,
-				90.0
-			],
-			"supply_limit": 18.0,
-			"terrain": "plains"
-		},
-		{
-			"adjacent_sea_zones": [],
-			"base_manpower": 3.0,
-			"base_tax": 3.0,
-			"center_x": 430.0,
-			"center_y": 454.5,
-			"id": 50.0,
-			"is_coastal": false,
-			"is_sea": false,
-			"is_vp": false,
-			"name": "Crossroads",
-			"neighbors": [
-				21.0,
-				22.0,
-				45.0,
-				63.0,
-				77.0,
-				92.0
-			],
-			"supply_limit": 18.0,
-			"terrain": "plains"
-		},
-		{
-			"adjacent_sea_zones": [
-				120.0
-			],
-			"base_manpower": 2.0,
-			"base_tax": 3.0,
-			"center_x": 792.5,
-			"center_y": 716.5,
-			"id": 51.0,
-			"is_coastal": true,
-			"is_sea": false,
-			"is_vp": false,
-			"name": "Malacca",
-			"neighbors": [
-				4.0,
-				19.0,
-				38.0,
-				120.0
-			],
-			"supply_limit": 15.0,
-			"terrain": "hills"
-		},
-		{
-			"adjacent_sea_zones": [
-				120.0
-			],
-			"base_manpower": 2.0,
-			"base_tax": 3.0,
-			"center_x": 708.0,
-			"center_y": 533.5,
-			"id": 52.0,
-			"is_coastal": true,
-			"is_sea": false,
-			"is_vp": false,
-			"name": "Orchardia",
-			"neighbors": [
-				10.0,
-				26.0,
-				41.0,
-				57.0,
-				82.0,
-				88.0,
-				120.0
-			],
-			"supply_limit": 13.0,
-			"terrain": "marsh"
-		},
-		{
-			"adjacent_sea_zones": [
-				108.0
-			],
-			"base_manpower": 5.0,
-			"base_tax": 6.0,
-			"center_x": 589.5,
-			"center_y": 748.5,
-			"id": 53.0,
-			"is_coastal": true,
-			"is_sea": false,
-			"is_vp": false,
-			"name": "Buda",
-			"neighbors": [
-				7.0,
-				19.0,
-				79.0,
-				88.0,
-				108.0
-			],
-			"supply_limit": 20.0,
-			"terrain": "plains"
-		},
-		{
-			"adjacent_sea_zones": [],
-			"base_manpower": 4.0,
-			"base_tax": 3.0,
-			"center_x": 1551.5,
-			"center_y": 636.5,
-			"id": 54.0,
-			"is_coastal": false,
-			"is_sea": false,
-			"is_vp": false,
-			"name": "Stormgarde",
-			"neighbors": [
-				18.0,
-				28.0,
-				30.0,
-				58.0,
-				85.0,
-				86.0,
-				96.0
-			],
-			"supply_limit": 13.0,
-			"terrain": "hills"
-		},
-		{
-			"adjacent_sea_zones": [],
-			"base_manpower": 4.0,
-			"base_tax": 2.0,
-			"center_x": 797.5,
-			"center_y": 235.0,
-			"id": 55.0,
-			"is_coastal": false,
-			"is_sea": false,
-			"is_vp": false,
-			"name": "Rivenholm",
-			"neighbors": [
-				6.0,
-				25.0,
-				35.0,
-				42.0,
-				81.0,
-				97.0
-			],
-			"supply_limit": 13.0,
-			"terrain": "hills"
-		},
-		{
-			"adjacent_sea_zones": [
-				109.0,
-				120.0
-			],
-			"base_manpower": 4.0,
-			"base_tax": 3.0,
-			"center_x": 967.5,
-			"center_y": 571.5,
-			"id": 56.0,
-			"is_coastal": true,
-			"is_sea": false,
-			"is_vp": false,
-			"name": "Castellan",
-			"neighbors": [
-				23.0,
-				26.0,
-				74.0,
-				83.0,
-				109.0,
-				120.0
-			],
-			"supply_limit": 17.0,
-			"terrain": "forest"
-		},
-		{
-			"adjacent_sea_zones": [],
-			"base_manpower": 8.0,
-			"base_tax": 9.0,
-			"center_x": 801.0,
-			"center_y": 442.0,
-			"id": 57.0,
-			"is_coastal": false,
-			"is_sea": false,
-			"is_vp": true,
-			"name": "Chittor",
-			"neighbors": [
-				8.0,
-				25.0,
-				26.0,
-				52.0,
-				74.0,
-				82.0
-			],
-			"supply_limit": 26.0,
-			"terrain": "urban"
-		},
-		{
-			"adjacent_sea_zones": [],
-			"base_manpower": 2.0,
-			"base_tax": 2.0,
-			"center_x": 1599.5,
-			"center_y": 752.0,
-			"id": 58.0,
-			"is_coastal": false,
-			"is_sea": false,
-			"is_vp": false,
-			"name": "Driftwood",
-			"neighbors": [
-				11.0,
-				18.0,
-				30.0,
-				39.0,
-				54.0,
-				59.0,
-				80.0
-			],
-			"supply_limit": 13.0,
-			"terrain": "hills"
-		},
-		{
-			"adjacent_sea_zones": [
-				116.0
-			],
-			"base_manpower": 3.0,
-			"base_tax": 3.0,
-			"center_x": 1495.0,
-			"center_y": 857.0,
-			"id": 59.0,
-			"is_coastal": true,
-			"is_sea": false,
-			"is_vp": false,
-			"name": "Mistral",
-			"neighbors": [
-				11.0,
-				15.0,
-				30.0,
-				58.0,
-				116.0
-			],
-			"supply_limit": 15.0,
-			"terrain": "hills"
-		},
-		{
-			"adjacent_sea_zones": [],
-			"base_manpower": 3.0,
-			"base_tax": 1.0,
-			"center_x": 1320.0,
-			"center_y": 385.5,
-			"id": 60.0,
-			"is_coastal": false,
-			"is_sea": false,
-			"is_vp": false,
-			"name": "Fellside",
-			"neighbors": [
-				13.0,
-				16.0,
-				34.0,
-				36.0,
-				37.0,
-				89.0
-			],
-			"supply_limit": 10.0,
-			"terrain": "mountains"
-		},
-		{
-			"adjacent_sea_zones": [],
-			"base_manpower": 2.0,
-			"base_tax": 3.0,
-			"center_x": 581.5,
-			"center_y": 335.5,
-			"id": 61.0,
-			"is_coastal": false,
-			"is_sea": false,
-			"is_vp": false,
-			"name": "Saffron Plains",
-			"neighbors": [
-				10.0,
-				21.0,
-				35.0,
-				82.0,
-				87.0,
-				92.0
-			],
-			"supply_limit": 13.0,
-			"terrain": "hills"
-		},
-		{
-			"adjacent_sea_zones": [],
-			"base_manpower": 4.0,
-			"base_tax": 3.0,
-			"center_x": 331.5,
-			"center_y": 596.0,
-			"id": 62.0,
-			"is_coastal": false,
-			"is_sea": false,
-			"is_vp": false,
-			"name": "Ochre Ridge",
-			"neighbors": [
-				14.0,
-				22.0,
-				40.0,
-				43.0,
-				45.0,
-				66.0
-			],
-			"supply_limit": 18.0,
-			"terrain": "plains"
-		},
-		{
-			"adjacent_sea_zones": [],
-			"base_manpower": 6.0,
-			"base_tax": 7.0,
-			"center_x": 369.0,
-			"center_y": 358.5,
-			"id": 63.0,
-			"is_coastal": false,
-			"is_sea": false,
-			"is_vp": true,
-			"name": "Constantinople",
-			"neighbors": [
-				1.0,
-				21.0,
-				45.0,
-				47.0,
-				50.0,
-				67.0
-			],
-			"supply_limit": 26.0,
-			"terrain": "urban"
-		},
-		{
-			"adjacent_sea_zones": [
-				105.0
-			],
-			"base_manpower": 2.0,
-			"base_tax": 3.0,
-			"center_x": 195.5,
-			"center_y": 296.5,
-			"id": 64.0,
-			"is_coastal": true,
-			"is_sea": false,
-			"is_vp": false,
-			"name": "Crowned Heights",
-			"neighbors": [
-				1.0,
-				24.0,
-				33.0,
-				47.0,
-				105.0
-			],
-			"supply_limit": 12.0,
-			"terrain": "mountains"
-		},
-		{
-			"adjacent_sea_zones": [
-				109.0
-			],
-			"base_manpower": 2.0,
-			"base_tax": 4.0,
-			"center_x": 1162.5,
-			"center_y": 506.0,
-			"id": 65.0,
-			"is_coastal": true,
-			"is_sea": false,
-			"is_vp": false,
-			"name": "Pinewatch",
-			"neighbors": [
-				16.0,
-				23.0,
-				37.0,
-				49.0,
-				83.0,
-				109.0
-			],
-			"supply_limit": 15.0,
-			"terrain": "hills"
-		},
-		{
-			"adjacent_sea_zones": [],
-			"base_manpower": 3.0,
-			"base_tax": 2.0,
-			"center_x": 427.0,
-			"center_y": 680.0,
-			"id": 66.0,
-			"is_coastal": false,
-			"is_sea": false,
-			"is_vp": false,
-			"name": "Thistleford",
-			"neighbors": [
-				7.0,
-				22.0,
-				43.0,
-				62.0,
-				79.0,
-				93.0
-			],
-			"supply_limit": 15.0,
-			"terrain": "forest"
-		},
-		{
-			"adjacent_sea_zones": [],
-			"base_manpower": 2.0,
-			"base_tax": 1.0,
-			"center_x": 404.0,
+			"base_manpower": 3,
+			"base_tax": 4,
+			"center_x": 337.0,
 			"center_y": 231.0,
-			"id": 67.0,
-			"is_coastal": false,
+			"id": 7,
+			"is_coastal": true,
 			"is_sea": false,
 			"is_vp": false,
-			"name": "Lindenvale",
+			"name": "Salonika",
 			"neighbors": [
-				12.0,
-				21.0,
-				31.0,
-				47.0,
-				63.0
+				2,
+				3,
+				6,
+				8,
+				29,
+				104,
+				105
 			],
-			"supply_limit": 10.0,
-			"terrain": "mountains"
-		},
-		{
-			"adjacent_sea_zones": [],
-			"base_manpower": 4.0,
-			"base_tax": 3.0,
-			"center_x": 997.5,
-			"center_y": 329.0,
-			"id": 68.0,
-			"is_coastal": false,
-			"is_sea": false,
-			"is_vp": false,
-			"name": "Sorrow's End",
-			"neighbors": [
-				8.0,
-				27.0,
-				42.0,
-				49.0,
-				83.0,
-				84.0
-			],
-			"supply_limit": 18.0,
-			"terrain": "plains"
-		},
-		{
-			"adjacent_sea_zones": [],
-			"base_manpower": 5.0,
-			"base_tax": 3.0,
-			"center_x": 1776.0,
-			"center_y": 665.5,
-			"id": 69.0,
-			"is_coastal": false,
-			"is_sea": false,
-			"is_vp": false,
-			"name": "Bellwether",
-			"neighbors": [
-				2.0,
-				18.0,
-				20.0,
-				39.0,
-				48.0,
-				76.0
-			],
-			"supply_limit": 18.0,
+			"supply_limit": 20,
 			"terrain": "plains"
 		},
 		{
 			"adjacent_sea_zones": [
-				112.0
+				104,
+				105
 			],
-			"base_manpower": 4.0,
-			"base_tax": 3.0,
-			"center_x": 1488.5,
-			"center_y": 445.5,
-			"id": 70.0,
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 361.0,
+			"center_y": 293.0,
+			"id": 8,
 			"is_coastal": true,
 			"is_sea": false,
 			"is_vp": false,
-			"name": "Barrowdowns",
+			"name": "Athens",
 			"neighbors": [
-				13.0,
-				28.0,
-				36.0,
-				75.0,
-				86.0,
-				112.0
+				7,
+				30,
+				104,
+				105
 			],
-			"supply_limit": 15.0,
+			"supply_limit": 19,
 			"terrain": "hills"
 		},
 		{
 			"adjacent_sea_zones": [
-				119.0
+				107
 			],
-			"base_manpower": 2.0,
-			"base_tax": 4.0,
-			"center_x": 1373.0,
-			"center_y": 750.5,
-			"id": 71.0,
+			"base_manpower": 4,
+			"base_tax": 3,
+			"center_x": 441.0,
+			"center_y": 135.0,
+			"id": 9,
 			"is_coastal": true,
 			"is_sea": false,
 			"is_vp": false,
-			"name": "Jeddah",
+			"name": "Bucharest",
 			"neighbors": [
-				5.0,
-				15.0,
-				30.0,
-				44.0,
-				96.0,
-				119.0
+				2,
+				6,
+				10,
+				107
 			],
-			"supply_limit": 14.0,
-			"terrain": "desert"
+			"supply_limit": 19,
+			"terrain": "plains"
 		},
 		{
 			"adjacent_sea_zones": [
-				105.0,
-				111.0
+				107
 			],
-			"base_manpower": 2.0,
-			"base_tax": 3.0,
-			"center_x": 265.5,
-			"center_y": 172.5,
-			"id": 72.0,
+			"base_manpower": 3,
+			"base_tax": 2,
+			"center_x": 487.0,
+			"center_y": 73.0,
+			"id": 10,
 			"is_coastal": true,
 			"is_sea": false,
 			"is_vp": false,
-			"name": "Tarsus Gate",
+			"name": "Moldavia",
 			"neighbors": [
-				12.0,
-				24.0,
-				47.0,
-				105.0,
-				111.0
+				6,
+				9,
+				11,
+				20,
+				26,
+				107
 			],
-			"supply_limit": 13.0,
-			"terrain": "marsh"
-		},
-		{
-			"adjacent_sea_zones": [],
-			"base_manpower": 7.0,
-			"base_tax": 8.0,
-			"center_x": 1134.5,
-			"center_y": 200.0,
-			"id": 73.0,
-			"is_coastal": false,
-			"is_sea": false,
-			"is_vp": true,
-			"name": "Hampi",
-			"neighbors": [
-				3.0,
-				27.0,
-				46.0,
-				78.0,
-				84.0,
-				90.0
-			],
-			"supply_limit": 26.0,
-			"terrain": "urban"
-		},
-		{
-			"adjacent_sea_zones": [],
-			"base_manpower": 3.0,
-			"base_tax": 4.0,
-			"center_x": 895.5,
-			"center_y": 501.0,
-			"id": 74.0,
-			"is_coastal": false,
-			"is_sea": false,
-			"is_vp": false,
-			"name": "Jodhpur",
-			"neighbors": [
-				8.0,
-				26.0,
-				56.0,
-				57.0,
-				83.0
-			],
-			"supply_limit": 15.0,
+			"supply_limit": 18,
 			"terrain": "forest"
 		},
 		{
 			"adjacent_sea_zones": [
-				112.0
+				107,
+				108
 			],
-			"base_manpower": 3.0,
-			"base_tax": 6.0,
-			"center_x": 1619.0,
-			"center_y": 443.5,
-			"id": 75.0,
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 643.0,
+			"center_y": 69.0,
+			"id": 11,
 			"is_coastal": true,
 			"is_sea": false,
 			"is_vp": false,
-			"name": "Cyprus",
+			"name": "Crimea",
 			"neighbors": [
-				9.0,
-				28.0,
-				70.0,
-				85.0,
-				112.0
+				10,
+				16,
+				107,
+				108
 			],
-			"supply_limit": 20.0,
+			"supply_limit": 19,
 			"terrain": "plains"
 		},
 		{
 			"adjacent_sea_zones": [
-				115.0
+				105,
+				106
 			],
-			"base_manpower": 2.0,
-			"base_tax": 4.0,
-			"center_x": 1867.5,
-			"center_y": 690.0,
-			"id": 76.0,
+			"base_manpower": 3,
+			"base_tax": 4,
+			"center_x": 497.0,
+			"center_y": 275.0,
+			"id": 12,
 			"is_coastal": true,
 			"is_sea": false,
 			"is_vp": false,
-			"name": "Bidar",
+			"name": "Smyrna",
 			"neighbors": [
-				2.0,
-				20.0,
-				69.0,
-				115.0
+				2,
+				4,
+				105,
+				106
 			],
-			"supply_limit": 14.0,
-			"terrain": "desert"
-		},
-		{
-			"adjacent_sea_zones": [],
-			"base_manpower": 3.0,
-			"base_tax": 2.0,
-			"center_x": 530.0,
-			"center_y": 525.5,
-			"id": 77.0,
-			"is_coastal": false,
-			"is_sea": false,
-			"is_vp": false,
-			"name": "Sirocco",
-			"neighbors": [
-				10.0,
-				22.0,
-				41.0,
-				50.0,
-				92.0,
-				93.0
-			],
-			"supply_limit": 10.0,
-			"terrain": "mountains"
-		},
-		{
-			"adjacent_sea_zones": [
-				107.0
-			],
-			"base_manpower": 3.0,
-			"base_tax": 3.0,
-			"center_x": 1258.5,
-			"center_y": 193.0,
-			"id": 78.0,
-			"is_coastal": true,
-			"is_sea": false,
-			"is_vp": false,
-			"name": "Calicut",
-			"neighbors": [
-				3.0,
-				32.0,
-				34.0,
-				73.0,
-				90.0,
-				107.0
-			],
-			"supply_limit": 12.0,
-			"terrain": "mountains"
-		},
-		{
-			"adjacent_sea_zones": [],
-			"base_manpower": 4.0,
-			"base_tax": 3.0,
-			"center_x": 532.5,
-			"center_y": 704.5,
-			"id": 79.0,
-			"is_coastal": false,
-			"is_sea": false,
-			"is_vp": false,
-			"name": "Verdant Basin",
-			"neighbors": [
-				7.0,
-				41.0,
-				53.0,
-				66.0,
-				88.0,
-				93.0
-			],
-			"supply_limit": 15.0,
-			"terrain": "forest"
-		},
-		{
-			"adjacent_sea_zones": [
-				116.0
-			],
-			"base_manpower": 2.0,
-			"base_tax": 3.0,
-			"center_x": 1691.5,
-			"center_y": 829.0,
-			"id": 80.0,
-			"is_coastal": true,
-			"is_sea": false,
-			"is_vp": false,
-			"name": "Ivory Coast",
-			"neighbors": [
-				11.0,
-				29.0,
-				39.0,
-				58.0,
-				94.0,
-				116.0
-			],
-			"supply_limit": 14.0,
-			"terrain": "desert"
-		},
-		{
-			"adjacent_sea_zones": [
-				103.0
-			],
-			"base_manpower": 2.0,
-			"base_tax": 3.0,
-			"center_x": 800.0,
-			"center_y": 136.5,
-			"id": 81.0,
-			"is_coastal": true,
-			"is_sea": false,
-			"is_vp": false,
-			"name": "Bastian",
-			"neighbors": [
-				6.0,
-				55.0,
-				97.0,
-				103.0
-			],
-			"supply_limit": 15.0,
-			"terrain": "hills"
-		},
-		{
-			"adjacent_sea_zones": [],
-			"base_manpower": 3.0,
-			"base_tax": 2.0,
-			"center_x": 689.0,
-			"center_y": 395.5,
-			"id": 82.0,
-			"is_coastal": false,
-			"is_sea": false,
-			"is_vp": false,
-			"name": "Dreadmoor",
-			"neighbors": [
-				10.0,
-				25.0,
-				35.0,
-				52.0,
-				57.0,
-				61.0
-			],
-			"supply_limit": 13.0,
-			"terrain": "hills"
-		},
-		{
-			"adjacent_sea_zones": [],
-			"base_manpower": 4.0,
-			"base_tax": 3.0,
-			"center_x": 1025.0,
-			"center_y": 474.0,
-			"id": 83.0,
-			"is_coastal": false,
-			"is_sea": false,
-			"is_vp": false,
-			"name": "Eagle's Roost",
-			"neighbors": [
-				8.0,
-				23.0,
-				49.0,
-				56.0,
-				65.0,
-				68.0,
-				74.0
-			],
-			"supply_limit": 18.0,
+			"supply_limit": 20,
 			"terrain": "plains"
 		},
 		{
-			"adjacent_sea_zones": [],
-			"base_manpower": 8.0,
-			"base_tax": 8.0,
-			"center_x": 1023.0,
-			"center_y": 211.0,
-			"id": 84.0,
-			"is_coastal": false,
-			"is_sea": false,
-			"is_vp": true,
-			"name": "Tabriz",
-			"neighbors": [
-				17.0,
-				27.0,
-				42.0,
-				46.0,
-				68.0,
-				73.0
+			"adjacent_sea_zones": [
+				107,
+				108
 			],
-			"supply_limit": 26.0,
-			"terrain": "urban"
-		},
-		{
-			"adjacent_sea_zones": [],
-			"base_manpower": 6.0,
-			"base_tax": 9.0,
-			"center_x": 1648.0,
-			"center_y": 557.0,
-			"id": 85.0,
-			"is_coastal": false,
-			"is_sea": false,
-			"is_vp": true,
-			"name": "Venice",
-			"neighbors": [
-				9.0,
-				18.0,
-				28.0,
-				48.0,
-				54.0,
-				75.0
-			],
-			"supply_limit": 26.0,
-			"terrain": "urban"
-		},
-		{
-			"adjacent_sea_zones": [],
-			"base_manpower": 3.0,
-			"base_tax": 2.0,
-			"center_x": 1476.0,
-			"center_y": 552.0,
-			"id": 86.0,
-			"is_coastal": false,
+			"base_manpower": 4,
+			"base_tax": 3,
+			"center_x": 661.0,
+			"center_y": 231.0,
+			"id": 13,
+			"is_coastal": true,
 			"is_sea": false,
 			"is_vp": false,
-			"name": "Glacier Bay",
+			"name": "Ankara",
 			"neighbors": [
-				5.0,
-				28.0,
-				36.0,
-				54.0,
-				70.0,
-				96.0
+				1,
+				4,
+				5,
+				14,
+				15,
+				107,
+				108
 			],
-			"supply_limit": 13.0,
+			"supply_limit": 19,
 			"terrain": "hills"
 		},
 		{
 			"adjacent_sea_zones": [
-				121.0
+				106
 			],
-			"base_manpower": 3.0,
-			"base_tax": 4.0,
-			"center_x": 557.0,
-			"center_y": 227.0,
-			"id": 87.0,
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 603.0,
+			"center_y": 293.0,
+			"id": 14,
 			"is_coastal": true,
 			"is_sea": false,
 			"is_vp": false,
-			"name": "Tundra Gate",
+			"name": "Konya",
 			"neighbors": [
-				6.0,
-				21.0,
-				31.0,
-				35.0,
-				61.0,
-				121.0
+				4,
+				5,
+				13,
+				106
 			],
-			"supply_limit": 20.0,
+			"supply_limit": 19,
 			"terrain": "plains"
 		},
 		{
 			"adjacent_sea_zones": [
-				120.0
+				108
 			],
-			"base_manpower": 5.0,
-			"base_tax": 4.0,
-			"center_x": 657.5,
-			"center_y": 648.5,
-			"id": 88.0,
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 757.0,
+			"center_y": 245.0,
+			"id": 15,
 			"is_coastal": true,
 			"is_sea": false,
 			"is_vp": false,
-			"name": "Kestrel Isle",
+			"name": "Trebizond",
 			"neighbors": [
-				19.0,
-				41.0,
-				52.0,
-				53.0,
-				79.0,
-				120.0
+				5,
+				13,
+				16,
+				108
 			],
-			"supply_limit": 20.0,
-			"terrain": "plains"
+			"supply_limit": 17,
+			"terrain": "mountains"
 		},
 		{
 			"adjacent_sea_zones": [
-				124.0
+				108
 			],
-			"base_manpower": 4.0,
-			"base_tax": 4.0,
-			"center_x": 1359.5,
-			"center_y": 294.0,
-			"id": 89.0,
+			"base_manpower": 3,
+			"base_tax": 2,
+			"center_x": 829.0,
+			"center_y": 241.0,
+			"id": 16,
 			"is_coastal": true,
 			"is_sea": false,
 			"is_vp": false,
-			"name": "Corsair Haven",
+			"name": "Erzurum",
 			"neighbors": [
-				13.0,
-				32.0,
-				34.0,
-				60.0,
-				124.0
+				5,
+				11,
+				15,
+				17,
+				41,
+				108
 			],
-			"supply_limit": 20.0,
-			"terrain": "plains"
-		},
-		{
-			"adjacent_sea_zones": [],
-			"base_manpower": 4.0,
-			"base_tax": 5.0,
-			"center_x": 1179.5,
-			"center_y": 300.0,
-			"id": 90.0,
-			"is_coastal": false,
-			"is_sea": false,
-			"is_vp": false,
-			"name": "Bellport",
-			"neighbors": [
-				16.0,
-				27.0,
-				34.0,
-				49.0,
-				73.0,
-				78.0
-			],
-			"supply_limit": 18.0,
-			"terrain": "plains"
-		},
-		{
-			"adjacent_sea_zones": [
-				110.0
-			],
-			"base_manpower": 3.0,
-			"base_tax": 3.0,
-			"center_x": 174.5,
-			"center_y": 440.0,
-			"id": 91.0,
-			"is_coastal": true,
-			"is_sea": false,
-			"is_vp": false,
-			"name": "Sunspire",
-			"neighbors": [
-				1.0,
-				33.0,
-				40.0,
-				110.0
-			],
-			"supply_limit": 12.0,
+			"supply_limit": 16,
 			"terrain": "mountains"
 		},
 		{
 			"adjacent_sea_zones": [],
-			"base_manpower": 4.0,
-			"base_tax": 3.0,
-			"center_x": 531.0,
-			"center_y": 417.0,
-			"id": 92.0,
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 857.0,
+			"center_y": 313.0,
+			"id": 17,
 			"is_coastal": false,
 			"is_sea": false,
 			"is_vp": false,
-			"name": "Jade Anchorage",
+			"name": "Mosul",
 			"neighbors": [
-				10.0,
-				21.0,
-				50.0,
-				61.0,
-				77.0
+				5,
+				16,
+				37,
+				41,
+				44,
+				50,
+				57
 			],
-			"supply_limit": 15.0,
-			"terrain": "forest"
+			"supply_limit": 17,
+			"terrain": "hills"
 		},
 		{
 			"adjacent_sea_zones": [],
-			"base_manpower": 6.0,
-			"base_tax": 9.0,
-			"center_x": 499.0,
-			"center_y": 613.5,
-			"id": 93.0,
+			"base_manpower": 5,
+			"base_tax": 6,
+			"center_x": 213.0,
+			"center_y": 61.0,
+			"id": 18,
 			"is_coastal": false,
 			"is_sea": false,
 			"is_vp": true,
 			"name": "Vienna",
 			"neighbors": [
-				22.0,
-				41.0,
-				66.0,
-				77.0,
-				79.0
+				19,
+				21,
+				24,
+				25,
+				27
 			],
-			"supply_limit": 26.0,
+			"supply_limit": 24,
 			"terrain": "urban"
 		},
 		{
-			"adjacent_sea_zones": [
-				106.0
-			],
-			"base_manpower": 2.0,
-			"base_tax": 3.0,
-			"center_x": 1820.0,
-			"center_y": 837.5,
-			"id": 94.0,
-			"is_coastal": true,
+			"adjacent_sea_zones": [],
+			"base_manpower": 4,
+			"base_tax": 5,
+			"center_x": 171.0,
+			"center_y": 39.0,
+			"id": 19,
+			"is_coastal": false,
 			"is_sea": false,
-			"is_vp": false,
-			"name": "Tempest Rock",
+			"is_vp": true,
+			"name": "Prague",
 			"neighbors": [
-				2.0,
-				29.0,
-				39.0,
-				80.0,
-				106.0
+				18,
+				22,
+				23,
+				25,
+				26
 			],
-			"supply_limit": 15.0,
-			"terrain": "hills"
+			"supply_limit": 23,
+			"terrain": "urban"
 		},
 		{
-			"adjacent_sea_zones": [
-				101.0,
-				115.0
-			],
-			"base_manpower": 3.0,
-			"base_tax": 4.0,
-			"center_x": 1830.5,
-			"center_y": 509.0,
-			"id": 95.0,
-			"is_coastal": true,
+			"adjacent_sea_zones": [],
+			"base_manpower": 4,
+			"base_tax": 4,
+			"center_x": 307.0,
+			"center_y": 59.0,
+			"id": 20,
+			"is_coastal": false,
 			"is_sea": false,
-			"is_vp": false,
-			"name": "Siren Cove",
+			"is_vp": true,
+			"name": "Buda",
 			"neighbors": [
-				9.0,
-				20.0,
-				48.0,
-				101.0,
-				115.0
+				3,
+				6,
+				10,
+				24,
+				25,
+				26,
+				27
 			],
-			"supply_limit": 20.0,
+			"supply_limit": 18,
 			"terrain": "plains"
 		},
 		{
 			"adjacent_sea_zones": [],
-			"base_manpower": 4.0,
-			"base_tax": 3.0,
-			"center_x": 1430.0,
-			"center_y": 677.5,
-			"id": 96.0,
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 185.0,
+			"center_y": 83.0,
+			"id": 21,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Graz",
+			"neighbors": [
+				18,
+				23,
+				27,
+				28
+			],
+			"supply_limit": 15,
+			"terrain": "mountains"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 85.0,
+			"center_y": 55.0,
+			"id": 22,
 			"is_coastal": false,
 			"is_sea": false,
 			"is_vp": false,
-			"name": "Old Bastion",
+			"name": "Innsbruck",
 			"neighbors": [
-				5.0,
-				30.0,
-				54.0,
-				71.0,
-				86.0
+				19,
+				23,
+				28,
+				32
 			],
-			"supply_limit": 18.0,
+			"supply_limit": 15,
+			"terrain": "mountains"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 147.0,
+			"center_y": 65.0,
+			"id": 23,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Salzburg",
+			"neighbors": [
+				19,
+				21,
+				22,
+				28
+			],
+			"supply_limit": 15,
+			"terrain": "mountains"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 249.0,
+			"center_y": 63.0,
+			"id": 24,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Pressburg",
+			"neighbors": [
+				18,
+				20,
+				25,
+				27
+			],
+			"supply_limit": 17,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 225.0,
+			"center_y": 37.0,
+			"id": 25,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Moravia",
+			"neighbors": [
+				18,
+				19,
+				20,
+				24,
+				26
+			],
+			"supply_limit": 17,
+			"terrain": "forest"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 237.0,
+			"center_y": 27.0,
+			"id": 26,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Silesia",
+			"neighbors": [
+				10,
+				19,
+				20,
+				25
+			],
+			"supply_limit": 17,
+			"terrain": "forest"
+		},
+		{
+			"adjacent_sea_zones": [
+				103
+			],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 219.0,
+			"center_y": 127.0,
+			"id": 27,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Zagreb",
+			"neighbors": [
+				3,
+				18,
+				20,
+				21,
+				24,
+				28,
+				29,
+				103
+			],
+			"supply_limit": 19,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [
+				103
+			],
+			"base_manpower": 4,
+			"base_tax": 7,
+			"center_x": 125.0,
+			"center_y": 103.0,
+			"id": 28,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Venice",
+			"neighbors": [
+				21,
+				22,
+				23,
+				27,
+				32,
+				33,
+				103
+			],
+			"supply_limit": 27,
+			"terrain": "urban"
+		},
+		{
+			"adjacent_sea_zones": [
+				103,
+				104
+			],
+			"base_manpower": 3,
+			"base_tax": 4,
+			"center_x": 259.0,
+			"center_y": 153.0,
+			"id": 29,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Ragusa",
+			"neighbors": [
+				3,
+				7,
+				27,
+				103,
+				104
+			],
+			"supply_limit": 20,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [
+				105
+			],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 397.0,
+			"center_y": 339.0,
+			"id": 30,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Candia",
+			"neighbors": [
+				8,
+				105
+			],
+			"supply_limit": 19,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [
+				106
+			],
+			"base_manpower": 3,
+			"base_tax": 4,
+			"center_x": 619.0,
+			"center_y": 349.0,
+			"id": 31,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Cyprus",
+			"neighbors": [
+				5,
+				106
+			],
+			"supply_limit": 20,
 			"terrain": "plains"
 		},
 		{
 			"adjacent_sea_zones": [
-				103.0
+				101
 			],
-			"base_manpower": 3.0,
-			"base_tax": 3.0,
-			"center_x": 886.0,
-			"center_y": 155.5,
-			"id": 97.0,
+			"base_manpower": 4,
+			"base_tax": 5,
+			"center_x": 53.0,
+			"center_y": 109.0,
+			"id": 32,
 			"is_coastal": true,
 			"is_sea": false,
 			"is_vp": false,
-			"name": "Cinder Isle",
+			"name": "Milan",
 			"neighbors": [
-				17.0,
-				42.0,
-				55.0,
-				81.0,
-				103.0
+				22,
+				28,
+				33,
+				101
 			],
-			"supply_limit": 12.0,
-			"terrain": "mountains"
+			"supply_limit": 21,
+			"terrain": "plains"
 		},
 		{
 			"adjacent_sea_zones": [
-				112.0
+				101,
+				102,
+				103
 			],
-			"base_manpower": 3.0,
-			"base_tax": 3.0,
-			"center_x": 1670.0,
-			"center_y": 311.0,
-			"id": 98.0,
+			"base_manpower": 3,
+			"base_tax": 5,
+			"center_x": 101.0,
+			"center_y": 157.0,
+			"id": 33,
 			"is_coastal": true,
 			"is_sea": false,
 			"is_vp": false,
-			"name": "Ironhold Keep",
+			"name": "Florence",
 			"neighbors": [
-				99.0,
-				100.0,
-				112.0
+				28,
+				32,
+				34,
+				101,
+				102,
+				103
 			],
-			"supply_limit": 12.0,
-			"terrain": "mountains"
-		},
-		{
-			"adjacent_sea_zones": [
-				112.0,
-				123.0,
-				124.0
-			],
-			"base_manpower": 2.0,
-			"base_tax": 4.0,
-			"center_x": 1608.0,
-			"center_y": 251.5,
-			"id": 99.0,
-			"is_coastal": true,
-			"is_sea": false,
-			"is_vp": false,
-			"name": "Harborlight",
-			"neighbors": [
-				98.0,
-				100.0,
-				112.0,
-				123.0,
-				124.0
-			],
-			"supply_limit": 15.0,
+			"supply_limit": 21,
 			"terrain": "hills"
 		},
 		{
 			"adjacent_sea_zones": [
-				101.0,
-				112.0,
-				113.0,
-				123.0
+				101,
+				102,
+				103
 			],
-			"base_manpower": 2.0,
-			"base_tax": 3.0,
-			"center_x": 1734.0,
-			"center_y": 266.0,
-			"id": 100.0,
-			"is_coastal": true,
-			"is_sea": false,
-			"is_vp": false,
-			"name": "Monarch's Point",
-			"neighbors": [
-				98.0,
-				99.0,
-				101.0,
-				112.0,
-				113.0,
-				123.0
-			],
-			"supply_limit": 15.0,
-			"terrain": "hills"
-		},
-		{
-			"adjacent_sea_zones": [
-				112.0,
-				113.0,
-				115.0
-			],
-			"base_manpower": 0.0,
-			"base_tax": 0.0,
-			"center_x": 1910.5,
-			"center_y": 369.5,
-			"id": 101.0,
-			"is_coastal": false,
-			"is_sea": true,
-			"is_vp": false,
-			"name": "Boreal Sea",
-			"neighbors": [
-				9.0,
-				95.0,
-				100.0,
-				112.0,
-				113.0,
-				115.0
-			],
-			"supply_limit": 60.0,
-			"terrain": "ocean"
-		},
-		{
-			"adjacent_sea_zones": [
-				110.0,
-				114.0,
-				122.0
-			],
-			"base_manpower": 0.0,
-			"base_tax": 0.0,
-			"center_x": 122.5,
-			"center_y": 887.5,
-			"id": 102.0,
-			"is_coastal": false,
-			"is_sea": true,
-			"is_vp": false,
-			"name": "Western Reach",
-			"neighbors": [
-				110.0,
-				114.0,
-				122.0
-			],
-			"supply_limit": 60.0,
-			"terrain": "ocean"
-		},
-		{
-			"adjacent_sea_zones": [
-				118.0,
-				121.0
-			],
-			"base_manpower": 0.0,
-			"base_tax": 0.0,
-			"center_x": 839.0,
-			"center_y": 55.0,
-			"id": 103.0,
-			"is_coastal": false,
-			"is_sea": true,
-			"is_vp": false,
-			"name": "Westland Gulf",
-			"neighbors": [
-				6.0,
-				17.0,
-				81.0,
-				97.0,
-				118.0,
-				121.0
-			],
-			"supply_limit": 60.0,
-			"terrain": "ocean"
-		},
-		{
-			"adjacent_sea_zones": [
-				109.0,
-				116.0,
-				117.0,
-				119.0,
-				120.0
-			],
-			"base_manpower": 0.0,
-			"base_tax": 0.0,
-			"center_x": 1170.5,
-			"center_y": 908.5,
-			"id": 104.0,
-			"is_coastal": false,
-			"is_sea": true,
-			"is_vp": false,
-			"name": "Ironhold Strait",
-			"neighbors": [
-				15.0,
-				109.0,
-				116.0,
-				117.0,
-				119.0,
-				120.0
-			],
-			"supply_limit": 60.0,
-			"terrain": "ocean"
-		},
-		{
-			"adjacent_sea_zones": [
-				110.0,
-				111.0
-			],
-			"base_manpower": 0.0,
-			"base_tax": 0.0,
-			"center_x": 90.5,
+			"base_manpower": 3,
+			"base_tax": 5,
+			"center_x": 137.0,
 			"center_y": 185.0,
-			"id": 105.0,
-			"is_coastal": false,
-			"is_sea": true,
+			"id": 34,
+			"is_coastal": true,
+			"is_sea": false,
 			"is_vp": false,
-			"name": "Corsair Narrows",
+			"name": "Rome",
 			"neighbors": [
-				24.0,
-				33.0,
-				64.0,
-				72.0,
-				110.0,
-				111.0
+				33,
+				35,
+				101,
+				102,
+				103
 			],
-			"supply_limit": 60.0,
-			"terrain": "ocean"
+			"supply_limit": 25,
+			"terrain": "urban"
 		},
 		{
 			"adjacent_sea_zones": [
-				115.0,
-				116.0
+				102,
+				103,
+				104
 			],
-			"base_manpower": 0.0,
-			"base_tax": 0.0,
-			"center_x": 1879.0,
-			"center_y": 929.5,
-			"id": 106.0,
-			"is_coastal": false,
-			"is_sea": true,
+			"base_manpower": 4,
+			"base_tax": 4,
+			"center_x": 195.0,
+			"center_y": 217.0,
+			"id": 35,
+			"is_coastal": true,
+			"is_sea": false,
 			"is_vp": false,
-			"name": "Crown Sea",
+			"name": "Naples",
 			"neighbors": [
-				2.0,
-				29.0,
-				94.0,
-				115.0,
-				116.0
+				34,
+				36,
+				102,
+				103,
+				104
 			],
-			"supply_limit": 60.0,
-			"terrain": "ocean"
+			"supply_limit": 20,
+			"terrain": "hills"
 		},
 		{
 			"adjacent_sea_zones": [
-				118.0,
-				123.0,
-				124.0
+				102,
+				104
 			],
-			"base_manpower": 0.0,
-			"base_tax": 0.0,
-			"center_x": 1391.0,
-			"center_y": 90.0,
-			"id": 107.0,
-			"is_coastal": false,
-			"is_sea": true,
+			"base_manpower": 3,
+			"base_tax": 4,
+			"center_x": 179.0,
+			"center_y": 293.0,
+			"id": 36,
+			"is_coastal": true,
+			"is_sea": false,
 			"is_vp": false,
-			"name": "Solaria Sound",
+			"name": "Sicily",
 			"neighbors": [
-				3.0,
-				32.0,
-				78.0,
-				118.0,
-				123.0,
-				124.0
+				35,
+				102,
+				104
 			],
-			"supply_limit": 60.0,
-			"terrain": "ocean"
+			"supply_limit": 20,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 5,
+			"base_tax": 6,
+			"center_x": 937.0,
+			"center_y": 279.0,
+			"id": 37,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Tabriz",
+			"neighbors": [
+				17,
+				39,
+				41,
+				42,
+				44
+			],
+			"supply_limit": 24,
+			"terrain": "urban"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 5,
+			"base_tax": 6,
+			"center_x": 1059.0,
+			"center_y": 393.0,
+			"id": 38,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Isfahan",
+			"neighbors": [
+				39,
+				43,
+				44,
+				45,
+				46
+			],
+			"supply_limit": 24,
+			"terrain": "urban"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 4,
+			"base_tax": 4,
+			"center_x": 1025.0,
+			"center_y": 337.0,
+			"id": 39,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Qazvin",
+			"neighbors": [
+				37,
+				38,
+				43,
+				44
+			],
+			"supply_limit": 18,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 4,
+			"base_tax": 4,
+			"center_x": 1327.0,
+			"center_y": 361.0,
+			"id": 40,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Herat",
+			"neighbors": [
+				47,
+				48,
+				66,
+				79
+			],
+			"supply_limit": 18,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 911.0,
+			"center_y": 91.0,
+			"id": 41,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Tiflis",
+			"neighbors": [
+				16,
+				17,
+				37,
+				42,
+				43
+			],
+			"supply_limit": 15,
+			"terrain": "mountains"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 985.0,
+			"center_y": 229.0,
+			"id": 42,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Baku",
+			"neighbors": [
+				37,
+				41
+			],
+			"supply_limit": 17,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 1127.0,
+			"center_y": 151.0,
+			"id": 43,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Mazandaran",
+			"neighbors": [
+				38,
+				39,
+				41,
+				46,
+				48
+			],
+			"supply_limit": 17,
+			"terrain": "forest"
 		},
 		{
 			"adjacent_sea_zones": [
-				114.0,
-				117.0
+				112
 			],
-			"base_manpower": 0.0,
-			"base_tax": 0.0,
-			"center_x": 613.0,
-			"center_y": 892.5,
-			"id": 108.0,
-			"is_coastal": false,
-			"is_sea": true,
-			"is_vp": false,
-			"name": "Tempest Basin",
-			"neighbors": [
-				7.0,
-				19.0,
-				38.0,
-				53.0,
-				114.0,
-				117.0
-			],
-			"supply_limit": 60.0,
-			"terrain": "ocean"
-		},
-		{
-			"adjacent_sea_zones": [
-				104.0,
-				119.0,
-				120.0
-			],
-			"base_manpower": 0.0,
-			"base_tax": 0.0,
-			"center_x": 1119.0,
-			"center_y": 661.0,
-			"id": 109.0,
-			"is_coastal": false,
-			"is_sea": true,
-			"is_vp": false,
-			"name": "Emerald Channel",
-			"neighbors": [
-				23.0,
-				37.0,
-				56.0,
-				65.0,
-				104.0,
-				119.0,
-				120.0
-			],
-			"supply_limit": 60.0,
-			"terrain": "ocean"
-		},
-		{
-			"adjacent_sea_zones": [
-				102.0,
-				105.0,
-				122.0
-			],
-			"base_manpower": 0.0,
-			"base_tax": 0.0,
-			"center_x": 93.0,
-			"center_y": 589.0,
-			"id": 110.0,
-			"is_coastal": false,
-			"is_sea": true,
-			"is_vp": false,
-			"name": "Amber Strait",
-			"neighbors": [
-				14.0,
-				33.0,
-				40.0,
-				91.0,
-				102.0,
-				105.0,
-				122.0
-			],
-			"supply_limit": 60.0,
-			"terrain": "ocean"
-		},
-		{
-			"adjacent_sea_zones": [
-				105.0,
-				121.0
-			],
-			"base_manpower": 0.0,
-			"base_tax": 0.0,
-			"center_x": 312.5,
-			"center_y": 68.5,
-			"id": 111.0,
-			"is_coastal": false,
-			"is_sea": true,
-			"is_vp": false,
-			"name": "Aurelian Bay",
-			"neighbors": [
-				12.0,
-				31.0,
-				72.0,
-				105.0,
-				121.0
-			],
-			"supply_limit": 60.0,
-			"terrain": "ocean"
-		},
-		{
-			"adjacent_sea_zones": [
-				101.0,
-				124.0
-			],
-			"base_manpower": 0.0,
-			"base_tax": 0.0,
-			"center_x": 1633.5,
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 961.0,
 			"center_y": 365.0,
-			"id": 112.0,
+			"id": 44,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Kermanshah",
+			"neighbors": [
+				17,
+				37,
+				38,
+				39,
+				45,
+				57,
+				58,
+				112
+			],
+			"supply_limit": 17,
+			"terrain": "mountains"
+		},
+		{
+			"adjacent_sea_zones": [
+				112,
+				113
+			],
+			"base_manpower": 3,
+			"base_tax": 4,
+			"center_x": 1087.0,
+			"center_y": 469.0,
+			"id": 45,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Shiraz",
+			"neighbors": [
+				38,
+				44,
+				46,
+				47,
+				96,
+				112,
+				113
+			],
+			"supply_limit": 20,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 2,
+			"base_tax": 3,
+			"center_x": 1135.0,
+			"center_y": 415.0,
+			"id": 46,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Yazd",
+			"neighbors": [
+				38,
+				43,
+				45,
+				47,
+				48
+			],
+			"supply_limit": 14,
+			"terrain": "desert"
+		},
+		{
+			"adjacent_sea_zones": [
+				113,
+				114
+			],
+			"base_manpower": 2,
+			"base_tax": 3,
+			"center_x": 1221.0,
+			"center_y": 459.0,
+			"id": 47,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Kerman",
+			"neighbors": [
+				40,
+				45,
+				46,
+				48,
+				79,
+				96,
+				113,
+				114
+			],
+			"supply_limit": 16,
+			"terrain": "desert"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 3,
+			"base_tax": 4,
+			"center_x": 1245.0,
+			"center_y": 221.0,
+			"id": 48,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Mashhad",
+			"neighbors": [
+				40,
+				43,
+				46,
+				47
+			],
+			"supply_limit": 18,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [
+				106,
+				109
+			],
+			"base_manpower": 5,
+			"base_tax": 7,
+			"center_x": 585.0,
+			"center_y": 495.0,
+			"id": 49,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Cairo",
+			"neighbors": [
+				51,
+				55,
+				56,
+				106,
+				109
+			],
+			"supply_limit": 27,
+			"terrain": "urban"
+		},
+		{
+			"adjacent_sea_zones": [
+				106
+			],
+			"base_manpower": 4,
+			"base_tax": 5,
+			"center_x": 705.0,
+			"center_y": 381.0,
+			"id": 50,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Damascus",
+			"neighbors": [
+				5,
+				17,
+				56,
+				57,
+				106
+			],
+			"supply_limit": 18,
+			"terrain": "desert"
+		},
+		{
+			"adjacent_sea_zones": [
+				106
+			],
+			"base_manpower": 4,
+			"base_tax": 5,
+			"center_x": 473.0,
+			"center_y": 485.0,
+			"id": 51,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Alexandria",
+			"neighbors": [
+				49,
+				54,
+				55,
+				106
+			],
+			"supply_limit": 21,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [
+				109,
+				110
+			],
+			"base_manpower": 3,
+			"base_tax": 4,
+			"center_x": 767.0,
+			"center_y": 615.0,
+			"id": 52,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Jeddah",
+			"neighbors": [
+				58,
+				59,
+				109,
+				110
+			],
+			"supply_limit": 17,
+			"terrain": "desert"
+		},
+		{
+			"adjacent_sea_zones": [
+				101,
+				102,
+				104
+			],
+			"base_manpower": 2,
+			"base_tax": 3,
+			"center_x": 117.0,
+			"center_y": 489.0,
+			"id": 53,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Tripoli",
+			"neighbors": [
+				54,
+				101,
+				102,
+				104
+			],
+			"supply_limit": 16,
+			"terrain": "desert"
+		},
+		{
+			"adjacent_sea_zones": [
+				104,
+				105,
+				106
+			],
+			"base_manpower": 2,
+			"base_tax": 2,
+			"center_x": 315.0,
+			"center_y": 553.0,
+			"id": 54,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Benghazi",
+			"neighbors": [
+				51,
+				53,
+				55,
+				104,
+				105,
+				106
+			],
+			"supply_limit": 15,
+			"terrain": "desert"
+		},
+		{
+			"adjacent_sea_zones": [
+				109,
+				110,
+				111
+			],
+			"base_manpower": 2,
+			"base_tax": 2,
+			"center_x": 587.0,
+			"center_y": 793.0,
+			"id": 55,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Aswan",
+			"neighbors": [
+				49,
+				51,
+				54,
+				109,
+				110,
+				111
+			],
+			"supply_limit": 15,
+			"terrain": "desert"
+		},
+		{
+			"adjacent_sea_zones": [
+				106,
+				109
+			],
+			"base_manpower": 3,
+			"base_tax": 4,
+			"center_x": 707.0,
+			"center_y": 463.0,
+			"id": 56,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Jerusalem",
+			"neighbors": [
+				49,
+				50,
+				57,
+				58,
+				106,
+				109
+			],
+			"supply_limit": 20,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 4,
+			"base_tax": 5,
+			"center_x": 867.0,
+			"center_y": 441.0,
+			"id": 57,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Baghdad",
+			"neighbors": [
+				17,
+				44,
+				50,
+				56,
+				58
+			],
+			"supply_limit": 19,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [
+				109,
+				112
+			],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 777.0,
+			"center_y": 529.0,
+			"id": 58,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Medina",
+			"neighbors": [
+				44,
+				52,
+				56,
+				57,
+				59,
+				98,
+				109,
+				112
+			],
+			"supply_limit": 16,
+			"terrain": "desert"
+		},
+		{
+			"adjacent_sea_zones": [
+				110
+			],
+			"base_manpower": 3,
+			"base_tax": 4,
+			"center_x": 849.0,
+			"center_y": 669.0,
+			"id": 59,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Mecca",
+			"neighbors": [
+				52,
+				58,
+				60,
+				98,
+				99,
+				110
+			],
+			"supply_limit": 17,
+			"terrain": "desert"
+		},
+		{
+			"adjacent_sea_zones": [
+				110,
+				111,
+				116
+			],
+			"base_manpower": 2,
+			"base_tax": 4,
+			"center_x": 937.0,
+			"center_y": 747.0,
+			"id": 60,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Aden",
+			"neighbors": [
+				59,
+				99,
+				110,
+				111,
+				116
+			],
+			"supply_limit": 17,
+			"terrain": "desert"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 6,
+			"base_tax": 7,
+			"center_x": 1675.0,
+			"center_y": 495.0,
+			"id": 61,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Delhi",
+			"neighbors": [
+				62,
+				65,
+				70,
+				75
+			],
+			"supply_limit": 25,
+			"terrain": "urban"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 5,
+			"base_tax": 5,
+			"center_x": 1699.0,
+			"center_y": 523.0,
+			"id": 62,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Agra",
+			"neighbors": [
+				61,
+				70,
+				71,
+				74,
+				75,
+				81
+			],
+			"supply_limit": 19,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 4,
+			"base_tax": 4,
+			"center_x": 1467.0,
+			"center_y": 69.0,
+			"id": 63,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Kabul",
+			"neighbors": [
+				66,
+				67,
+				69
+			],
+			"supply_limit": 16,
+			"terrain": "mountains"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 5,
+			"base_tax": 5,
+			"center_x": 1605.0,
+			"center_y": 431.0,
+			"id": 64,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Lahore",
+			"neighbors": [
+				65,
+				67,
+				68,
+				69,
+				75,
+				76
+			],
+			"supply_limit": 19,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 4,
+			"base_tax": 4,
+			"center_x": 1695.0,
+			"center_y": 435.0,
+			"id": 65,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Panipat",
+			"neighbors": [
+				61,
+				64,
+				68,
+				70,
+				75
+			],
+			"supply_limit": 18,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 1403.0,
+			"center_y": 423.0,
+			"id": 66,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Kandahar",
+			"neighbors": [
+				40,
+				63,
+				69,
+				79
+			],
+			"supply_limit": 17,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 4,
+			"base_tax": 3,
+			"center_x": 1543.0,
+			"center_y": 369.0,
+			"id": 67,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Peshawar",
+			"neighbors": [
+				63,
+				64,
+				68,
+				69
+			],
+			"supply_limit": 15,
+			"terrain": "mountains"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 1711.0,
+			"center_y": 149.0,
+			"id": 68,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Kashmir",
+			"neighbors": [
+				64,
+				65,
+				67,
+				70,
+				72
+			],
+			"supply_limit": 15,
+			"terrain": "mountains"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 4,
+			"base_tax": 4,
+			"center_x": 1539.0,
+			"center_y": 455.0,
+			"id": 69,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Multan",
+			"neighbors": [
+				63,
+				64,
+				66,
+				67,
+				76,
+				78,
+				79
+			],
+			"supply_limit": 18,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 4,
+			"base_tax": 4,
+			"center_x": 1785.0,
+			"center_y": 473.0,
+			"id": 70,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Lucknow",
+			"neighbors": [
+				61,
+				62,
+				65,
+				68,
+				71,
+				72
+			],
+			"supply_limit": 18,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 4,
+			"base_tax": 4,
+			"center_x": 1777.0,
+			"center_y": 595.0,
+			"id": 71,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Allahabad",
+			"neighbors": [
+				62,
+				70,
+				72,
+				81,
+				86,
+				88
+			],
+			"supply_limit": 18,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 4,
+			"base_tax": 4,
+			"center_x": 1867.0,
+			"center_y": 529.0,
+			"id": 72,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Patna",
+			"neighbors": [
+				68,
+				70,
+				71,
+				73,
+				88
+			],
+			"supply_limit": 18,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [
+				123
+			],
+			"base_manpower": 4,
+			"base_tax": 5,
+			"center_x": 1961.0,
+			"center_y": 571.0,
+			"id": 73,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Gaur",
+			"neighbors": [
+				72,
+				88,
+				123
+			],
+			"supply_limit": 21,
+			"terrain": "marsh"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 4,
+			"base_tax": 5,
+			"center_x": 1621.0,
+			"center_y": 565.0,
+			"id": 74,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Chittor",
+			"neighbors": [
+				62,
+				75,
+				76,
+				77,
+				81
+			],
+			"supply_limit": 19,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 4,
+			"base_tax": 4,
+			"center_x": 1633.0,
+			"center_y": 515.0,
+			"id": 75,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Jaipur",
+			"neighbors": [
+				61,
+				62,
+				64,
+				65,
+				74,
+				76
+			],
+			"supply_limit": 15,
+			"terrain": "desert"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 3,
+			"base_tax": 4,
+			"center_x": 1577.0,
+			"center_y": 535.0,
+			"id": 76,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Jodhpur",
+			"neighbors": [
+				64,
+				69,
+				74,
+				75,
+				77,
+				78
+			],
+			"supply_limit": 15,
+			"terrain": "desert"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 3,
+			"base_tax": 4,
+			"center_x": 1583.0,
+			"center_y": 577.0,
+			"id": 77,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Mewar",
+			"neighbors": [
+				74,
+				76,
+				78,
+				80,
+				81
+			],
+			"supply_limit": 18,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 2,
+			"base_tax": 2,
+			"center_x": 1511.0,
+			"center_y": 527.0,
+			"id": 78,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Jaisalmer",
+			"neighbors": [
+				69,
+				76,
+				77,
+				79,
+				80
+			],
+			"supply_limit": 13,
+			"terrain": "desert"
+		},
+		{
+			"adjacent_sea_zones": [
+				114,
+				115
+			],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 1433.0,
+			"center_y": 535.0,
+			"id": 79,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Thatta",
+			"neighbors": [
+				40,
+				47,
+				66,
+				69,
+				78,
+				80,
+				114,
+				115
+			],
+			"supply_limit": 19,
+			"terrain": "marsh"
+		},
+		{
+			"adjacent_sea_zones": [
+				115,
+				118
+			],
+			"base_manpower": 4,
+			"base_tax": 5,
+			"center_x": 1539.0,
+			"center_y": 611.0,
+			"id": 80,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Ahmedabad",
+			"neighbors": [
+				77,
+				78,
+				79,
+				81,
+				84,
+				87,
+				97,
+				115,
+				118
+			],
+			"supply_limit": 21,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 3,
+			"base_tax": 4,
+			"center_x": 1641.0,
+			"center_y": 605.0,
+			"id": 81,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Ujjain",
+			"neighbors": [
+				62,
+				71,
+				74,
+				77,
+				80,
+				86,
+				87
+			],
+			"supply_limit": 18,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [
+				118
+			],
+			"base_manpower": 4,
+			"base_tax": 5,
+			"center_x": 1637.0,
+			"center_y": 741.0,
+			"id": 82,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Bijapur",
+			"neighbors": [
+				84,
+				85,
+				89,
+				95,
+				118
+			],
+			"supply_limit": 21,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 4,
+			"base_tax": 5,
+			"center_x": 1717.0,
+			"center_y": 735.0,
+			"id": 83,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Golconda",
+			"neighbors": [
+				85,
+				86,
+				89,
+				92,
+				93,
+				94
+			],
+			"supply_limit": 19,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [
+				118
+			],
+			"base_manpower": 4,
+			"base_tax": 4,
+			"center_x": 1605.0,
+			"center_y": 699.0,
+			"id": 84,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Ahmadnagar",
+			"neighbors": [
+				80,
+				82,
+				85,
+				86,
+				87,
+				118
+			],
+			"supply_limit": 20,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 3,
+			"base_tax": 4,
+			"center_x": 1673.0,
+			"center_y": 711.0,
+			"id": 85,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Bidar",
+			"neighbors": [
+				82,
+				83,
+				84,
+				86,
+				89
+			],
+			"supply_limit": 18,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 1727.0,
+			"center_y": 645.0,
+			"id": 86,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Berar",
+			"neighbors": [
+				71,
+				81,
+				83,
+				84,
+				85,
+				87,
+				88,
+				92
+			],
+			"supply_limit": 17,
+			"terrain": "forest"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 1635.0,
+			"center_y": 657.0,
+			"id": 87,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Khandesh",
+			"neighbors": [
+				80,
+				81,
+				84,
+				86
+			],
+			"supply_limit": 17,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [
+				122,
+				123
+			],
+			"base_manpower": 3,
+			"base_tax": 4,
+			"center_x": 1833.0,
+			"center_y": 669.0,
+			"id": 88,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Cuttack",
+			"neighbors": [
+				71,
+				72,
+				73,
+				86,
+				92,
+				122,
+				123
+			],
+			"supply_limit": 20,
+			"terrain": "marsh"
+		},
+		{
+			"adjacent_sea_zones": [
+				118
+			],
+			"base_manpower": 5,
+			"base_tax": 6,
+			"center_x": 1657.0,
+			"center_y": 785.0,
+			"id": 89,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Hampi",
+			"neighbors": [
+				82,
+				83,
+				85,
+				93,
+				95,
+				118
+			],
+			"supply_limit": 26,
+			"terrain": "urban"
+		},
+		{
+			"adjacent_sea_zones": [
+				119,
+				120
+			],
+			"base_manpower": 4,
+			"base_tax": 4,
+			"center_x": 1687.0,
+			"center_y": 897.0,
+			"id": 90,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Madurai",
+			"neighbors": [
+				91,
+				93,
+				94,
+				100,
+				119,
+				120
+			],
+			"supply_limit": 20,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [
+				118,
+				119
+			],
+			"base_manpower": 3,
+			"base_tax": 5,
+			"center_x": 1657.0,
+			"center_y": 877.0,
+			"id": 91,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Calicut",
+			"neighbors": [
+				90,
+				93,
+				118,
+				119
+			],
+			"supply_limit": 21,
+			"terrain": "forest"
+		},
+		{
+			"adjacent_sea_zones": [
+				121,
+				122
+			],
+			"base_manpower": 3,
+			"base_tax": 4,
+			"center_x": 1787.0,
+			"center_y": 711.0,
+			"id": 92,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Masulipatnam",
+			"neighbors": [
+				83,
+				86,
+				88,
+				94,
+				121,
+				122
+			],
+			"supply_limit": 20,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [
+				118
+			],
+			"base_manpower": 4,
+			"base_tax": 4,
+			"center_x": 1681.0,
+			"center_y": 837.0,
+			"id": 93,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Mysore",
+			"neighbors": [
+				83,
+				89,
+				90,
+				91,
+				94,
+				118
+			],
+			"supply_limit": 20,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [
+				120,
+				121
+			],
+			"base_manpower": 3,
+			"base_tax": 4,
+			"center_x": 1729.0,
+			"center_y": 827.0,
+			"id": 94,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Tanjore",
+			"neighbors": [
+				83,
+				90,
+				92,
+				93,
+				120,
+				121
+			],
+			"supply_limit": 20,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [
+				118
+			],
+			"base_manpower": 3,
+			"base_tax": 5,
+			"center_x": 1595.0,
+			"center_y": 765.0,
+			"id": 95,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Goa",
+			"neighbors": [
+				82,
+				89,
+				118
+			],
+			"supply_limit": 21,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [
+				113
+			],
+			"base_manpower": 2,
+			"base_tax": 4,
+			"center_x": 1163.0,
+			"center_y": 515.0,
+			"id": 96,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Hormuz",
+			"neighbors": [
+				45,
+				47,
+				98,
+				113
+			],
+			"supply_limit": 17,
+			"terrain": "desert"
+		},
+		{
+			"adjacent_sea_zones": [
+				115,
+				118
+			],
+			"base_manpower": 2,
+			"base_tax": 4,
+			"center_x": 1523.0,
+			"center_y": 649.0,
+			"id": 97,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Diu",
+			"neighbors": [
+				80,
+				115,
+				118
+			],
+			"supply_limit": 20,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [
+				112,
+				113,
+				114,
+				116
+			],
+			"base_manpower": 2,
+			"base_tax": 4,
+			"center_x": 1159.0,
+			"center_y": 603.0,
+			"id": 98,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Muscat",
+			"neighbors": [
+				58,
+				59,
+				96,
+				99,
+				112,
+				113,
+				114,
+				116
+			],
+			"supply_limit": 17,
+			"terrain": "desert"
+		},
+		{
+			"adjacent_sea_zones": [
+				111,
+				116
+			],
+			"base_manpower": 2,
+			"base_tax": 3,
+			"center_x": 1125.0,
+			"center_y": 681.0,
+			"id": 99,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Dhofar",
+			"neighbors": [
+				59,
+				60,
+				98,
+				111,
+				116
+			],
+			"supply_limit": 16,
+			"terrain": "desert"
+		},
+		{
+			"adjacent_sea_zones": [
+				120,
+				121
+			],
+			"base_manpower": 2,
+			"base_tax": 4,
+			"center_x": 1761.0,
+			"center_y": 951.0,
+			"id": 100,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Colombo",
+			"neighbors": [
+				90,
+				120,
+				121
+			],
+			"supply_limit": 20,
+			"terrain": "forest"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 83.0,
+			"center_y": 267.0,
+			"id": 101,
 			"is_coastal": false,
 			"is_sea": true,
 			"is_vp": false,
-			"name": "Sunspire Passage",
+			"name": "Western Mediterranean",
 			"neighbors": [
-				9.0,
-				13.0,
-				70.0,
-				75.0,
-				98.0,
-				99.0,
-				100.0,
-				101.0,
-				124.0
+				32,
+				33,
+				34,
+				53,
+				102
 			],
-			"supply_limit": 40.0,
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 127.0,
+			"center_y": 239.0,
+			"id": 102,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Tyrrhenian Sea",
+			"neighbors": [
+				33,
+				34,
+				35,
+				36,
+				53,
+				101,
+				104
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 167.0,
+			"center_y": 153.0,
+			"id": 103,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Adriatic Sea",
+			"neighbors": [
+				27,
+				28,
+				29,
+				33,
+				34,
+				35,
+				104
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 269.0,
+			"center_y": 343.0,
+			"id": 104,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Ionian Sea",
+			"neighbors": [
+				7,
+				8,
+				29,
+				35,
+				36,
+				53,
+				54,
+				102,
+				103,
+				105
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 419.0,
+			"center_y": 253.0,
+			"id": 105,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Aegean Sea",
+			"neighbors": [
+				2,
+				7,
+				8,
+				12,
+				30,
+				54,
+				104,
+				106,
+				107
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 519.0,
+			"center_y": 375.0,
+			"id": 106,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Levantine Sea",
+			"neighbors": [
+				4,
+				5,
+				12,
+				14,
+				31,
+				49,
+				50,
+				51,
+				54,
+				56,
+				105,
+				109
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 575.0,
+			"center_y": 153.0,
+			"id": 107,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Western Black Sea",
+			"neighbors": [
+				1,
+				2,
+				9,
+				10,
+				11,
+				13,
+				105,
+				108
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 703.0,
+			"center_y": 167.0,
+			"id": 108,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Eastern Black Sea",
+			"neighbors": [
+				11,
+				13,
+				15,
+				16,
+				107
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 709.0,
+			"center_y": 597.0,
+			"id": 109,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Northern Red Sea",
+			"neighbors": [
+				49,
+				52,
+				55,
+				56,
+				58,
+				106,
+				110
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 799.0,
+			"center_y": 735.0,
+			"id": 110,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Southern Red Sea",
+			"neighbors": [
+				52,
+				55,
+				59,
+				60,
+				109,
+				111
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 1065.0,
+			"center_y": 951.0,
+			"id": 111,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Gulf of Aden",
+			"neighbors": [
+				55,
+				60,
+				99,
+				110,
+				116
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 1017.0,
+			"center_y": 487.0,
+			"id": 112,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Persian Gulf",
+			"neighbors": [
+				44,
+				45,
+				58,
+				98,
+				113
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 1135.0,
+			"center_y": 553.0,
+			"id": 113,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Strait of Hormuz",
+			"neighbors": [
+				45,
+				47,
+				96,
+				98,
+				112,
+				114
+			],
+			"supply_limit": 0,
 			"terrain": "strait"
 		},
 		{
-			"adjacent_sea_zones": [
-				101.0,
-				123.0
-			],
-			"base_manpower": 0.0,
-			"base_tax": 0.0,
-			"center_x": 1891.0,
-			"center_y": 128.5,
-			"id": 113.0,
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 1283.0,
+			"center_y": 603.0,
+			"id": 114,
 			"is_coastal": false,
 			"is_sea": true,
 			"is_vp": false,
-			"name": "Abyssal Deep",
+			"name": "Gulf of Oman",
 			"neighbors": [
-				100.0,
-				101.0,
-				123.0
+				47,
+				79,
+				98,
+				113,
+				115,
+				116
 			],
-			"supply_limit": 60.0,
-			"terrain": "ocean"
+			"supply_limit": 0,
+			"terrain": "sea"
 		},
 		{
-			"adjacent_sea_zones": [
-				102.0,
-				108.0,
-				122.0
-			],
-			"base_manpower": 0.0,
-			"base_tax": 0.0,
-			"center_x": 405.5,
-			"center_y": 923.5,
-			"id": 114.0,
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 1401.0,
+			"center_y": 635.0,
+			"id": 115,
 			"is_coastal": false,
 			"is_sea": true,
 			"is_vp": false,
-			"name": "Siren's Gulf",
+			"name": "North Arabian Sea",
 			"neighbors": [
-				7.0,
-				102.0,
-				108.0,
-				122.0
+				79,
+				80,
+				97,
+				114,
+				116,
+				117,
+				118
 			],
-			"supply_limit": 60.0,
-			"terrain": "ocean"
+			"supply_limit": 0,
+			"terrain": "sea"
 		},
 		{
-			"adjacent_sea_zones": [
-				101.0,
-				106.0
-			],
-			"base_manpower": 0.0,
-			"base_tax": 0.0,
-			"center_x": 1970.0,
-			"center_y": 670.5,
-			"id": 115.0,
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 1195.0,
+			"center_y": 803.0,
+			"id": 116,
 			"is_coastal": false,
 			"is_sea": true,
 			"is_vp": false,
-			"name": "Eastern Sea",
+			"name": "West Arabian Sea",
 			"neighbors": [
-				2.0,
-				20.0,
-				76.0,
-				95.0,
-				101.0,
-				106.0
+				60,
+				98,
+				99,
+				111,
+				114,
+				115,
+				117
 			],
-			"supply_limit": 60.0,
-			"terrain": "ocean"
+			"supply_limit": 0,
+			"terrain": "sea"
 		},
 		{
-			"adjacent_sea_zones": [
-				104.0,
-				106.0
-			],
-			"base_manpower": 0.0,
-			"base_tax": 0.0,
-			"center_x": 1515.0,
-			"center_y": 947.0,
-			"id": 116.0,
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 1389.0,
+			"center_y": 805.0,
+			"id": 117,
 			"is_coastal": false,
 			"is_sea": true,
 			"is_vp": false,
-			"name": "Southern Drift",
+			"name": "Central Arabian Sea",
 			"neighbors": [
-				11.0,
-				15.0,
-				29.0,
-				59.0,
-				80.0,
-				104.0,
-				106.0
+				115,
+				116,
+				118,
+				119
 			],
-			"supply_limit": 40.0,
-			"terrain": "strait"
+			"supply_limit": 0,
+			"terrain": "sea"
 		},
 		{
-			"adjacent_sea_zones": [
-				104.0,
-				108.0,
-				120.0
-			],
-			"base_manpower": 0.0,
-			"base_tax": 0.0,
-			"center_x": 869.5,
-			"center_y": 924.0,
-			"id": 117.0,
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 1543.0,
+			"center_y": 831.0,
+			"id": 118,
 			"is_coastal": false,
 			"is_sea": true,
 			"is_vp": false,
-			"name": "Kraken Trench",
+			"name": "Malabar Sea",
 			"neighbors": [
-				4.0,
-				38.0,
-				104.0,
-				108.0,
-				120.0
+				80,
+				82,
+				84,
+				89,
+				91,
+				93,
+				95,
+				97,
+				115,
+				117,
+				119
 			],
-			"supply_limit": 60.0,
-			"terrain": "ocean"
+			"supply_limit": 0,
+			"terrain": "sea"
 		},
 		{
-			"adjacent_sea_zones": [
-				103.0,
-				107.0
-			],
-			"base_manpower": 0.0,
-			"base_tax": 0.0,
-			"center_x": 1117.0,
-			"center_y": 55.0,
-			"id": 118.0,
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 1605.0,
+			"center_y": 935.0,
+			"id": 119,
 			"is_coastal": false,
 			"is_sea": true,
 			"is_vp": false,
-			"name": "Merchant's Lane",
+			"name": "Laccadive Sea",
 			"neighbors": [
-				3.0,
-				17.0,
-				46.0,
-				103.0,
-				107.0
+				90,
+				91,
+				117,
+				118,
+				120
 			],
-			"supply_limit": 60.0,
-			"terrain": "ocean"
+			"supply_limit": 0,
+			"terrain": "sea"
 		},
 		{
-			"adjacent_sea_zones": [
-				104.0,
-				109.0
-			],
-			"base_manpower": 0.0,
-			"base_tax": 0.0,
-			"center_x": 1249.5,
-			"center_y": 712.0,
-			"id": 119.0,
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 1699.0,
+			"center_y": 963.0,
+			"id": 120,
 			"is_coastal": false,
 			"is_sea": true,
 			"is_vp": false,
-			"name": "Gale Waters",
+			"name": "South Indian Ocean",
 			"neighbors": [
-				5.0,
-				15.0,
-				37.0,
-				44.0,
-				71.0,
-				104.0,
-				109.0
+				90,
+				94,
+				100,
+				119,
+				121,
+				124
 			],
-			"supply_limit": 40.0,
-			"terrain": "strait"
+			"supply_limit": 0,
+			"terrain": "sea"
 		},
 		{
-			"adjacent_sea_zones": [
-				104.0,
-				109.0,
-				117.0
-			],
-			"base_manpower": 0.0,
-			"base_tax": 0.0,
-			"center_x": 916.5,
-			"center_y": 710.5,
-			"id": 120.0,
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 1817.0,
+			"center_y": 887.0,
+			"id": 121,
 			"is_coastal": false,
 			"is_sea": true,
 			"is_vp": false,
-			"name": "Shroud Bay",
+			"name": "Coromandel Sea",
 			"neighbors": [
-				4.0,
-				19.0,
-				26.0,
-				51.0,
-				52.0,
-				56.0,
-				88.0,
-				104.0,
-				109.0,
-				117.0
+				92,
+				94,
+				100,
+				120,
+				122,
+				124
 			],
-			"supply_limit": 40.0,
-			"terrain": "strait"
+			"supply_limit": 0,
+			"terrain": "sea"
 		},
 		{
-			"adjacent_sea_zones": [
-				103.0,
-				111.0
-			],
-			"base_manpower": 0.0,
-			"base_tax": 0.0,
-			"center_x": 583.5,
-			"center_y": 84.5,
-			"id": 121.0,
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 1857.0,
+			"center_y": 761.0,
+			"id": 122,
 			"is_coastal": false,
 			"is_sea": true,
 			"is_vp": false,
-			"name": "Sapphire Strait",
+			"name": "West Bay of Bengal",
 			"neighbors": [
-				6.0,
-				31.0,
-				87.0,
-				103.0,
-				111.0
+				88,
+				92,
+				121,
+				123,
+				124
 			],
-			"supply_limit": 60.0,
-			"terrain": "ocean"
+			"supply_limit": 0,
+			"terrain": "sea"
 		},
 		{
-			"adjacent_sea_zones": [
-				102.0,
-				110.0,
-				114.0
-			],
-			"base_manpower": 0.0,
-			"base_tax": 0.0,
-			"center_x": 277.5,
-			"center_y": 802.0,
-			"id": 122.0,
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 1941.0,
+			"center_y": 705.0,
+			"id": 123,
 			"is_coastal": false,
 			"is_sea": true,
 			"is_vp": false,
-			"name": "Pelagic Reach",
+			"name": "North Bay of Bengal",
 			"neighbors": [
-				7.0,
-				14.0,
-				43.0,
-				102.0,
-				110.0,
-				114.0
+				73,
+				88,
+				122,
+				124
 			],
-			"supply_limit": 60.0,
-			"terrain": "ocean"
+			"supply_limit": 0,
+			"terrain": "sea"
 		},
 		{
-			"adjacent_sea_zones": [
-				107.0,
-				113.0,
-				124.0
-			],
-			"base_manpower": 0.0,
-			"base_tax": 0.0,
-			"center_x": 1649.5,
-			"center_y": 112.0,
-			"id": 123.0,
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 1953.0,
+			"center_y": 837.0,
+			"id": 124,
 			"is_coastal": false,
 			"is_sea": true,
 			"is_vp": false,
-			"name": "Horizon Gulf",
+			"name": "East Bay of Bengal",
 			"neighbors": [
-				99.0,
-				100.0,
-				107.0,
-				113.0,
-				124.0
+				120,
+				121,
+				122,
+				123
 			],
-			"supply_limit": 60.0,
-			"terrain": "ocean"
-		},
-		{
-			"adjacent_sea_zones": [
-				107.0,
-				112.0,
-				123.0
-			],
-			"base_manpower": 0.0,
-			"base_tax": 0.0,
-			"center_x": 1481.0,
-			"center_y": 233.5,
-			"id": 124.0,
-			"is_coastal": false,
-			"is_sea": true,
-			"is_vp": false,
-			"name": "Azure Sea",
-			"neighbors": [
-				13.0,
-				32.0,
-				89.0,
-				99.0,
-				107.0,
-				112.0,
-				123.0
-			],
-			"supply_limit": 60.0,
-			"terrain": "ocean"
+			"supply_limit": 0,
+			"terrain": "sea"
 		}
 	],
 	"schema_version": "1.0.0",
-	"sea_count": 24.0
+	"sea_count": 24
 }

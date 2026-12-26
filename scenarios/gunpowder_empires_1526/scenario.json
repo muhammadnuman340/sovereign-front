@@ -4,7 +4,7 @@
 	"nations": [
 		{
 			"adjective": "Ottoman",
-			"capital_id": 63,
+			"capital_id": 1,
 			"color_hex": "#B8292F",
 			"flag_colors": [
 				"#B8292F",
@@ -18,32 +18,28 @@
 			"name": "Ottoman Empire",
 			"starting_provinces": [
 				1,
+				2,
+				3,
+				4,
+				5,
 				6,
+				7,
+				8,
+				9,
+				10,
+				11,
 				12,
+				13,
 				14,
-				21,
-				24,
-				31,
-				33,
-				40,
-				45,
-				47,
-				50,
-				61,
-				62,
-				63,
-				64,
-				67,
-				72,
-				87,
-				91,
-				92
+				15,
+				16,
+				17
 			],
 			"treasury": 620
 		},
 		{
 			"adjective": "Habsburg",
-			"capital_id": 93,
+			"capital_id": 18,
 			"color_hex": "#D4AF37",
 			"flag_colors": [
 				"#1B1E24",
@@ -56,23 +52,22 @@
 			"manpower": 22000,
 			"name": "Habsburg Archduchy",
 			"starting_provinces": [
-				7,
-				10,
+				18,
+				19,
+				20,
+				21,
 				22,
-				41,
-				43,
-				53,
-				66,
-				77,
-				79,
-				88,
-				93
+				23,
+				24,
+				25,
+				26,
+				27
 			],
 			"treasury": 540
 		},
 		{
 			"adjective": "Venetian",
-			"capital_id": 85,
+			"capital_id": 28,
 			"color_hex": "#1F8A9C",
 			"flag_colors": [
 				"#9E2A2B",
@@ -85,26 +80,21 @@
 			"manpower": 14000,
 			"name": "Republic of Venice",
 			"starting_provinces": [
-				9,
-				18,
-				20,
 				28,
-				48,
-				54,
-				70,
-				75,
-				85,
-				86,
-				95,
-				98,
-				99,
-				100
+				29,
+				30,
+				31,
+				32,
+				33,
+				34,
+				35,
+				36
 			],
 			"treasury": 580
 		},
 		{
 			"adjective": "Safavid",
-			"capital_id": 84,
+			"capital_id": 37,
 			"color_hex": "#2E7D4F",
 			"flag_colors": [
 				"#2E7D4F",
@@ -117,22 +107,24 @@
 			"manpower": 20000,
 			"name": "Safavid Persia",
 			"starting_provinces": [
-				17,
-				27,
+				37,
+				38,
+				39,
+				40,
+				41,
 				42,
+				43,
+				44,
+				45,
 				46,
-				55,
-				68,
-				81,
-				83,
-				84,
-				97
+				47,
+				48
 			],
 			"treasury": 480
 		},
 		{
 			"adjective": "Mamluk",
-			"capital_id": 30,
+			"capital_id": 49,
 			"color_hex": "#C78A32",
 			"flag_colors": [
 				"#C78A32",
@@ -145,20 +137,24 @@
 			"manpower": 18000,
 			"name": "Cairo Sultanate",
 			"starting_provinces": [
-				11,
-				15,
-				30,
-				44,
+				49,
+				50,
+				51,
+				52,
+				53,
+				54,
+				55,
+				56,
+				57,
 				58,
 				59,
-				71,
-				96
+				60
 			],
 			"treasury": 420
 		},
 		{
 			"adjective": "Mughal",
-			"capital_id": 16,
+			"capital_id": 61,
 			"color_hex": "#1B6B53",
 			"flag_colors": [
 				"#1B6B53",
@@ -171,25 +167,25 @@
 			"manpower": 25000,
 			"name": "Mughal Empire",
 			"starting_provinces": [
-				5,
-				13,
-				16,
-				23,
-				32,
-				34,
-				36,
-				37,
-				49,
-				60,
+				61,
+				62,
+				63,
+				64,
 				65,
-				89,
-				90
+				66,
+				67,
+				68,
+				69,
+				70,
+				71,
+				72,
+				73
 			],
 			"treasury": 560
 		},
 		{
 			"adjective": "Rajput",
-			"capital_id": 57,
+			"capital_id": 74,
 			"color_hex": "#D9682B",
 			"flag_colors": [
 				"#D9682B",
@@ -202,21 +198,20 @@
 			"manpower": 21000,
 			"name": "Rajput Confederacy",
 			"starting_provinces": [
-				8,
-				25,
-				26,
-				35,
-				52,
-				56,
-				57,
 				74,
-				82
+				75,
+				76,
+				77,
+				78,
+				79,
+				80,
+				81
 			],
 			"treasury": 440
 		},
 		{
 			"adjective": "Deccan",
-			"capital_id": 39,
+			"capital_id": 82,
 			"color_hex": "#6E3F8F",
 			"flag_colors": [
 				"#6E3F8F",
@@ -229,19 +224,19 @@
 			"manpower": 19000,
 			"name": "Deccan Sultanates",
 			"starting_provinces": [
-				2,
-				29,
-				39,
-				69,
-				76,
-				80,
-				94
+				82,
+				83,
+				84,
+				85,
+				86,
+				87,
+				88
 			],
 			"treasury": 460
 		},
 		{
 			"adjective": "Vijayanagara",
-			"capital_id": 73,
+			"capital_id": 89,
 			"color_hex": "#B85A3A",
 			"flag_colors": [
 				"#B85A3A",
@@ -254,15 +249,18 @@
 			"manpower": 22000,
 			"name": "Vijayanagara Empire",
 			"starting_provinces": [
-				3,
-				73,
-				78
+				89,
+				90,
+				91,
+				92,
+				93,
+				94
 			],
 			"treasury": 520
 		},
 		{
 			"adjective": "Portuguese",
-			"capital_id": 38,
+			"capital_id": 95,
 			"color_hex": "#2B5BA8",
 			"flag_colors": [
 				"#EDE6D6",
@@ -275,10 +273,12 @@
 			"manpower": 12000,
 			"name": "Estado da India",
 			"starting_provinces": [
-				4,
-				19,
-				38,
-				51
+				95,
+				96,
+				97,
+				98,
+				99,
+				100
 			],
 			"treasury": 500
 		}

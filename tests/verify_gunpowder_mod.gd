@@ -236,6 +236,48 @@ func _check_world_load(label: String, scenario_id: String, active_mods: PackedSt
 		_assert_true(found_ev_ids.has(req_ev), "[%s] Missing new historical event '%s'" % [label, req_ev])
 
 	print("[OK] [%s] Date, 10 nations, 100 provs, diplomacy, unit labels, 16 techs, 6 policies & 15 events verified." % label)
+	if label == "builtin":
+		_check_real_map_geometry(w)
+
+
+func _check_real_map_geometry(w: WorldState) -> void:
+	var id_path: String = "res://scenarios/gunpowder_empires_1526/provinces_id.png"
+	var relief_path: String = "res://scenarios/gunpowder_empires_1526/relief_map.png"
+	_assert_true(FileAccess.file_exists(id_path), "Missing real map %s" % id_path)
+	_assert_true(FileAccess.file_exists(relief_path), "Missing real map %s" % relief_path)
+	var id_bytes: PackedByteArray = FileAccess.get_file_as_bytes(id_path)
+	var rel_bytes: PackedByteArray = FileAccess.get_file_as_bytes(relief_path)
+	var id_img: Image = Image.new()
+	var rel_img: Image = Image.new()
+	_assert_true(id_img.load_png_from_buffer(id_bytes) == OK, "Failed loading real provinces_id.png")
+	_assert_true(rel_img.load_png_from_buffer(rel_bytes) == OK, "Failed loading real relief_map.png")
+	_assert_true(id_img.get_width() == 2048 and id_img.get_height() == 1024, "Expected 2048x1024 real id_img")
+	_assert_true(rel_img.get_width() == 2048 and rel_img.get_height() == 1024, "Expected 2048x1024 real relief_img")
+
+	var by_name: Dictionary = {}
+	for p_id: int in w.ordered_province_ids:
+		var p: ProvinceData = w.get_province(p_id)
+		by_name[p.name] = p
+		var px: int = clampi(int(p.center_x), 0, 2047)
+		var py: int = clampi(int(p.center_y), 0, 1023)
+		var c: Color = id_img.get_pixel(px, py)
+		var dec: int = int(round(c.r * 255.0)) + int(round(c.g * 255.0)) * 256
+		_assert_true(dec == p_id, "Real map centroid mismatch for #%d %s at (%d,%d): decoded %d" % [p_id, p.name, px, py, dec])
+
+	var vienna: ProvinceData = by_name.get("Vienna", null) as ProvinceData
+	var constp: ProvinceData = by_name.get("Constantinople", null) as ProvinceData
+	var venice: ProvinceData = by_name.get("Venice", null) as ProvinceData
+	var tabriz: ProvinceData = by_name.get("Tabriz", null) as ProvinceData
+	var cairo: ProvinceData = by_name.get("Cairo", null) as ProvinceData
+	var delhi: ProvinceData = by_name.get("Delhi", null) as ProvinceData
+	var bijapur: ProvinceData = by_name.get("Bijapur", null) as ProvinceData
+	var hampi: ProvinceData = by_name.get("Hampi", null) as ProvinceData
+	_assert_true(vienna != null and constp != null and vienna.center_x < constp.center_x and vienna.center_y < constp.center_y, "Vienna must be NW of Constantinople")
+	_assert_true(venice != null and constp != null and venice.center_x < constp.center_x, "Venice must be west of Constantinople")
+	_assert_true(constp != null and tabriz != null and delhi != null and constp.center_x < tabriz.center_x and tabriz.center_x < delhi.center_x, "West->East order Constantinople < Tabriz < Delhi failed")
+	_assert_true(cairo != null and constp != null and cairo.center_y > constp.center_y, "Cairo must be south of Constantinople")
+	_assert_true(delhi != null and bijapur != null and hampi != null and delhi.center_y < bijapur.center_y and bijapur.center_y < hampi.center_y, "North->South order Delhi < Bijapur < Hampi failed")
+	print("[OK] Real-world Natural Earth 50m map verified (2048x1024, 124/124 centroids, geographic ordering).")
 
 
 func _check_default_campaign_unmodified() -> void:
