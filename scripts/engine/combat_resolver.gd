@@ -22,6 +22,101 @@ static func get_terrain_defense_multiplier(terrain: String) -> float:
 	return 1.0
 
 
+static func get_season_attack_multiplier(month: int, terrain: String) -> float:
+	if month == 12 or month <= 2:
+		if terrain == "mountains" or terrain == "hills":
+			return 0.85
+		if terrain == "forest" or terrain == "marsh":
+			return 0.90
+		return 0.94
+	if month >= 6 and month <= 8:
+		if terrain == "plains" or terrain == "desert":
+			return 1.06
+	return 1.0
+
+
+static func preview_attack(world: WorldState, attacker: ArmyData, target_prov: ProvinceData, is_amphibious: bool = false) -> Dictionary:
+	if world == null or attacker == null or target_prov == null or target_prov.is_sea:
+		return {"valid": false}
+	var defenders: Array[ArmyData] = []
+	for other: ArmyData in world.get_armies_in_province(target_prov.id):
+		if other.nation_id != attacker.nation_id and (DiplomacyEngine.is_at_war(world, attacker.nation_id, other.nation_id) or target_prov.controller_id == other.nation_id):
+			defenders.append(other)
+	var tags: Array[String] = []
+	var terrain_mult: float = get_terrain_defense_multiplier(target_prov.terrain)
+	if terrain_mult > 1.01:
+		tags.append("%s +%d%% DEF" % [target_prov.terrain.capitalize(), int(round((terrain_mult - 1.0) * 100.0))])
+	var season_mult: float = get_season_attack_multiplier(world.month, target_prov.terrain)
+	var s_note: String = world.get_season_combat_note(target_prov.terrain)
+	if s_note != "":
+		tags.append(s_note)
+	if defenders.is_empty():
+		var unguarded_lbl: String = "UNDEFENDED" if target_prov.controller_id != attacker.nation_id else "REINFORCE"
+		return {
+			"valid": true,
+			"has_defender": false,
+			"verdict": unguarded_lbl,
+			"ratio": 9.9,
+			"win_pct": 100,
+			"effective_atk": snappedf(compute_army_raw_attack(world, attacker) * season_mult, 0.1),
+			"effective_def": 0.0,
+			"atk_strength": attacker.get_total_strength(),
+			"def_strength": 0,
+			"tags": tags,
+		}
+	var atk_nat: NationData = world.get_nation(attacker.nation_id)
+	var atk_mods: Dictionary = TechEngine.get_nation_modifiers(world, atk_nat)
+	var breakthrough_bonus: float = compute_armor_breakthrough(world, attacker)
+	var atk_supply_mult: float = (1.0 - SupplyEngine.OUT_OF_SUPPLY_PENALTY) if attacker.out_of_supply else 1.0
+	if attacker.out_of_supply:
+		tags.append("OOS -40% ATK")
+	var naval_support: bool = is_amphibious and has_friendly_fleet_support(world, attacker.nation_id, target_prov)
+	var amph_scale: float = float(atk_mods.get("amphibious_penalty_scale", 1.0))
+	var amph_mult: float = 1.0
+	if is_amphibious and (not naval_support):
+		amph_mult = 1.0 - (AMPHIBIOUS_PENALTY * amph_scale)
+		tags.append("Amphib -%d%% ATK" % int(round((1.0 - amph_mult) * 100.0)))
+	elif naval_support:
+		tags.append("Naval Support")
+	var eff_atk: float = maxf(1.0, compute_army_raw_attack(world, attacker) * (1.0 + breakthrough_bonus) * atk_supply_mult * amph_mult * season_mult)
+
+	var fort_reduction: float = compute_army_fort_reduction(world, attacker)
+	var fort_bonus: float = float(target_prov.fort_lvl) * 0.12 * (1.0 - fort_reduction)
+	if target_prov.fort_lvl > 0:
+		tags.append("Fort L%d" % target_prov.fort_lvl)
+	var eff_def_sum: float = 0.0
+	var def_str_sum: int = 0
+	var any_def_oos: bool = false
+	for dfd: ArmyData in defenders:
+		var def_nat: NationData = world.get_nation(dfd.nation_id)
+		var def_mods: Dictionary = TechEngine.get_nation_modifiers(world, def_nat)
+		var trench_tech: float = float(def_mods.get("max_entrench_bonus", 0.0))
+		var ent_b: float = float(clampi(dfd.entrenchment, 0, 3)) * 0.10 + (trench_tech if dfd.entrenchment > 0 else 0.0)
+		var def_sup: float = (1.0 - SupplyEngine.OUT_OF_SUPPLY_PENALTY) if dfd.out_of_supply else 1.0
+		if dfd.out_of_supply:
+			any_def_oos = true
+		eff_def_sum += compute_army_raw_defense(world, dfd) * terrain_mult * (1.0 + fort_bonus + ent_b) * def_sup
+		def_str_sum += dfd.get_total_strength()
+	if any_def_oos:
+		tags.append("Enemy OOS")
+	var eff_def: float = maxf(1.0, eff_def_sum)
+	var ratio: float = eff_atk / eff_def
+	var win_pct: int = clampi(int(round(50.0 + (ratio - 1.0) * 60.0)), 5, 99)
+	var verdict: String = "FAVORABLE" if ratio >= 1.15 else ("EVEN" if ratio >= 0.90 else "RISKY")
+	return {
+		"valid": true,
+		"has_defender": true,
+		"verdict": verdict,
+		"ratio": snappedf(ratio, 0.01),
+		"win_pct": win_pct,
+		"effective_atk": snappedf(eff_atk, 0.1),
+		"effective_def": snappedf(eff_def, 0.1),
+		"atk_strength": attacker.get_total_strength(),
+		"def_strength": def_str_sum,
+		"tags": tags,
+	}
+
+
 static func _get_unit_stat(world: WorldState, unit_type: String, stat_key: String, fallback: float) -> float:
 	if world.unit_defs.has(unit_type):
 		var def: Dictionary = world.unit_defs[unit_type] as Dictionary
@@ -139,7 +234,8 @@ static func resolve_land_battle(
 	var def_supply_mult: float = (1.0 - SupplyEngine.OUT_OF_SUPPLY_PENALTY) if defender.out_of_supply else 1.0
 	var def_air_mult: float = 1.0 + eff_def_air
 
-	var effective_atk: float = maxf(1.0, base_atk * (1.0 + breakthrough_bonus) * atk_supply_mult * amph_mult * atk_air_mult)
+	var season_mult: float = get_season_attack_multiplier(world.month, target_prov.terrain)
+	var effective_atk: float = maxf(1.0, base_atk * (1.0 + breakthrough_bonus) * atk_supply_mult * amph_mult * atk_air_mult * season_mult)
 	var effective_def: float = maxf(1.0, base_def * terrain_mult * (1.0 + fort_bonus + entrench_bonus) * def_supply_mult * def_air_mult)
 
 	var ratio: float = effective_atk / effective_def
@@ -157,6 +253,7 @@ static func resolve_land_battle(
 	var def_losses: int = defender.apply_losses(int(round(float(def_start) * def_loss_frac)))
 
 	var captured: bool = false
+	var prev_ctrl: String = target_prov.controller_id
 	var defender_destroyed: bool = false
 
 	if attacker_won:
@@ -193,6 +290,7 @@ static func resolve_land_battle(
 					attacker.moved_this_turn = true
 				target_prov.controller_id = attacker.nation_id
 				captured = true
+				world.record_province_capture(target_prov.id, prev_ctrl, attacker.nation_id, "battle")
 		else:
 			world.armies.erase(attacker.id)
 	else:
@@ -205,6 +303,16 @@ static func resolve_land_battle(
 			defender_destroyed = true
 
 	DiplomacyEngine.record_battle_outcome(world, attacker.nation_id if attacker_won else defender.nation_id, defender.nation_id if attacker_won else attacker.nation_id)
+	world.record_chronicle_event({
+		"type": "battle",
+		"province_id": target_prov.id,
+		"province_name": target_prov.name,
+		"attacker_id": attacker.nation_id,
+		"defender_id": defender.nation_id,
+		"victor_id": attacker.nation_id if attacker_won else defender.nation_id,
+		"captured": captured,
+		"losses": atk_losses + def_losses,
+	})
 
 	if atk_nat != null:
 		var atk_we_mult: float = float(PolicyEngine.get_nation_policy_modifiers(world, atk_nat).get("war_exhaustion_gain_mult", 1.0))

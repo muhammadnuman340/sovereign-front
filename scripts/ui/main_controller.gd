@@ -44,6 +44,9 @@ var _preview_mode: String = "mapmodes"
 var _preview_inspector_tab: String = ""
 var _preview_fog_off: bool = false
 var _capture_frames_left: int = -1
+var _observer_auto: bool = false
+var _observer_timer: float = 0.0
+var _idle_cycle_idx: int = 0
 
 
 func _ready() -> void:
@@ -53,6 +56,9 @@ func _ready() -> void:
 	EventBus.build_requested.connect(_on_build_requested)
 	EventBus.order_target_chosen.connect(_on_order_target_chosen)
 	EventBus.order_cancel_requested.connect(_on_order_cancel_requested)
+	EventBus.army_split_requested.connect(_on_army_split_requested)
+	EventBus.army_disband_requested.connect(_on_army_disband_requested)
+	EventBus.next_idle_army_requested.connect(_on_next_idle_army_requested)
 
 	EventBus.tech_selected.connect(_on_tech_selected)
 	EventBus.policy_activated.connect(_on_policy_activated)
@@ -166,11 +172,18 @@ func _initialize_world_from_session() -> bool:
 			push_error("MainController: Failed to load scenario '%s'." % GameSession.scenario_id)
 			return false
 		if launch_mode == "new":
-			if _world.nations.has(GameSession.player_nation_id):
-				_world.player_nation_id = GameSession.player_nation_id
+			if GameSession.observer_mode:
+				_world.player_nation_id = ""
+				_world.fog_of_war_enabled = false
+				_world.ai_enabled = true
+				_observer_auto = true
+			else:
+				if _world.nations.has(GameSession.player_nation_id):
+					_world.player_nation_id = GameSession.player_nation_id
+				_world.fog_of_war_enabled = GameSession.fog_of_war_enabled
+				_observer_auto = false
 			_world.ai_difficulty = GameSession.ai_difficulty
-			_world.fog_of_war_enabled = GameSession.fog_of_war_enabled
-			FogEngine.compute_visibility(_world, _world.player_nation_id)
+			FogEngine.compute_visibility(_world, _world.player_nation_id if _world.fog_of_war_enabled else "")
 			TurnEngine.compute_economy_preview(_world)
 
 	_outcome_shown = _world.campaign_outcome != ""
@@ -256,11 +269,48 @@ func _notification(what: int) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventKey:
-		var ke: InputEventKey = event as InputEventKey
-		if ke.pressed and (not ke.echo) and ke.keycode == KEY_ESCAPE:
-			_handle_back_action()
-			get_viewport().set_input_as_handled()
+	if not (event is InputEventKey):
+		return
+	var ke: InputEventKey = event as InputEventKey
+	if (not ke.pressed) or ke.echo:
+		return
+	if ke.keycode == KEY_ESCAPE:
+		_handle_back_action()
+		get_viewport().set_input_as_handled()
+		return
+	if _modal_dimmer.visible:
+		return
+	match ke.keycode:
+		KEY_SPACE:
+			_on_end_turn_requested()
+		KEY_TAB:
+			_on_next_idle_army_requested()
+		KEY_1:
+			EventBus.map_mode_changed.emit(PaletteEncoder.MODE_POLITICAL)
+		KEY_2:
+			EventBus.map_mode_changed.emit(PaletteEncoder.MODE_TERRAIN)
+		KEY_3:
+			EventBus.map_mode_changed.emit(PaletteEncoder.MODE_DIPLOMACY)
+		KEY_4:
+			EventBus.map_mode_changed.emit(PaletteEncoder.MODE_SUPPLY)
+		KEY_5:
+			EventBus.map_mode_changed.emit(PaletteEncoder.MODE_ECONOMY)
+		KEY_6:
+			EventBus.map_mode_changed.emit(PaletteEncoder.MODE_UNREST)
+		KEY_F:
+			if _world != null:
+				EventBus.fog_of_war_toggled.emit(not _world.fog_of_war_enabled)
+		KEY_T:
+			EventBus.open_tech_modal_requested.emit()
+		KEY_P:
+			EventBus.open_policy_modal_requested.emit()
+		KEY_L:
+			EventBus.open_ledger_modal_requested.emit()
+		KEY_C:
+			EventBus.open_chronicle_requested.emit()
+		_:
+			return
+	get_viewport().set_input_as_handled()
 
 
 func _handle_back_action() -> void:
@@ -337,6 +387,13 @@ func _setup_preview_state() -> void:
 		EventBus.units_changed.emit()
 		EventBus.world_state_changed.emit()
 		_ledger_modal.open_modal("graphs")
+	elif _preview_mode == "chronicle":
+		for _i: int in range(8):
+			TurnEngine.execute_turn(_world)
+		EventBus.map_palette_dirty.emit()
+		EventBus.units_changed.emit()
+		EventBus.world_state_changed.emit()
+		_ledger_modal.open_modal("chronicle")
 	elif _preview_mode == "hud_inspector":
 		var use_fog: bool = not _preview_fog_off
 		_world.fog_of_war_enabled = use_fog
@@ -363,7 +420,7 @@ func _setup_preview_state() -> void:
 		_tech_modal.open_modal()
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if _capture_frames_left > 0:
 		_capture_frames_left -= 1
 		if _capture_frames_left == 0 and _capture_path != "":
@@ -376,6 +433,12 @@ func _process(_delta: float) -> void:
 				am.call("request_quit", 0)
 			else:
 				get_tree().quit(0)
+	elif _observer_auto and _world != null and _world.player_nation_id == "":
+		if not (_pause_modal.visible or _ledger_modal.visible or _settings_modal.visible or _saveload_modal.visible):
+			_observer_timer += delta
+			if _observer_timer >= 1.15:
+				_observer_timer = 0.0
+				_on_end_turn_requested()
 
 
 func _on_province_selected(province_id: int) -> void:
@@ -636,3 +699,55 @@ func _on_event_choice_selected(event_id: String, choice_index: int) -> void:
 func _on_inspector_visibility_changed() -> void:
 	if _map_mode_bar != null:
 		_map_mode_bar.set_compact(_inspector.visible)
+
+
+func _on_army_split_requested(army_id: String) -> void:
+	if _world == null:
+		return
+	var res: Dictionary = TurnEngine.split_army(_world, army_id)
+	if bool(res.get("ok", false)):
+		EventBus.ui_click_sfx.emit()
+		EventBus.units_changed.emit()
+		EventBus.world_state_changed.emit()
+		EventBus.status_message.emit("Army split into two formations.")
+	else:
+		EventBus.status_message.emit(String(res.get("reason", "Cannot split army.")))
+
+
+func _on_army_disband_requested(army_id: String) -> void:
+	if _world == null:
+		return
+	var res: Dictionary = TurnEngine.disband_army(_world, army_id)
+	if bool(res.get("ok", false)):
+		EventBus.ui_click_sfx.emit()
+		EventBus.orders_changed.emit()
+		EventBus.units_changed.emit()
+		EventBus.world_state_changed.emit()
+		EventBus.status_message.emit("Army disbanded (+%d MP, +$%d)." % [int(res.get("refund_manpower", 0)), int(res.get("refund_treasury", 0))])
+	else:
+		EventBus.status_message.emit(String(res.get("reason", "Cannot disband army.")))
+
+
+func _on_next_idle_army_requested() -> void:
+	if _world == null:
+		return
+	if _world.player_nation_id == "":
+		_observer_auto = not _observer_auto
+		EventBus.status_message.emit("Observer Auto-Play: %s" % ("ON" if _observer_auto else "PAUSED"))
+		return
+	var idle_provs: Array[int] = []
+	for k: Variant in _world.armies.keys():
+		var a: ArmyData = _world.armies[k] as ArmyData
+		if a != null and a.nation_id == _world.player_nation_id and _world.get_order_for_unit(a.id) == null:
+			if not idle_provs.has(a.province_id):
+				idle_provs.append(a.province_id)
+	idle_provs.sort()
+	if idle_provs.is_empty():
+		EventBus.status_message.emit("All armies have orders queued.")
+		return
+	var p_id: int = idle_provs[_idle_cycle_idx % idle_provs.size()]
+	_idle_cycle_idx += 1
+	EventBus.ui_click_sfx.emit()
+	EventBus.province_selected.emit(p_id)
+	EventBus.focus_province_requested.emit(p_id)
+	_inspector.select_tab("orders")

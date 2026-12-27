@@ -631,7 +631,9 @@ static func _execute_army_order(
 			army.province_id = target.id
 			army.entrenchment = 0
 			army.moved_this_turn = true
+		var prev_ctrl_u: String = target.controller_id
 		target.controller_id = army.nation_id
+		world.record_province_capture(target.id, prev_ctrl_u, army.nation_id, "occupation")
 		reports.append({
 			"domain": "land",
 			"province_id": target.id,
@@ -695,3 +697,56 @@ static func _unit_int(world: WorldState, unit_type: String, key: String, fallbac
 		var def: Dictionary = world.unit_defs[unit_type] as Dictionary
 		return int(def.get(key, fallback))
 	return fallback
+
+
+static func split_army(world: WorldState, army_id: String) -> Dictionary:
+	if world == null or (not world.armies.has(army_id)):
+		return {"ok": false, "reason": "Army not found."}
+	var src: ArmyData = world.armies[army_id] as ArmyData
+	if src == null or src.get_total_strength() < 1200:
+		return {"ok": false, "reason": "Need at least 1,200 troops to split."}
+	var half_inf: int = src.infantry / 2
+	var half_arm: int = src.armor / 2
+	var half_art: int = src.artillery / 2
+	if half_inf + half_arm + half_art <= 0:
+		return {"ok": false, "reason": "Army too small to split."}
+	var detached: ArmyData = ArmyData.new()
+	detached.id = world.allocate_uid("arm")
+	detached.nation_id = src.nation_id
+	detached.province_id = src.province_id
+	detached.infantry = half_inf
+	detached.max_infantry = half_inf
+	detached.armor = half_arm
+	detached.max_armor = half_arm
+	detached.artillery = half_art
+	detached.max_artillery = half_art
+	detached.entrenchment = src.entrenchment
+	detached.out_of_supply = src.out_of_supply
+	detached.moved_this_turn = src.moved_this_turn
+	src.infantry -= half_inf
+	src.max_infantry = maxi(src.infantry, src.max_infantry - half_inf)
+	src.armor -= half_arm
+	src.max_armor = maxi(src.armor, src.max_armor - half_arm)
+	src.artillery -= half_art
+	src.max_artillery = maxi(src.artillery, src.max_artillery - half_art)
+	world.armies[detached.id] = detached
+	compute_economy_preview(world)
+	return {"ok": true, "new_army_id": detached.id}
+
+
+static func disband_army(world: WorldState, army_id: String) -> Dictionary:
+	if world == null or (not world.armies.has(army_id)):
+		return {"ok": false, "reason": "Army not found."}
+	var army: ArmyData = world.armies[army_id] as ArmyData
+	if army == null:
+		return {"ok": false, "reason": "Army not found."}
+	var nat: NationData = world.get_nation(army.nation_id)
+	var refund_mp: int = int(round(float(army.get_total_strength()) * 0.50))
+	var refund_t: int = maxi(10, int(round(float(army.get_total_strength()) / 150.0)))
+	if nat != null:
+		nat.manpower += refund_mp
+		nat.treasury += refund_t
+	world.cancel_order_for_unit(army_id)
+	world.armies.erase(army_id)
+	compute_economy_preview(world)
+	return {"ok": true, "refund_manpower": refund_mp, "refund_treasury": refund_t}

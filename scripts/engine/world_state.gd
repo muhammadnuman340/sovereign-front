@@ -63,6 +63,14 @@ var campaign_outcome: String = "" # "", "victory", "defeat"
 var total_battles_fought: int = 0
 var _tech_def_cache: Dictionary = {}
 
+## v2.5 Living Atlas: Scenario Era Lore, Historical Wars, Chronicle Log & Province Capture History.
+const MAX_CHRONICLE_ENTRIES: int = 240
+const MAX_PROVINCE_HISTORY: int = 8
+var era_summary: String = ""
+var historical_wars: Array[Dictionary] = []
+var war_chronicle: Array[Dictionary] = []
+var province_history: Dictionary = {} # String(province_id) -> Array[Dictionary]
+
 
 func allocate_uid(prefix: String) -> String:
 	var uid: String = "%s_%d" % [prefix, _next_uid]
@@ -73,6 +81,69 @@ func allocate_uid(prefix: String) -> String:
 func get_date_string() -> String:
 	var m_idx: int = clampi(month - 1, 0, 11)
 	return "%s %d" % [MONTH_NAMES[m_idx], year]
+
+
+func get_season_name() -> String:
+	if month == 12 or month <= 2:
+		return "Winter"
+	if month <= 5:
+		return "Spring"
+	if month <= 8:
+		return "Summer"
+	return "Autumn"
+
+
+func get_season_short() -> String:
+	return get_season_name().substr(0, 3).to_upper()
+
+
+func get_season_combat_note(terrain: String) -> String:
+	var s: String = get_season_name()
+	if s == "Winter":
+		if terrain == "mountains" or terrain == "hills":
+			return "Winter Snow (-15% ATK)"
+		if terrain == "forest" or terrain == "marsh":
+			return "Winter Frost (-10% ATK)"
+		return "Winter (-6% ATK)"
+	if s == "Summer":
+		if terrain == "plains" or terrain == "desert":
+			return "Summer Dry (+6% ATK)"
+	return ""
+
+
+func record_chronicle_event(entry: Dictionary) -> void:
+	var rec: Dictionary = entry.duplicate(true)
+	if not rec.has("turn"):
+		rec["turn"] = turn_number
+	if not rec.has("date"):
+		rec["date"] = get_date_string()
+	war_chronicle.append(rec)
+	while war_chronicle.size() > MAX_CHRONICLE_ENTRIES:
+		war_chronicle.remove_at(0)
+
+
+func record_province_capture(province_id: int, from_nation_id: String, to_nation_id: String, cause: String = "battle") -> void:
+	if province_id <= 0 or from_nation_id == to_nation_id:
+		return
+	var key: String = str(province_id)
+	var arr: Array = province_history.get(key, []) as Array if province_history.has(key) else []
+	arr.append({
+		"turn": turn_number,
+		"date": get_date_string(),
+		"from": from_nation_id,
+		"to": to_nation_id,
+		"cause": cause,
+	})
+	while arr.size() > MAX_PROVINCE_HISTORY:
+		arr.remove_at(0)
+	province_history[key] = arr
+
+
+func get_province_history(province_id: int) -> Array:
+	var key: String = str(province_id)
+	if province_history.has(key):
+		return province_history[key] as Array
+	return []
 
 
 func get_province(province_id: int) -> ProvinceData:
@@ -680,6 +751,10 @@ func to_dict() -> Dictionary:
 		"peace_treaties_signed": peace_treaties_signed,
 		"campaign_outcome": campaign_outcome,
 		"total_battles_fought": total_battles_fought,
+		"era_summary": era_summary,
+		"historical_wars": historical_wars.duplicate(true),
+		"war_chronicle": war_chronicle.duplicate(true),
+		"province_history": province_history.duplicate(true),
 	}
 
 
@@ -876,5 +951,42 @@ static func from_dict(data: Dictionary) -> WorldState:
 	world.peace_treaties_signed = int(data.get("peace_treaties_signed", 0))
 	world.campaign_outcome = String(data.get("campaign_outcome", ""))
 	world.total_battles_fought = int(data.get("total_battles_fought", 0))
+	world.era_summary = String(data.get("era_summary", ""))
+
+	var raw_hw: Variant = data.get("historical_wars", [])
+	if raw_hw is Array:
+		for item: Variant in (raw_hw as Array):
+			if item is Dictionary:
+				world.historical_wars.append((item as Dictionary).duplicate(true))
+
+	var raw_wc: Variant = data.get("war_chronicle", [])
+	if raw_wc is Array:
+		for item: Variant in (raw_wc as Array):
+			if item is Dictionary:
+				var c_rec: Dictionary = (item as Dictionary).duplicate(true)
+				if c_rec.has("turn"):
+					c_rec["turn"] = int(c_rec["turn"])
+				if c_rec.has("province_id"):
+					c_rec["province_id"] = int(c_rec["province_id"])
+				if c_rec.has("losses"):
+					c_rec["losses"] = int(c_rec["losses"])
+				if c_rec.has("annexed_count"):
+					c_rec["annexed_count"] = int(c_rec["annexed_count"])
+				world.war_chronicle.append(c_rec)
+
+	var raw_ph: Variant = data.get("province_history", {})
+	if raw_ph is Dictionary:
+		var ph_dict: Dictionary = raw_ph as Dictionary
+		for pk_v: Variant in ph_dict.keys():
+			if ph_dict[pk_v] is Array:
+				var p_arr: Array = []
+				for h_v: Variant in (ph_dict[pk_v] as Array):
+					if h_v is Dictionary:
+						var h_rec: Dictionary = (h_v as Dictionary).duplicate(true)
+						if h_rec.has("turn"):
+							h_rec["turn"] = int(h_rec["turn"])
+						p_arr.append(h_rec)
+				world.province_history[String(pk_v)] = p_arr
+
 	world._tech_def_cache.clear()
 	return world

@@ -205,6 +205,9 @@ void fragment() {
 			if ((sl != cid) || (sr != cid) || (su != cid) || (sd != cid) || diff_1px) {
 				col = mix(col, vec3(1.0, 0.89, 0.56), 0.72 + 0.24 * pulse);
 			}
+		} else if (is_highlighted && diff_1px) {
+			float tp = 0.55 + 0.45 * sin(time * 5.2);
+			col = mix(col, vec3(1.0, 0.84, 0.42), 0.50 + 0.32 * tp);
 		}
 	}
 

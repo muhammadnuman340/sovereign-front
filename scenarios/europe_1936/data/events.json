@@ -1,307 +1,449 @@
 {
-	"events": [
-		{
-			"choices": [
-				{
-					"effects": {
-						"relations_delta": -10,
-						"spawn_regiment": "infantry",
-						"treasury": -70
-					},
-					"flavor": "Display resolve at the cost of strained nerves.",
-					"label": "Mobilize Frontier Corps"
-				},
-				{
-					"effects": {
-						"relations_delta": 10,
-						"stability": 0.05
-					},
-					"flavor": "Steady European nerves and save reserves.",
-					"label": "Issue Diplomatic Demarche"
-				}
-			],
-			"description": "Columns march across the Rhine bridges while capitals across Europe debate whether to mobilize or hold the line diplomatically.",
-			"id": "rhineland_crisis",
-			"title": "Rhineland Remilitarization",
-			"triggers": {
-				"min_turn": 2,
-				"once_per_campaign": true,
-				"random_chance": 0.6
-			}
-		},
-		{
-			"choices": [
-				{
-					"effects": {
-						"research_progress": 12,
-						"spawn_regiment": "armor",
-						"treasury": -100
-					},
-					"flavor": "Deploy fresh tanks near the capital.",
-					"label": "Commission Armored Division"
-				},
-				{
-					"effects": {
-						"research_progress": 26,
-						"stability": 0.02,
-						"treasury": -45
-					},
-					"flavor": "Accelerate modernization programs.",
-					"label": "Fund Industrial Research"
-				}
-			],
-			"description": "Parliament debates expanding heavy steel foundries and armored tank factories to match continental rivals.",
-			"id": "rearmament_bill",
-			"title": "Emergency Rearmament Bill",
-			"triggers": {
-				"min_provinces": 5,
-				"min_turn": 2,
-				"once_per_campaign": true,
-				"random_chance": 0.55
-			}
-		},
-		{
-			"choices": [
-				{
-					"effects": {
-						"relations_delta": 8,
-						"stability": 0.04,
-						"treasury": -65
-					},
-					"flavor": "Protect supply lines and stabilize markets.",
-					"label": "Escort Merchant Shipping"
-				},
-				{
-					"effects": {
-						"relations_delta": -12,
-						"treasury": 120
-					},
-					"flavor": "Boost treasury revenues despite foreign protests.",
-					"label": "Seize Contraband Cargoes"
-				}
-			],
-			"description": "Rival submarines and cruisers shadow vital merchant convoys passing between Gibraltar, Malta, and Alexandria.",
-			"id": "mediterranean_convoy",
-			"title": "Mediterranean Convoy Strain",
-			"triggers": {
-				"min_turn": 3,
-				"once_per_campaign": true,
-				"random_chance": 0.5
-			}
-		},
-		{
-			"choices": [
-				{
-					"effects": {
-						"spawn_regiment": "artillery",
-						"treasury": -85,
-						"war_exhaustion": -0.02
-					},
-					"flavor": "Anchor the line with siege guns.",
-					"label": "Deploy Heavy Artillery Battery"
-				},
-				{
-					"effects": {
-						"research_progress": 20,
-						"stability": 0.04,
-						"treasury": -40
-					},
-					"flavor": "Convert plans into lasting doctrine.",
-					"label": "Train Defensive Engineers"
-				}
-			],
-			"description": "Engineers submit blueprints for reinforced concrete bunkers and railway gun sidings across high mountain passes.",
-			"id": "alpine_defense_line",
-			"title": "Alpine Fortification Vote",
-			"triggers": {
-				"at_war": true,
-				"min_turn": 3,
-				"once_per_campaign": true,
-				"random_chance": 0.55
-			}
-		},
-		{
-			"choices": [
-				{
-					"effects": {
-						"relations_delta": 14,
-						"stability": 0.03,
-						"treasury": 65
-					},
-					"flavor": "Lower tension and free funds for research.",
-					"label": "Sign Tonnage Treaty"
-				},
-				{
-					"effects": {
-						"research_progress": 24,
-						"treasury": -60
-					},
-					"flavor": "Prepare for maritime supremacy.",
-					"label": "Expand Dockyard Funding"
-				}
-			],
-			"description": "Admirals gather to debate tonnage limits, drydock budgets, and dreadnought refits.",
-			"id": "london_naval_conference",
-			"title": "Continental Naval Talks",
-			"triggers": {
-				"at_war": false,
-				"min_turn": 2,
-				"once_per_campaign": true,
-				"random_chance": 0.55
-			}
-		},
-		{
-			"choices": [
-				{
-					"effects": {
-						"stability": -0.02,
-						"treasury": 155
-					},
-					"flavor": "Bolster the state treasury immediately.",
-					"label": "Collect Corporate Tax"
-				},
-				{
-					"effects": {
-						"manpower": 2500,
-						"stability": 0.07,
-						"treasury": 50
-					},
-					"flavor": "Ease domestic unrest and raise morale.",
-					"label": "Invest in Public Welfare"
-				}
-			],
-			"description": "Blast furnaces operate at peak capacity across the northern industrial belt, yielding a notable fiscal surplus.",
-			"id": "ruhr_steel_surplus",
-			"title": "Record Industrial Output",
-			"triggers": {
-				"min_provinces": 6,
-				"min_turn": 4,
-				"once_per_campaign": true,
-				"random_chance": 0.5
-			}
-		},
-		{
-			"choices": [
-				{
-					"effects": {
-						"manpower": -1000,
-						"relations_delta": -14,
-						"stability": 0.04
-					},
-					"flavor": "Show iron resolve along the frontier.",
-					"label": "Reinforce the Sector"
-				},
-				{
-					"effects": {
-						"relations_delta": 12,
-						"treasury": -35,
-						"war_exhaustion": -0.02
-					},
-					"flavor": "Cool tempers and preserve trade.",
-					"label": "Open Border Arbitration"
-				}
-			],
-			"description": "Skirmishes between armored cars and border guards along a foggy river crossing threaten a broader crisis.",
-			"id": "eastern_border_incident",
-			"title": "Eastern Frontier Clash",
-			"triggers": {
-				"min_turn": 3,
-				"once_per_campaign": true,
-				"random_chance": 0.45
-			}
-		},
-		{
-			"choices": [
-				{
-					"effects": {
-						"stability": 0.06,
-						"treasury": -80,
-						"war_exhaustion": -0.06
-					},
-					"flavor": "Restore rail flow and ease exhaustion.",
-					"label": "Negotiate Wage Accords"
-				},
-				{
-					"effects": {
-						"stability": -0.06,
-						"treasury": 40,
-						"war_exhaustion": 0.03
-					},
-					"flavor": "Restart trains swiftly at political cost.",
-					"label": "Enforce Emergency Decree"
-				}
-			],
-			"description": "Workers across major rail junctions halt freight trains demanding higher wages and shorter shifts.",
-			"id": "continental_general_strike",
-			"title": "Railway & Dockyard Strike",
-			"triggers": {
-				"min_turn": 5,
-				"min_war_exhaustion": 0.05,
-				"once_per_campaign": true,
-				"random_chance": 0.5
-			}
-		},
-		{
-			"choices": [
-				{
-					"effects": {
-						"research_progress": 28,
-						"stability": 0.02,
-						"treasury": -55
-					},
-					"flavor": "Boost research output significantly.",
-					"label": "Prioritize Coastal Network"
-				},
-				{
-					"effects": {
-						"research_progress": 10,
-						"treasury": 110
-					},
-					"flavor": "Monetize dual-use electronics.",
-					"label": "Sell Commercial Patents"
-				}
-			],
-			"description": "Signals officers report crisp detection of aircraft formations across open water using coastal radio masts.",
-			"id": "radar_chain_breakthrough",
-			"title": "Early-Warning Radio Trial",
-			"triggers": {
-				"min_turn": 4,
-				"once_per_campaign": true,
-				"random_chance": 0.5
-			}
-		},
-		{
-			"choices": [
-				{
-					"effects": {
-						"stability": 0.05,
-						"treasury": -65,
-						"war_exhaustion": -0.07
-					},
-					"flavor": "Calm the home front and restore morale.",
-					"label": "Endorse Red Cross Relief"
-				},
-				{
-					"effects": {
-						"manpower": 3500,
-						"stability": -0.03,
-						"war_exhaustion": 0.03
-					},
-					"flavor": "Rally recruits for a decisive push.",
-					"label": "Demand Total Victory"
-				}
-			],
-			"description": "Neutral states urge weary belligerents to convene an emergency congress to relieve mounting casualties.",
-			"id": "european_peace_congress",
-			"title": "Appeal for Continental Peace",
-			"triggers": {
-				"at_war": true,
-				"min_turn": 6,
-				"min_war_exhaustion": 0.08,
-				"once_per_campaign": true,
-				"random_chance": 0.55
-			}
-		}
-	],
-	"schema_version": "1.0.0"
+  "events": [
+    {
+      "choices": [
+        {
+          "effects": {
+            "relations_delta": -10,
+            "spawn_regiment": "infantry",
+            "treasury": -70
+          },
+          "flavor": "Display resolve at the cost of strained nerves.",
+          "label": "Mobilize Frontier Corps"
+        },
+        {
+          "effects": {
+            "relations_delta": 10,
+            "stability": 0.05
+          },
+          "flavor": "Steady European nerves and save reserves.",
+          "label": "Issue Diplomatic Demarche"
+        }
+      ],
+      "description": "Columns march across the Rhine bridges while capitals across Europe debate whether to mobilize or hold the line diplomatically.",
+      "id": "rhineland_crisis",
+      "title": "Rhineland Remilitarization",
+      "triggers": {
+        "min_turn": 2,
+        "once_per_campaign": true,
+        "random_chance": 0.6
+      }
+    },
+    {
+      "choices": [
+        {
+          "effects": {
+            "research_progress": 12,
+            "spawn_regiment": "armor",
+            "treasury": -100
+          },
+          "flavor": "Deploy fresh tanks near the capital.",
+          "label": "Commission Armored Division"
+        },
+        {
+          "effects": {
+            "research_progress": 26,
+            "stability": 0.02,
+            "treasury": -45
+          },
+          "flavor": "Accelerate modernization programs.",
+          "label": "Fund Industrial Research"
+        }
+      ],
+      "description": "Parliament debates expanding heavy steel foundries and armored tank factories to match continental rivals.",
+      "id": "rearmament_bill",
+      "title": "Emergency Rearmament Bill",
+      "triggers": {
+        "min_provinces": 5,
+        "min_turn": 2,
+        "once_per_campaign": true,
+        "random_chance": 0.55
+      }
+    },
+    {
+      "choices": [
+        {
+          "effects": {
+            "relations_delta": 8,
+            "stability": 0.04,
+            "treasury": -65
+          },
+          "flavor": "Protect supply lines and stabilize markets.",
+          "label": "Escort Merchant Shipping"
+        },
+        {
+          "effects": {
+            "relations_delta": -12,
+            "treasury": 120
+          },
+          "flavor": "Boost treasury revenues despite foreign protests.",
+          "label": "Seize Contraband Cargoes"
+        }
+      ],
+      "description": "Rival submarines and cruisers shadow vital merchant convoys passing between Gibraltar, Malta, and Alexandria.",
+      "id": "mediterranean_convoy",
+      "title": "Mediterranean Convoy Strain",
+      "triggers": {
+        "min_turn": 3,
+        "once_per_campaign": true,
+        "random_chance": 0.5
+      }
+    },
+    {
+      "choices": [
+        {
+          "effects": {
+            "spawn_regiment": "artillery",
+            "treasury": -85,
+            "war_exhaustion": -0.02
+          },
+          "flavor": "Anchor the line with siege guns.",
+          "label": "Deploy Heavy Artillery Battery"
+        },
+        {
+          "effects": {
+            "research_progress": 20,
+            "stability": 0.04,
+            "treasury": -40
+          },
+          "flavor": "Convert plans into lasting doctrine.",
+          "label": "Train Defensive Engineers"
+        }
+      ],
+      "description": "Engineers submit blueprints for reinforced concrete bunkers and railway gun sidings across high mountain passes.",
+      "id": "alpine_defense_line",
+      "title": "Alpine Fortification Vote",
+      "triggers": {
+        "at_war": true,
+        "min_turn": 3,
+        "once_per_campaign": true,
+        "random_chance": 0.55
+      }
+    },
+    {
+      "choices": [
+        {
+          "effects": {
+            "relations_delta": 14,
+            "stability": 0.03,
+            "treasury": 65
+          },
+          "flavor": "Lower tension and free funds for research.",
+          "label": "Sign Tonnage Treaty"
+        },
+        {
+          "effects": {
+            "research_progress": 24,
+            "treasury": -60
+          },
+          "flavor": "Prepare for maritime supremacy.",
+          "label": "Expand Dockyard Funding"
+        }
+      ],
+      "description": "Admirals gather to debate tonnage limits, drydock budgets, and dreadnought refits.",
+      "id": "london_naval_conference",
+      "title": "Continental Naval Talks",
+      "triggers": {
+        "at_war": false,
+        "min_turn": 2,
+        "once_per_campaign": true,
+        "random_chance": 0.55
+      }
+    },
+    {
+      "choices": [
+        {
+          "effects": {
+            "stability": -0.02,
+            "treasury": 155
+          },
+          "flavor": "Bolster the state treasury immediately.",
+          "label": "Collect Corporate Tax"
+        },
+        {
+          "effects": {
+            "manpower": 2500,
+            "stability": 0.07,
+            "treasury": 50
+          },
+          "flavor": "Ease domestic unrest and raise morale.",
+          "label": "Invest in Public Welfare"
+        }
+      ],
+      "description": "Blast furnaces operate at peak capacity across the northern industrial belt, yielding a notable fiscal surplus.",
+      "id": "ruhr_steel_surplus",
+      "title": "Record Industrial Output",
+      "triggers": {
+        "min_provinces": 6,
+        "min_turn": 4,
+        "once_per_campaign": true,
+        "random_chance": 0.5
+      }
+    },
+    {
+      "choices": [
+        {
+          "effects": {
+            "manpower": -1000,
+            "relations_delta": -14,
+            "stability": 0.04
+          },
+          "flavor": "Show iron resolve along the frontier.",
+          "label": "Reinforce the Sector"
+        },
+        {
+          "effects": {
+            "relations_delta": 12,
+            "treasury": -35,
+            "war_exhaustion": -0.02
+          },
+          "flavor": "Cool tempers and preserve trade.",
+          "label": "Open Border Arbitration"
+        }
+      ],
+      "description": "Skirmishes between armored cars and border guards along a foggy river crossing threaten a broader crisis.",
+      "id": "eastern_border_incident",
+      "title": "Eastern Frontier Clash",
+      "triggers": {
+        "min_turn": 3,
+        "once_per_campaign": true,
+        "random_chance": 0.45
+      }
+    },
+    {
+      "choices": [
+        {
+          "effects": {
+            "stability": 0.06,
+            "treasury": -80,
+            "war_exhaustion": -0.06
+          },
+          "flavor": "Restore rail flow and ease exhaustion.",
+          "label": "Negotiate Wage Accords"
+        },
+        {
+          "effects": {
+            "stability": -0.06,
+            "treasury": 40,
+            "war_exhaustion": 0.03
+          },
+          "flavor": "Restart trains swiftly at political cost.",
+          "label": "Enforce Emergency Decree"
+        }
+      ],
+      "description": "Workers across major rail junctions halt freight trains demanding higher wages and shorter shifts.",
+      "id": "continental_general_strike",
+      "title": "Railway & Dockyard Strike",
+      "triggers": {
+        "min_turn": 5,
+        "min_war_exhaustion": 0.05,
+        "once_per_campaign": true,
+        "random_chance": 0.5
+      }
+    },
+    {
+      "choices": [
+        {
+          "effects": {
+            "research_progress": 28,
+            "stability": 0.02,
+            "treasury": -55
+          },
+          "flavor": "Boost research output significantly.",
+          "label": "Prioritize Coastal Network"
+        },
+        {
+          "effects": {
+            "research_progress": 10,
+            "treasury": 110
+          },
+          "flavor": "Monetize dual-use electronics.",
+          "label": "Sell Commercial Patents"
+        }
+      ],
+      "description": "Signals officers report crisp detection of aircraft formations across open water using coastal radio masts.",
+      "id": "radar_chain_breakthrough",
+      "title": "Early-Warning Radio Trial",
+      "triggers": {
+        "min_turn": 4,
+        "once_per_campaign": true,
+        "random_chance": 0.5
+      }
+    },
+    {
+      "choices": [
+        {
+          "effects": {
+            "stability": 0.05,
+            "treasury": -65,
+            "war_exhaustion": -0.07
+          },
+          "flavor": "Calm the home front and restore morale.",
+          "label": "Endorse Red Cross Relief"
+        },
+        {
+          "effects": {
+            "manpower": 3500,
+            "stability": -0.03,
+            "war_exhaustion": 0.03
+          },
+          "flavor": "Rally recruits for a decisive push.",
+          "label": "Demand Total Victory"
+        }
+      ],
+      "description": "Neutral states urge weary belligerents to convene an emergency congress to relieve mounting casualties.",
+      "id": "european_peace_congress",
+      "title": "Appeal for Continental Peace",
+      "triggers": {
+        "at_war": true,
+        "min_turn": 6,
+        "min_war_exhaustion": 0.08,
+        "once_per_campaign": true,
+        "random_chance": 0.55
+      }
+    },
+    {
+      "id": "maginot_modernization",
+      "title": "Frontier Casemate Upgrades",
+      "description": "Engineers reinforce concrete bunkers and underground rail corridors along the border.",
+      "triggers": {
+        "min_turn": 2,
+        "random_chance": 0.5,
+        "once_per_campaign": true
+      },
+      "choices": [
+        {
+          "label": "Pour Concrete Lines",
+          "flavor": "Lift stability and research.",
+          "effects": {
+            "treasury": -70,
+            "research_progress": 20,
+            "stability": 0.03
+          }
+        },
+        {
+          "label": "Invest in Mobile Guns",
+          "flavor": "Spawn capital artillery.",
+          "effects": {
+            "treasury": -95,
+            "spawn_regiment": "artillery"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rhineland_diplomacy",
+      "title": "Geneva Security Memorandum",
+      "description": "Ambassadors seek fresh guarantees over demilitarized rail junctions and river crossings.",
+      "triggers": {
+        "min_turn": 3,
+        "random_chance": 0.5,
+        "once_per_campaign": true
+      },
+      "choices": [
+        {
+          "label": "Endorse Guarantees",
+          "flavor": "Boost relations and calm.",
+          "effects": {
+            "relations_delta": 14,
+            "stability": 0.04
+          }
+        },
+        {
+          "label": "Reject Foreign Limits",
+          "flavor": "Assert sovereignty and rally reserves.",
+          "effects": {
+            "manpower": 3000,
+            "relations_delta": -14
+          }
+        }
+      ]
+    },
+    {
+      "id": "baltic_iron_contract",
+      "title": "Baltic Ore Shipments",
+      "description": "Smelters bid fiercely for high-grade winter iron ore moving through northern ports.",
+      "triggers": {
+        "min_turn": 4,
+        "random_chance": 0.5,
+        "once_per_campaign": true
+      },
+      "choices": [
+        {
+          "label": "Secure Exclusive Charter",
+          "flavor": "Advance heavy industry.",
+          "effects": {
+            "treasury": -60,
+            "research_progress": 26
+          }
+        },
+        {
+          "label": "Tax Transit Freight",
+          "flavor": "Direct cash windfall.",
+          "effects": {
+            "treasury": 135
+          }
+        }
+      ]
+    },
+    {
+      "id": "radio_propaganda_wave",
+      "title": "Continental Broadcast War",
+      "description": "Shortwave towers trade speeches across borders as citizens tune in every evening.",
+      "triggers": {
+        "min_turn": 5,
+        "min_war_exhaustion": 0.04,
+        "random_chance": 0.55,
+        "once_per_campaign": true
+      },
+      "choices": [
+        {
+          "label": "Broadcast Unity Appeal",
+          "flavor": "Cut war exhaustion sharply.",
+          "effects": {
+            "treasury": -50,
+            "war_exhaustion": -0.07,
+            "stability": 0.05
+          }
+        },
+        {
+          "label": "Fund Recruitment Drive",
+          "flavor": "Bring in fresh volunteers.",
+          "effects": {
+            "manpower": 3600,
+            "war_exhaustion": 0.02
+          }
+        }
+      ]
+    },
+    {
+      "id": "alpine_rail_tunnel",
+      "title": "Alpine Supply Tunnel",
+      "description": "Blasting crews complete a reinforced winter railway linking interior depots to the front.",
+      "triggers": {
+        "min_turn": 6,
+        "random_chance": 0.45,
+        "once_per_campaign": true
+      },
+      "choices": [
+        {
+          "label": "Open Military Track",
+          "flavor": "Steady morale and science.",
+          "effects": {
+            "treasury": -55,
+            "research_progress": 18,
+            "stability": 0.04
+          }
+        },
+        {
+          "label": "Sell Freight Slots",
+          "flavor": "Raise treasury funds.",
+          "effects": {
+            "treasury": 125
+          }
+        }
+      ]
+    }
+  ],
+  "schema_version": "1.0.0"
 }

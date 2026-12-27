@@ -1,379 +1,420 @@
 {
-	"active_occupations": [],
-	"name": "Gunpowder Empires: 1526",
-	"nations": [
-		{
-			"adjective": "Ottoman",
-			"capital_id": 1,
-			"color_hex": "#B8292F",
-			"flag_colors": [
-				"#B8292F",
-				"#8E1B22",
-				"#F3E5AB"
-			],
-			"flag_pattern": "bicolor_star",
-			"id": "ottoman",
-			"ideology": "empire",
-			"manpower": 28000,
-			"name": "Ottoman Empire",
-			"starting_provinces": [
-				1,
-				2,
-				3,
-				4,
-				5,
-				6,
-				7,
-				8,
-				9,
-				10,
-				11,
-				12,
-				13,
-				14,
-				15,
-				16,
-				17
-			],
-			"treasury": 620
-		},
-		{
-			"adjective": "Habsburg",
-			"capital_id": 18,
-			"color_hex": "#D4AF37",
-			"flag_colors": [
-				"#1B1E24",
-				"#D4AF37",
-				"#1B1E24"
-			],
-			"flag_pattern": "tricolor_h",
-			"id": "habsburg",
-			"ideology": "empire",
-			"manpower": 22000,
-			"name": "Habsburg Archduchy",
-			"starting_provinces": [
-				18,
-				19,
-				20,
-				21,
-				22,
-				23,
-				24,
-				25,
-				26,
-				27
-			],
-			"treasury": 540
-		},
-		{
-			"adjective": "Venetian",
-			"capital_id": 28,
-			"color_hex": "#1F8A9C",
-			"flag_colors": [
-				"#9E2A2B",
-				"#1F8A9C",
-				"#E8C563"
-			],
-			"flag_pattern": "canton",
-			"id": "venice",
-			"ideology": "republic",
-			"manpower": 14000,
-			"name": "Republic of Venice",
-			"starting_provinces": [
-				28,
-				29,
-				30,
-				31,
-				32,
-				33,
-				34,
-				35,
-				36
-			],
-			"treasury": 580
-		},
-		{
-			"adjective": "Safavid",
-			"capital_id": 37,
-			"color_hex": "#2E7D4F",
-			"flag_colors": [
-				"#2E7D4F",
-				"#1B4D31",
-				"#E9C46A"
-			],
-			"flag_pattern": "bicolor_star",
-			"id": "safavid",
-			"ideology": "autocracy",
-			"manpower": 20000,
-			"name": "Safavid Persia",
-			"starting_provinces": [
-				37,
-				38,
-				39,
-				40,
-				41,
-				42,
-				43,
-				44,
-				45,
-				46,
-				47,
-				48
-			],
-			"treasury": 480
-		},
-		{
-			"adjective": "Mamluk",
-			"capital_id": 49,
-			"color_hex": "#C78A32",
-			"flag_colors": [
-				"#C78A32",
-				"#F1E3C6",
-				"#8C5A1E"
-			],
-			"flag_pattern": "tricolor_h",
-			"id": "mamluk",
-			"ideology": "autocracy",
-			"manpower": 18000,
-			"name": "Cairo Sultanate",
-			"starting_provinces": [
-				49,
-				50,
-				51,
-				52,
-				53,
-				54,
-				55,
-				56,
-				57,
-				58,
-				59,
-				60
-			],
-			"treasury": 420
-		},
-		{
-			"adjective": "Mughal",
-			"capital_id": 61,
-			"color_hex": "#1B6B53",
-			"flag_colors": [
-				"#1B6B53",
-				"#114636",
-				"#E6B84C"
-			],
-			"flag_pattern": "bicolor_star",
-			"id": "mughal",
-			"ideology": "empire",
-			"manpower": 25000,
-			"name": "Mughal Empire",
-			"starting_provinces": [
-				61,
-				62,
-				63,
-				64,
-				65,
-				66,
-				67,
-				68,
-				69,
-				70,
-				71,
-				72,
-				73
-			],
-			"treasury": 560
-		},
-		{
-			"adjective": "Rajput",
-			"capital_id": 74,
-			"color_hex": "#D9682B",
-			"flag_colors": [
-				"#D9682B",
-				"#F3E5AB",
-				"#8E281C"
-			],
-			"flag_pattern": "saltire",
-			"id": "rajput",
-			"ideology": "coalition",
-			"manpower": 21000,
-			"name": "Rajput Confederacy",
-			"starting_provinces": [
-				74,
-				75,
-				76,
-				77,
-				78,
-				79,
-				80,
-				81
-			],
-			"treasury": 440
-		},
-		{
-			"adjective": "Deccan",
-			"capital_id": 82,
-			"color_hex": "#6E3F8F",
-			"flag_colors": [
-				"#6E3F8F",
-				"#EAE0CC",
-				"#2A1F3D"
-			],
-			"flag_pattern": "tricolor_v",
-			"id": "deccan",
-			"ideology": "coalition",
-			"manpower": 19000,
-			"name": "Deccan Sultanates",
-			"starting_provinces": [
-				82,
-				83,
-				84,
-				85,
-				86,
-				87,
-				88
-			],
-			"treasury": 460
-		},
-		{
-			"adjective": "Vijayanagara",
-			"capital_id": 89,
-			"color_hex": "#B85A3A",
-			"flag_colors": [
-				"#B85A3A",
-				"#E2A83B",
-				"#FFF1CC"
-			],
-			"flag_pattern": "canton",
-			"id": "vijayanagara",
-			"ideology": "empire",
-			"manpower": 22000,
-			"name": "Vijayanagara Empire",
-			"starting_provinces": [
-				89,
-				90,
-				91,
-				92,
-				93,
-				94
-			],
-			"treasury": 520
-		},
-		{
-			"adjective": "Portuguese",
-			"capital_id": 95,
-			"color_hex": "#2B5BA8",
-			"flag_colors": [
-				"#EDE6D6",
-				"#2B5BA8",
-				"#C8A44D"
-			],
-			"flag_pattern": "nordic_cross",
-			"id": "portugal",
-			"ideology": "republic",
-			"manpower": 12000,
-			"name": "Estado da India",
-			"starting_provinces": [
-				95,
-				96,
-				97,
-				98,
-				99,
-				100
-			],
-			"treasury": 500
-		}
-	],
-	"player_nation_id": "ottoman",
-	"scenario_id": "gunpowder_empires_1526",
-	"schema_version": "1.0.0",
-	"start_month": 4,
-	"start_turn": 1,
-	"start_year": 1526,
-	"starting_armies": {
-		"deccan": {
-			"border_regiments": 2,
-			"capital_regiments": 2
-		},
-		"habsburg": {
-			"border_regiments": 2,
-			"capital_regiments": 3
-		},
-		"mamluk": {
-			"border_regiments": 2,
-			"capital_regiments": 2
-		},
-		"mughal": {
-			"border_regiments": 2,
-			"capital_regiments": 3
-		},
-		"ottoman": {
-			"border_regiments": 2,
-			"capital_regiments": 3
-		},
-		"portugal": {
-			"border_regiments": 2,
-			"capital_regiments": 2
-		},
-		"rajput": {
-			"border_regiments": 2,
-			"capital_regiments": 3
-		},
-		"safavid": {
-			"border_regiments": 2,
-			"capital_regiments": 3
-		},
-		"venice": {
-			"border_regiments": 2,
-			"capital_regiments": 2
-		},
-		"vijayanagara": {
-			"border_regiments": 2,
-			"capital_regiments": 3
-		}
-	},
-	"starting_diplomacy": [
-		{
-			"a": "ottoman",
-			"b": "habsburg",
-			"relations": -85,
-			"status": "AT_WAR"
-		},
-		{
-			"a": "mughal",
-			"b": "rajput",
-			"relations": -80,
-			"status": "AT_WAR"
-		},
-		{
-			"a": "mamluk",
-			"b": "portugal",
-			"relations": -75,
-			"status": "AT_WAR"
-		},
-		{
-			"a": "ottoman",
-			"b": "safavid",
-			"relations": -70,
-			"status": "TRUCE",
-			"truce_until_turn": 5
-		},
-		{
-			"a": "ottoman",
-			"b": "mughal",
-			"relations": 50,
-			"status": "NON_AGGRESSION"
-		},
-		{
-			"a": "habsburg",
-			"b": "venice",
-			"relations": 60,
-			"status": "ALLIED"
-		},
-		{
-			"a": "deccan",
-			"b": "vijayanagara",
-			"relations": -65,
-			"status": "NEUTRAL"
-		}
-	]
+  "active_occupations": [],
+  "name": "Gunpowder Empires: 1526",
+  "nations": [
+    {
+      "adjective": "Ottoman",
+      "capital_id": 1,
+      "color_hex": "#B8292F",
+      "flag_colors": [
+        "#B8292F",
+        "#8E1B22",
+        "#F3E5AB"
+      ],
+      "flag_pattern": "bicolor_star",
+      "id": "ottoman",
+      "ideology": "empire",
+      "manpower": 28000,
+      "name": "Ottoman Empire",
+      "starting_provinces": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "treasury": 620,
+      "ruler": "Suleiman the Magnificent",
+      "bio": "Imperial zenith stretching from Hungary and Anatolia to Syria and Egypt."
+    },
+    {
+      "adjective": "Habsburg",
+      "capital_id": 18,
+      "color_hex": "#D4AF37",
+      "flag_colors": [
+        "#1B1E24",
+        "#D4AF37",
+        "#1B1E24"
+      ],
+      "flag_pattern": "tricolor_h",
+      "id": "habsburg",
+      "ideology": "empire",
+      "manpower": 22000,
+      "name": "Habsburg Archduchy",
+      "starting_provinces": [
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "treasury": 540,
+      "ruler": "Archduke Ferdinand",
+      "bio": "Central European bastion defending Vienna and the Danube frontier."
+    },
+    {
+      "adjective": "Venetian",
+      "capital_id": 28,
+      "color_hex": "#1F8A9C",
+      "flag_colors": [
+        "#9E2A2B",
+        "#1F8A9C",
+        "#E8C563"
+      ],
+      "flag_pattern": "canton",
+      "id": "venice",
+      "ideology": "republic",
+      "manpower": 14000,
+      "name": "Republic of Venice",
+      "starting_provinces": [
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      "treasury": 580,
+      "ruler": "Doge Andrea Gritti",
+      "bio": "Maritime republic uniting Adriatic fleets, Crete, and Cyprus trade."
+    },
+    {
+      "adjective": "Safavid",
+      "capital_id": 37,
+      "color_hex": "#2E7D4F",
+      "flag_colors": [
+        "#2E7D4F",
+        "#1B4D31",
+        "#E9C46A"
+      ],
+      "flag_pattern": "bicolor_star",
+      "id": "safavid",
+      "ideology": "autocracy",
+      "manpower": 20000,
+      "name": "Safavid Persia",
+      "starting_provinces": [
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48
+      ],
+      "treasury": 480,
+      "ruler": "Shah Tahmasp I",
+      "bio": "Silk-rich Persian empire balancing Ottoman pressure and eastern horizons."
+    },
+    {
+      "adjective": "Mamluk",
+      "capital_id": 49,
+      "color_hex": "#C78A32",
+      "flag_colors": [
+        "#C78A32",
+        "#F1E3C6",
+        "#8C5A1E"
+      ],
+      "flag_pattern": "tricolor_h",
+      "id": "mamluk",
+      "ideology": "autocracy",
+      "manpower": 18000,
+      "name": "Cairo Sultanate",
+      "starting_provinces": [
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60
+      ],
+      "treasury": 420,
+      "ruler": "Sultan's Divan",
+      "bio": "Ancient seat of Cairo and Alexandria contesting Red Sea spice lanes."
+    },
+    {
+      "adjective": "Mughal",
+      "capital_id": 61,
+      "color_hex": "#1B6B53",
+      "flag_colors": [
+        "#1B6B53",
+        "#114636",
+        "#E6B84C"
+      ],
+      "flag_pattern": "bicolor_star",
+      "id": "mughal",
+      "ideology": "empire",
+      "manpower": 25000,
+      "name": "Mughal Empire",
+      "starting_provinces": [
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73
+      ],
+      "treasury": 560,
+      "ruler": "Emperor Babur",
+      "bio": "Fast-striking gunpowder dynasty carving an empire across Kabul, Lahore, and Delhi."
+    },
+    {
+      "adjective": "Rajput",
+      "capital_id": 74,
+      "color_hex": "#D9682B",
+      "flag_colors": [
+        "#D9682B",
+        "#F3E5AB",
+        "#8E281C"
+      ],
+      "flag_pattern": "saltire",
+      "id": "rajput",
+      "ideology": "coalition",
+      "manpower": 21000,
+      "name": "Rajput Confederacy",
+      "starting_provinces": [
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81
+      ],
+      "treasury": 440,
+      "ruler": "Rana Sanga",
+      "bio": "Proud warrior confederacy defending Chittor and the desert strongholds."
+    },
+    {
+      "adjective": "Deccan",
+      "capital_id": 82,
+      "color_hex": "#6E3F8F",
+      "flag_colors": [
+        "#6E3F8F",
+        "#EAE0CC",
+        "#2A1F3D"
+      ],
+      "flag_pattern": "tricolor_v",
+      "id": "deccan",
+      "ideology": "coalition",
+      "manpower": 19000,
+      "name": "Deccan Sultanates",
+      "starting_provinces": [
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88
+      ],
+      "treasury": 460,
+      "ruler": "Deccan Sultans",
+      "bio": "Wealthy plateau states commanding Golconda, Bijapur, and fierce artillery."
+    },
+    {
+      "adjective": "Vijayanagara",
+      "capital_id": 89,
+      "color_hex": "#B85A3A",
+      "flag_colors": [
+        "#B85A3A",
+        "#E2A83B",
+        "#FFF1CC"
+      ],
+      "flag_pattern": "canton",
+      "id": "vijayanagara",
+      "ideology": "empire",
+      "manpower": 22000,
+      "name": "Vijayanagara Empire",
+      "starting_provinces": [
+        89,
+        90,
+        91,
+        92,
+        93,
+        94
+      ],
+      "treasury": 520,
+      "ruler": "Krishnadevaraya",
+      "bio": "Golden southern empire dominating Hampi, Malabar, and Coromandel ports."
+    },
+    {
+      "adjective": "Portuguese",
+      "capital_id": 95,
+      "color_hex": "#2B5BA8",
+      "flag_colors": [
+        "#EDE6D6",
+        "#2B5BA8",
+        "#C8A44D"
+      ],
+      "flag_pattern": "nordic_cross",
+      "id": "portugal",
+      "ideology": "republic",
+      "manpower": 12000,
+      "name": "Estado da India",
+      "starting_provinces": [
+        95,
+        96,
+        97,
+        98,
+        99,
+        100
+      ],
+      "treasury": 500,
+      "ruler": "Viceroy of Goa",
+      "bio": "Oceanic trading empire fortified across Hormuz, Diu, Goa, and Malacca."
+    }
+  ],
+  "player_nation_id": "ottoman",
+  "scenario_id": "gunpowder_empires_1526",
+  "schema_version": "1.0.0",
+  "start_month": 4,
+  "start_turn": 1,
+  "start_year": 1526,
+  "starting_armies": {
+    "deccan": {
+      "border_regiments": 2,
+      "capital_regiments": 2
+    },
+    "habsburg": {
+      "border_regiments": 2,
+      "capital_regiments": 3
+    },
+    "mamluk": {
+      "border_regiments": 2,
+      "capital_regiments": 2
+    },
+    "mughal": {
+      "border_regiments": 2,
+      "capital_regiments": 3
+    },
+    "ottoman": {
+      "border_regiments": 2,
+      "capital_regiments": 3
+    },
+    "portugal": {
+      "border_regiments": 2,
+      "capital_regiments": 2
+    },
+    "rajput": {
+      "border_regiments": 2,
+      "capital_regiments": 3
+    },
+    "safavid": {
+      "border_regiments": 2,
+      "capital_regiments": 3
+    },
+    "venice": {
+      "border_regiments": 2,
+      "capital_regiments": 2
+    },
+    "vijayanagara": {
+      "border_regiments": 2,
+      "capital_regiments": 3
+    }
+  },
+  "starting_diplomacy": [
+    {
+      "a": "ottoman",
+      "b": "habsburg",
+      "relations": -85,
+      "status": "AT_WAR"
+    },
+    {
+      "a": "mughal",
+      "b": "rajput",
+      "relations": -80,
+      "status": "AT_WAR"
+    },
+    {
+      "a": "mamluk",
+      "b": "portugal",
+      "relations": -75,
+      "status": "AT_WAR"
+    },
+    {
+      "a": "ottoman",
+      "b": "safavid",
+      "relations": -70,
+      "status": "TRUCE",
+      "truce_until_turn": 5
+    },
+    {
+      "a": "ottoman",
+      "b": "mughal",
+      "relations": 50,
+      "status": "NON_AGGRESSION"
+    },
+    {
+      "a": "habsburg",
+      "b": "venice",
+      "relations": 60,
+      "status": "ALLIED"
+    },
+    {
+      "a": "deccan",
+      "b": "vijayanagara",
+      "relations": -65,
+      "status": "NEUTRAL"
+    }
+  ],
+  "era_summary": "April 1526: Cannon, matchlocks, and grand imperial courts dominate the crossroads from Vienna and Constantinople to Delhi and Goa.",
+  "historical_wars": [
+    {
+      "name": "Ottoman-Habsburg War",
+      "dates": "1526\u20131533",
+      "sides": "Ottoman Empire vs Habsburg Archduchy",
+      "summary": "Suleiman's armies march up the Danube toward Mohacs, Buda, and Vienna."
+    },
+    {
+      "name": "Mughal Conquest of Hindustan",
+      "dates": "1526\u20131527",
+      "sides": "Mughal Empire vs Rajput Confederacy",
+      "summary": "Babur's wagon-fort artillery and tulughma cavalry clash with Rajput valor at Panipat and Khanwa."
+    },
+    {
+      "name": "Red Sea & Indian Ocean War",
+      "dates": "1509\u20131538",
+      "sides": "Cairo Sultanate vs Estado da India",
+      "summary": "War galleys and fortified spice ports struggle over Hormuz, Diu, and Goa."
+    }
+  ]
 }

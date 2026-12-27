@@ -125,7 +125,7 @@ func _check_common_real_map(slug: String, exp_year: int, exp_month: int, exp_dat
 		var dec: int = int(round(c.r * 255.0)) + int(round(c.g * 255.0)) * 256
 		_assert_true(dec == p_id, "[%s] Centroid mismatch #%d %s -> %d" % [slug, p_id, p.name, dec])
 
-	_assert_true(w.event_defs.size() == 10, "[%s] Expected 10 events, got %d" % [slug, w.event_defs.size()])
+	_assert_true(w.event_defs.size() == 15, "[%s] Expected 15 events, got %d" % [slug, w.event_defs.size()])
 	return {"world": w, "by_name": by_name}
 
 

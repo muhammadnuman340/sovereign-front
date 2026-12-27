@@ -302,6 +302,12 @@ static func load_world_state(
 	world.year = int(scen_doc.get("start_year", 1936))
 	world.month = clampi(int(scen_doc.get("start_month", 1)), 1, 12)
 	world.player_nation_id = String(scen_doc.get("player_nation_id", "valoria"))
+	world.era_summary = String(scen_doc.get("era_summary", scen_doc.get("description", "")))
+	var raw_hw: Variant = scen_doc.get("historical_wars", [])
+	if raw_hw is Array:
+		for hw_v: Variant in (raw_hw as Array):
+			if hw_v is Dictionary:
+				world.historical_wars.append((hw_v as Dictionary).duplicate(true))
 
 	if FileAccess.file_exists(units_path):
 		var units_doc: Dictionary = load_json_dict(units_path)

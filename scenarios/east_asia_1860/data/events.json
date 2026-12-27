@@ -1,303 +1,447 @@
 {
-	"events": [
-		{
-			"choices": [
-				{
-					"effects": {
-						"research_progress": 26,
-						"stability": -0.02,
-						"treasury": -75
-					},
-					"flavor": "Accelerate military modernization.",
-					"label": "Import Modern Rifles & Tactics"
-				},
-				{
-					"effects": {
-						"manpower": 2500,
-						"stability": 0.06
-					},
-					"flavor": "Preserve stability and steady manpower.",
-					"label": "Strengthen Clan Discipline"
-				}
-			],
-			"description": "Court scholars urge adopting Western rifles, steam engines, and coastal forts while traditionalists defend the old order.",
-			"id": "bakumatsu_reform",
-			"title": "Bakumatsu Modernization Debate",
-			"triggers": {
-				"min_turn": 2,
-				"once_per_campaign": true,
-				"random_chance": 0.6
-			}
-		},
-		{
-			"choices": [
-				{
-					"effects": {
-						"spawn_regiment": "artillery",
-						"treasury": -85,
-						"war_exhaustion": -0.01
-					},
-					"flavor": "Add artillery support at the capital.",
-					"label": "Deploy Field Cannon Battery"
-				},
-				{
-					"effects": {
-						"research_progress": 22,
-						"treasury": -40
-					},
-					"flavor": "Advance steam technology across ports.",
-					"label": "Study Naval Engineering"
-				}
-			],
-			"description": "River gunboats carrying heavy field cannon offer decisive leverage along flooded Delta canals.",
-			"id": "yangtze_armada",
-			"title": "Steamers on the Yangtze",
-			"triggers": {
-				"at_war": true,
-				"min_turn": 2,
-				"once_per_campaign": true,
-				"random_chance": 0.55
-			}
-		},
-		{
-			"choices": [
-				{
-					"effects": {
-						"relations_delta": -8,
-						"treasury": 160
-					},
-					"flavor": "Direct windfall silver into the treasury.",
-					"label": "Collect Maritime Tariffs"
-				},
-				{
-					"effects": {
-						"relations_delta": 12,
-						"research_progress": 12,
-						"treasury": 65
-					},
-					"flavor": "Boost goodwill and scholarly exchanges.",
-					"label": "Open Merchant Charters"
-				}
-			],
-			"description": "Tea, silk, and porcelain shipments pack harbor warehouses awaiting export across the monsoon routes.",
-			"id": "treaty_port_tariff",
-			"title": "Treaty Port Customs Surge",
-			"triggers": {
-				"min_turn": 2,
-				"once_per_campaign": true,
-				"random_chance": 0.55
-			}
-		},
-		{
-			"choices": [
-				{
-					"effects": {
-						"spawn_regiment": "infantry",
-						"stability": -0.02,
-						"treasury": -90
-					},
-					"flavor": "Reinforce the capital immediately.",
-					"label": "Enlist the Rifle Banners"
-				},
-				{
-					"effects": {
-						"research_progress": 20,
-						"stability": 0.03,
-						"treasury": -45
-					},
-					"flavor": "Improve long-term combat doctrine.",
-					"label": "Adopt Their Drill Manuals"
-				}
-			],
-			"description": "Drilled rifle battalions trained by foreign officers offer to join our campaign along the front.",
-			"id": "ever_victorious_volunteers",
-			"title": "Ever-Victorious Volunteers",
-			"triggers": {
-				"at_war": true,
-				"min_turn": 3,
-				"once_per_campaign": true,
-				"random_chance": 0.55
-			}
-		},
-		{
-			"choices": [
-				{
-					"effects": {
-						"stability": 0.05,
-						"treasury": -70
-					},
-					"flavor": "Calm merchants and preserve morale.",
-					"label": "Rebuild Granaries & Quays"
-				},
-				{
-					"effects": {
-						"manpower": -800,
-						"stability": -0.04,
-						"treasury": 80
-					},
-					"flavor": "Offset costs at mild popular unrest.",
-					"label": "Divert Emergency Rice Tax"
-				}
-			],
-			"description": "A violent late-summer typhoon scatters grain junks and damages timber quays along the southern coast.",
-			"id": "spice_route_typhoon",
-			"title": "South China Sea Typhoon",
-			"triggers": {
-				"min_turn": 3,
-				"once_per_campaign": true,
-				"random_chance": 0.45
-			}
-		},
-		{
-			"choices": [
-				{
-					"effects": {
-						"spawn_regiment": "armor",
-						"treasury": -95
-					},
-					"flavor": "Deploy swift flankers at the capital.",
-					"label": "Hire Lancer Cavalry"
-				},
-				{
-					"effects": {
-						"relations_delta": 10,
-						"stability": 0.03
-					},
-					"flavor": "Steady foreign relations cheaply.",
-					"label": "Negotiate Safe Borders"
-				}
-			],
-			"description": "Frontier horsemen ride south through mountain passes offering elite cavalry service for silver stipends.",
-			"id": "steppe_cavalry_envoy",
-			"title": "Northern Lancer Retainers",
-			"triggers": {
-				"at_war": true,
-				"min_turn": 3,
-				"once_per_campaign": true,
-				"random_chance": 0.5
-			}
-		},
-		{
-			"choices": [
-				{
-					"effects": {
-						"stability": 0.02,
-						"treasury": 145
-					},
-					"flavor": "Fill state coffers immediately.",
-					"label": "Tax the Export Guilds"
-				},
-				{
-					"effects": {
-						"research_progress": 25,
-						"stability": 0.04,
-						"treasury": 45
-					},
-					"flavor": "Accelerate technical self-reliance.",
-					"label": "Endow Imperial Academies"
-				}
-			],
-			"description": "Favorable rains yield a bumper harvest across hillside estates, swelling domestic revenues.",
-			"id": "silk_looms_boom",
-			"title": "Regional Silk & Tea Boom",
-			"triggers": {
-				"at_war": false,
-				"min_turn": 2,
-				"once_per_campaign": true,
-				"random_chance": 0.55
-			}
-		},
-		{
-			"choices": [
-				{
-					"effects": {
-						"relations_delta": 10,
-						"research_progress": 18,
-						"treasury": 60
-					},
-					"flavor": "Buy time for rapid modernization.",
-					"label": "Sign Pragmatic Trade Accord"
-				},
-				{
-					"effects": {
-						"relations_delta": -14,
-						"stability": 0.06
-					},
-					"flavor": "Rally domestic loyalty at diplomatic cost.",
-					"label": "Close the Harbor"
-				}
-			],
-			"description": "Steam-powered foreign squadrons anchor off our outer bay demanding coaling stations and diplomatic access.",
-			"id": "kurofune_warning",
-			"title": "Black Ships on the Horizon",
-			"triggers": {
-				"min_turn": 4,
-				"once_per_campaign": true,
-				"random_chance": 0.5
-			}
-		},
-		{
-			"choices": [
-				{
-					"effects": {
-						"stability": 0.05,
-						"treasury": -75,
-						"war_exhaustion": -0.07
-					},
-					"flavor": "Ease war exhaustion and protect stability.",
-					"label": "Release Relief Grain"
-				},
-				{
-					"effects": {
-						"manpower": -1200,
-						"treasury": 75,
-						"war_exhaustion": 0.03
-					},
-					"flavor": "Keep the offensive moving at heavy strain.",
-					"label": "Levy Forced Labor"
-				}
-			],
-			"description": "Swollen rivers wash out bridge approaches, stranding ammunition carts and exhausting garrison troops.",
-			"id": "monsoon_supply_strain",
-			"title": "Monsoon Floods on Supply Roads",
-			"triggers": {
-				"min_turn": 5,
-				"min_war_exhaustion": 0.06,
-				"once_per_campaign": true,
-				"random_chance": 0.55
-			}
-		},
-		{
-			"choices": [
-				{
-					"effects": {
-						"research_progress": 10,
-						"spawn_regiment": "artillery",
-						"treasury": -80
-					},
-					"flavor": "Equip a battery at the capital.",
-					"label": "Cast Reserve Field Guns"
-				},
-				{
-					"effects": {
-						"research_progress": 26,
-						"stability": 0.03,
-						"treasury": -40
-					},
-					"flavor": "Push research progress ahead.",
-					"label": "Expand Metallurgy Schools"
-				}
-			],
-			"description": "New brick foundries begin casting bronze and iron cannon barrels without relying on distant imports.",
-			"id": "imperial_foundry_opening",
-			"title": "Coastal Arsenal Commissioned",
-			"triggers": {
-				"min_provinces": 6,
-				"min_turn": 4,
-				"once_per_campaign": true,
-				"random_chance": 0.5
-			}
-		}
-	],
-	"schema_version": "1.0.0"
+  "events": [
+    {
+      "choices": [
+        {
+          "effects": {
+            "research_progress": 26,
+            "stability": -0.02,
+            "treasury": -75
+          },
+          "flavor": "Accelerate military modernization.",
+          "label": "Import Modern Rifles & Tactics"
+        },
+        {
+          "effects": {
+            "manpower": 2500,
+            "stability": 0.06
+          },
+          "flavor": "Preserve stability and steady manpower.",
+          "label": "Strengthen Clan Discipline"
+        }
+      ],
+      "description": "Court scholars urge adopting Western rifles, steam engines, and coastal forts while traditionalists defend the old order.",
+      "id": "bakumatsu_reform",
+      "title": "Bakumatsu Modernization Debate",
+      "triggers": {
+        "min_turn": 2,
+        "once_per_campaign": true,
+        "random_chance": 0.6
+      }
+    },
+    {
+      "choices": [
+        {
+          "effects": {
+            "spawn_regiment": "artillery",
+            "treasury": -85,
+            "war_exhaustion": -0.01
+          },
+          "flavor": "Add artillery support at the capital.",
+          "label": "Deploy Field Cannon Battery"
+        },
+        {
+          "effects": {
+            "research_progress": 22,
+            "treasury": -40
+          },
+          "flavor": "Advance steam technology across ports.",
+          "label": "Study Naval Engineering"
+        }
+      ],
+      "description": "River gunboats carrying heavy field cannon offer decisive leverage along flooded Delta canals.",
+      "id": "yangtze_armada",
+      "title": "Steamers on the Yangtze",
+      "triggers": {
+        "at_war": true,
+        "min_turn": 2,
+        "once_per_campaign": true,
+        "random_chance": 0.55
+      }
+    },
+    {
+      "choices": [
+        {
+          "effects": {
+            "relations_delta": -8,
+            "treasury": 160
+          },
+          "flavor": "Direct windfall silver into the treasury.",
+          "label": "Collect Maritime Tariffs"
+        },
+        {
+          "effects": {
+            "relations_delta": 12,
+            "research_progress": 12,
+            "treasury": 65
+          },
+          "flavor": "Boost goodwill and scholarly exchanges.",
+          "label": "Open Merchant Charters"
+        }
+      ],
+      "description": "Tea, silk, and porcelain shipments pack harbor warehouses awaiting export across the monsoon routes.",
+      "id": "treaty_port_tariff",
+      "title": "Treaty Port Customs Surge",
+      "triggers": {
+        "min_turn": 2,
+        "once_per_campaign": true,
+        "random_chance": 0.55
+      }
+    },
+    {
+      "choices": [
+        {
+          "effects": {
+            "spawn_regiment": "infantry",
+            "stability": -0.02,
+            "treasury": -90
+          },
+          "flavor": "Reinforce the capital immediately.",
+          "label": "Enlist the Rifle Banners"
+        },
+        {
+          "effects": {
+            "research_progress": 20,
+            "stability": 0.03,
+            "treasury": -45
+          },
+          "flavor": "Improve long-term combat doctrine.",
+          "label": "Adopt Their Drill Manuals"
+        }
+      ],
+      "description": "Drilled rifle battalions trained by foreign officers offer to join our campaign along the front.",
+      "id": "ever_victorious_volunteers",
+      "title": "Ever-Victorious Volunteers",
+      "triggers": {
+        "at_war": true,
+        "min_turn": 3,
+        "once_per_campaign": true,
+        "random_chance": 0.55
+      }
+    },
+    {
+      "choices": [
+        {
+          "effects": {
+            "stability": 0.05,
+            "treasury": -70
+          },
+          "flavor": "Calm merchants and preserve morale.",
+          "label": "Rebuild Granaries & Quays"
+        },
+        {
+          "effects": {
+            "manpower": -800,
+            "stability": -0.04,
+            "treasury": 80
+          },
+          "flavor": "Offset costs at mild popular unrest.",
+          "label": "Divert Emergency Rice Tax"
+        }
+      ],
+      "description": "A violent late-summer typhoon scatters grain junks and damages timber quays along the southern coast.",
+      "id": "spice_route_typhoon",
+      "title": "South China Sea Typhoon",
+      "triggers": {
+        "min_turn": 3,
+        "once_per_campaign": true,
+        "random_chance": 0.45
+      }
+    },
+    {
+      "choices": [
+        {
+          "effects": {
+            "spawn_regiment": "armor",
+            "treasury": -95
+          },
+          "flavor": "Deploy swift flankers at the capital.",
+          "label": "Hire Lancer Cavalry"
+        },
+        {
+          "effects": {
+            "relations_delta": 10,
+            "stability": 0.03
+          },
+          "flavor": "Steady foreign relations cheaply.",
+          "label": "Negotiate Safe Borders"
+        }
+      ],
+      "description": "Frontier horsemen ride south through mountain passes offering elite cavalry service for silver stipends.",
+      "id": "steppe_cavalry_envoy",
+      "title": "Northern Lancer Retainers",
+      "triggers": {
+        "at_war": true,
+        "min_turn": 3,
+        "once_per_campaign": true,
+        "random_chance": 0.5
+      }
+    },
+    {
+      "choices": [
+        {
+          "effects": {
+            "stability": 0.02,
+            "treasury": 145
+          },
+          "flavor": "Fill state coffers immediately.",
+          "label": "Tax the Export Guilds"
+        },
+        {
+          "effects": {
+            "research_progress": 25,
+            "stability": 0.04,
+            "treasury": 45
+          },
+          "flavor": "Accelerate technical self-reliance.",
+          "label": "Endow Imperial Academies"
+        }
+      ],
+      "description": "Favorable rains yield a bumper harvest across hillside estates, swelling domestic revenues.",
+      "id": "silk_looms_boom",
+      "title": "Regional Silk & Tea Boom",
+      "triggers": {
+        "at_war": false,
+        "min_turn": 2,
+        "once_per_campaign": true,
+        "random_chance": 0.55
+      }
+    },
+    {
+      "choices": [
+        {
+          "effects": {
+            "relations_delta": 10,
+            "research_progress": 18,
+            "treasury": 60
+          },
+          "flavor": "Buy time for rapid modernization.",
+          "label": "Sign Pragmatic Trade Accord"
+        },
+        {
+          "effects": {
+            "relations_delta": -14,
+            "stability": 0.06
+          },
+          "flavor": "Rally domestic loyalty at diplomatic cost.",
+          "label": "Close the Harbor"
+        }
+      ],
+      "description": "Steam-powered foreign squadrons anchor off our outer bay demanding coaling stations and diplomatic access.",
+      "id": "kurofune_warning",
+      "title": "Black Ships on the Horizon",
+      "triggers": {
+        "min_turn": 4,
+        "once_per_campaign": true,
+        "random_chance": 0.5
+      }
+    },
+    {
+      "choices": [
+        {
+          "effects": {
+            "stability": 0.05,
+            "treasury": -75,
+            "war_exhaustion": -0.07
+          },
+          "flavor": "Ease war exhaustion and protect stability.",
+          "label": "Release Relief Grain"
+        },
+        {
+          "effects": {
+            "manpower": -1200,
+            "treasury": 75,
+            "war_exhaustion": 0.03
+          },
+          "flavor": "Keep the offensive moving at heavy strain.",
+          "label": "Levy Forced Labor"
+        }
+      ],
+      "description": "Swollen rivers wash out bridge approaches, stranding ammunition carts and exhausting garrison troops.",
+      "id": "monsoon_supply_strain",
+      "title": "Monsoon Floods on Supply Roads",
+      "triggers": {
+        "min_turn": 5,
+        "min_war_exhaustion": 0.06,
+        "once_per_campaign": true,
+        "random_chance": 0.55
+      }
+    },
+    {
+      "choices": [
+        {
+          "effects": {
+            "research_progress": 10,
+            "spawn_regiment": "artillery",
+            "treasury": -80
+          },
+          "flavor": "Equip a battery at the capital.",
+          "label": "Cast Reserve Field Guns"
+        },
+        {
+          "effects": {
+            "research_progress": 26,
+            "stability": 0.03,
+            "treasury": -40
+          },
+          "flavor": "Push research progress ahead.",
+          "label": "Expand Metallurgy Schools"
+        }
+      ],
+      "description": "New brick foundries begin casting bronze and iron cannon barrels without relying on distant imports.",
+      "id": "imperial_foundry_opening",
+      "title": "Coastal Arsenal Commissioned",
+      "triggers": {
+        "min_provinces": 6,
+        "min_turn": 4,
+        "once_per_campaign": true,
+        "random_chance": 0.5
+      }
+    },
+    {
+      "id": "modern_arsenal_foundry",
+      "title": "Steam Rifle Arsenal",
+      "description": "Foreign machinists offer lathes and rifling presses to equip bannermen with modern arms.",
+      "triggers": {
+        "min_turn": 2,
+        "random_chance": 0.5,
+        "once_per_campaign": true
+      },
+      "choices": [
+        {
+          "label": "Construct Arsenal",
+          "flavor": "Jumpstart military research.",
+          "effects": {
+            "treasury": -75,
+            "research_progress": 28
+          }
+        },
+        {
+          "label": "Buy Imported Rifles",
+          "flavor": "Immediate capital infantry.",
+          "effects": {
+            "treasury": -65,
+            "spawn_regiment": "infantry"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tea_silk_caravan",
+      "title": "Tea & Porcelain Fleet",
+      "description": "Fast clippers clear coastal customs carrying prized tea chests and silk bales.",
+      "triggers": {
+        "min_turn": 3,
+        "random_chance": 0.55,
+        "once_per_campaign": true
+      },
+      "choices": [
+        {
+          "label": "Collect Port Tariffs",
+          "flavor": "Major silver windfall.",
+          "effects": {
+            "treasury": 155
+          }
+        },
+        {
+          "label": "Protect Merchant Guilds",
+          "flavor": "Lift stability and goodwill.",
+          "effects": {
+            "treasury": 60,
+            "stability": 0.05,
+            "relations_delta": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "coastal_battery_reform",
+      "title": "Harbor Chain & Batteries",
+      "description": "Commanders fortify narrow river mouths with masonry redoubts and heavy iron cannon.",
+      "triggers": {
+        "min_turn": 4,
+        "at_war": true,
+        "random_chance": 0.5,
+        "once_per_campaign": true
+      },
+      "choices": [
+        {
+          "label": "Mount Siege Guns",
+          "flavor": "Deploy artillery at the capital.",
+          "effects": {
+            "treasury": -90,
+            "spawn_regiment": "artillery"
+          }
+        },
+        {
+          "label": "Train Gunner Schools",
+          "flavor": "Boost science steadily.",
+          "effects": {
+            "treasury": -40,
+            "research_progress": 22
+          }
+        }
+      ]
+    },
+    {
+      "id": "diplomatic_embassy_ship",
+      "title": "Oceanic Embassy Mission",
+      "description": "Envoys board a steam frigate to negotiate treaties and study foreign shipyards.",
+      "triggers": {
+        "min_turn": 5,
+        "random_chance": 0.45,
+        "once_per_campaign": true
+      },
+      "choices": [
+        {
+          "label": "Dispatch Scholars",
+          "flavor": "Boost research and relations.",
+          "effects": {
+            "treasury": -55,
+            "research_progress": 24,
+            "relations_delta": 12
+          }
+        },
+        {
+          "label": "Keep Court Focused",
+          "flavor": "Conserve funds and boost reserves.",
+          "effects": {
+            "manpower": 2500,
+            "stability": 0.03
+          }
+        }
+      ]
+    },
+    {
+      "id": "monsoon_rice_relief",
+      "title": "Monsoon Granary Relief",
+      "description": "Timely grain shipments stabilize river prefectures strained by war and flood.",
+      "triggers": {
+        "min_turn": 6,
+        "min_war_exhaustion": 0.05,
+        "random_chance": 0.55,
+        "once_per_campaign": true
+      },
+      "choices": [
+        {
+          "label": "Open Imperial Granaries",
+          "flavor": "Cut war exhaustion significantly.",
+          "effects": {
+            "treasury": -60,
+            "war_exhaustion": -0.07,
+            "stability": 0.06
+          }
+        },
+        {
+          "label": "Enforce Requisitions",
+          "flavor": "Fill coffers at morale cost.",
+          "effects": {
+            "treasury": 95,
+            "stability": -0.04
+          }
+        }
+      ]
+    }
+  ],
+  "schema_version": "1.0.0"
 }

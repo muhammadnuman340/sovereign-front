@@ -9,6 +9,7 @@ var active_mods: PackedStringArray = PackedStringArray()
 var player_nation_id: String = "valoria"
 var ai_difficulty: String = "balanced"
 var fog_of_war_enabled: bool = true
+var observer_mode: bool = false
 var pending_loaded_world: WorldState = null
 var pending_warnings: Array[String] = []
 
@@ -32,7 +33,8 @@ func configure_new_campaign(
 	p_nation_id: String,
 	p_difficulty: String,
 	p_fog_enabled: bool,
-	p_warnings: Array[String] = []
+	p_warnings: Array[String] = [],
+	p_observer_mode: bool = false
 ) -> void:
 	launch_mode = "new"
 	scenario_id = p_scenario_id
@@ -40,6 +42,7 @@ func configure_new_campaign(
 	player_nation_id = p_nation_id
 	ai_difficulty = p_difficulty
 	fog_of_war_enabled = p_fog_enabled
+	observer_mode = p_observer_mode
 	pending_loaded_world = null
 	pending_warnings = p_warnings.duplicate()
 
@@ -54,6 +57,7 @@ func configure_loaded_campaign(world: WorldState, p_active_mods: PackedStringArr
 		player_nation_id = world.player_nation_id
 		ai_difficulty = world.ai_difficulty
 		fog_of_war_enabled = world.fog_of_war_enabled
+		observer_mode = (world.player_nation_id == "")
 
 
 func consume_loaded_world() -> WorldState:

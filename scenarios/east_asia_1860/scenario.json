@@ -1,379 +1,420 @@
 {
-	"active_occupations": [],
-	"name": "Dragon & Chrysanthemum: 1860",
-	"nations": [
-		{
-			"adjective": "Japanese",
-			"capital_id": 1,
-			"color_hex": "#C83E4D",
-			"flag_colors": [
-				"#F2EDE4",
-				"#C83E4D",
-				"#C83E4D"
-			],
-			"flag_pattern": "bicolor_star",
-			"id": "japan",
-			"ideology": "autocracy",
-			"manpower": 56000,
-			"name": "Tokugawa Shogunate",
-			"starting_provinces": [
-				1,
-				2,
-				3,
-				4,
-				5,
-				6,
-				7,
-				8,
-				9,
-				10
-			],
-			"treasury": 520
-		},
-		{
-			"adjective": "Qing",
-			"capital_id": 11,
-			"color_hex": "#D4A528",
-			"flag_colors": [
-				"#D4A528",
-				"#B38518",
-				"#2B4A8A"
-			],
-			"flag_pattern": "bicolor_star",
-			"id": "qing",
-			"ideology": "empire",
-			"manpower": 90000,
-			"name": "Qing Empire",
-			"starting_provinces": [
-				11,
-				12,
-				13,
-				14,
-				15,
-				16,
-				17,
-				18,
-				19,
-				20,
-				21,
-				22,
-				23,
-				24,
-				25,
-				26,
-				27,
-				28
-			],
-			"treasury": 620
-		},
-		{
-			"adjective": "Taiping",
-			"capital_id": 29,
-			"color_hex": "#3B8C6E",
-			"flag_colors": [
-				"#D4A528",
-				"#3B8C6E",
-				"#A62E2E"
-			],
-			"flag_pattern": "tricolor_h",
-			"id": "taiping",
-			"ideology": "coalition",
-			"manpower": 72000,
-			"name": "Taiping Kingdom",
-			"starting_provinces": [
-				29,
-				30,
-				31,
-				32,
-				33,
-				34,
-				35,
-				36,
-				37,
-				38
-			],
-			"treasury": 450
-		},
-		{
-			"adjective": "Korean",
-			"capital_id": 39,
-			"color_hex": "#3A66A8",
-			"flag_colors": [
-				"#2B4F8A",
-				"#F2EDE4",
-				"#B83B32"
-			],
-			"flag_pattern": "canton",
-			"id": "joseon",
-			"ideology": "autocracy",
-			"manpower": 46000,
-			"name": "Joseon Korea",
-			"starting_provinces": [
-				39,
-				40,
-				41,
-				42,
-				43,
-				44,
-				45
-			],
-			"treasury": 400
-		},
-		{
-			"adjective": "Russian",
-			"capital_id": 46,
-			"color_hex": "#4B7A4B",
-			"flag_colors": [
-				"#F2EDE4",
-				"#2B4F8A",
-				"#B83B32"
-			],
-			"flag_pattern": "tricolor_h",
-			"id": "russia_fe",
-			"ideology": "empire",
-			"manpower": 54000,
-			"name": "Russian Far East",
-			"starting_provinces": [
-				46,
-				47,
-				48,
-				49,
-				50,
-				51,
-				52,
-				53
-			],
-			"treasury": 460
-		},
-		{
-			"adjective": "Raj",
-			"capital_id": 54,
-			"color_hex": "#B84A39",
-			"flag_colors": [
-				"#1E3F66",
-				"#B84A39",
-				"#F2EAD3"
-			],
-			"flag_pattern": "canton",
-			"id": "raj",
-			"ideology": "empire",
-			"manpower": 74000,
-			"name": "British East India",
-			"starting_provinces": [
-				54,
-				55,
-				56,
-				57,
-				58,
-				59,
-				60,
-				61,
-				62,
-				63,
-				64,
-				65
-			],
-			"treasury": 580
-		},
-		{
-			"adjective": "Siamese",
-			"capital_id": 66,
-			"color_hex": "#8E4E9C",
-			"flag_colors": [
-				"#8E4E9C",
-				"#F2EDE4",
-				"#C8A44D"
-			],
-			"flag_pattern": "tricolor_h",
-			"id": "siam",
-			"ideology": "autocracy",
-			"manpower": 48000,
-			"name": "Kingdom of Siam",
-			"starting_provinces": [
-				66,
-				67,
-				68,
-				69,
-				70,
-				71,
-				72,
-				73
-			],
-			"treasury": 410
-		},
-		{
-			"adjective": "Vietnamese",
-			"capital_id": 74,
-			"color_hex": "#C97832",
-			"flag_colors": [
-				"#C97832",
-				"#E8C547",
-				"#A62E2E"
-			],
-			"flag_pattern": "tricolor_v",
-			"id": "dainam",
-			"ideology": "empire",
-			"manpower": 47000,
-			"name": "Dai Nam Empire",
-			"starting_provinces": [
-				74,
-				75,
-				76,
-				77,
-				78,
-				79,
-				80
-			],
-			"treasury": 400
-		},
-		{
-			"adjective": "Philippine",
-			"capital_id": 81,
-			"color_hex": "#C9A449",
-			"flag_colors": [
-				"#F2EDE4",
-				"#A62E2E",
-				"#C9A449"
-			],
-			"flag_pattern": "saltire",
-			"id": "philippines",
-			"ideology": "coalition",
-			"manpower": 38000,
-			"name": "Spanish Philippines",
-			"starting_provinces": [
-				81,
-				82,
-				83,
-				84,
-				85,
-				86,
-				87
-			],
-			"treasury": 410
-		},
-		{
-			"adjective": "Archipelago",
-			"capital_id": 88,
-			"color_hex": "#2D8A8A",
-			"flag_colors": [
-				"#1F6363",
-				"#E8C547",
-				"#F2EDE4"
-			],
-			"flag_pattern": "nordic_cross",
-			"id": "indies",
-			"ideology": "republic",
-			"manpower": 50000,
-			"name": "Maritime Sultanates",
-			"starting_provinces": [
-				88,
-				89,
-				90,
-				91,
-				92,
-				93,
-				94,
-				95,
-				96,
-				97,
-				98,
-				99,
-				100
-			],
-			"treasury": 490
-		}
-	],
-	"player_nation_id": "japan",
-	"scenario_id": "east_asia_1860",
-	"schema_version": "1.0.0",
-	"start_month": 4,
-	"start_turn": 1,
-	"start_year": 1860,
-	"starting_armies": {
-		"dainam": {
-			"border_regiments": 2,
-			"capital_regiments": 2
-		},
-		"indies": {
-			"border_regiments": 2,
-			"capital_regiments": 2
-		},
-		"japan": {
-			"border_regiments": 2,
-			"capital_regiments": 3
-		},
-		"joseon": {
-			"border_regiments": 2,
-			"capital_regiments": 2
-		},
-		"philippines": {
-			"border_regiments": 2,
-			"capital_regiments": 2
-		},
-		"qing": {
-			"border_regiments": 2,
-			"capital_regiments": 3
-		},
-		"raj": {
-			"border_regiments": 2,
-			"capital_regiments": 3
-		},
-		"russia_fe": {
-			"border_regiments": 2,
-			"capital_regiments": 2
-		},
-		"siam": {
-			"border_regiments": 2,
-			"capital_regiments": 2
-		},
-		"taiping": {
-			"border_regiments": 2,
-			"capital_regiments": 3
-		}
-	},
-	"starting_diplomacy": [
-		{
-			"a": "qing",
-			"b": "taiping",
-			"relations": -95,
-			"status": "AT_WAR"
-		},
-		{
-			"a": "raj",
-			"b": "qing",
-			"relations": -75,
-			"status": "AT_WAR"
-		},
-		{
-			"a": "qing",
-			"b": "joseon",
-			"relations": 65,
-			"status": "ALLIED"
-		},
-		{
-			"a": "japan",
-			"b": "joseon",
-			"relations": -45,
-			"status": "TRUCE",
-			"truce_until_turn": 5
-		},
-		{
-			"a": "raj",
-			"b": "indies",
-			"relations": 45,
-			"status": "NON_AGGRESSION"
-		},
-		{
-			"a": "dainam",
-			"b": "siam",
-			"relations": -60,
-			"status": "NEUTRAL"
-		},
-		{
-			"a": "russia_fe",
-			"b": "qing",
-			"relations": -55,
-			"status": "NEUTRAL"
-		}
-	]
+  "active_occupations": [],
+  "name": "Dragon & Chrysanthemum: 1860",
+  "nations": [
+    {
+      "adjective": "Japanese",
+      "capital_id": 1,
+      "color_hex": "#C83E4D",
+      "flag_colors": [
+        "#F2EDE4",
+        "#C83E4D",
+        "#C83E4D"
+      ],
+      "flag_pattern": "bicolor_star",
+      "id": "japan",
+      "ideology": "autocracy",
+      "manpower": 56000,
+      "name": "Tokugawa Shogunate",
+      "starting_provinces": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "treasury": 520,
+      "ruler": "Tokugawa Shogunate",
+      "bio": "Island power poised for dramatic industrial and naval modernization."
+    },
+    {
+      "adjective": "Qing",
+      "capital_id": 11,
+      "color_hex": "#D4A528",
+      "flag_colors": [
+        "#D4A528",
+        "#B38518",
+        "#2B4A8A"
+      ],
+      "flag_pattern": "bicolor_star",
+      "id": "qing",
+      "ideology": "empire",
+      "manpower": 90000,
+      "name": "Qing Empire",
+      "starting_provinces": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "treasury": 620,
+      "ruler": "Emperor Xianfeng",
+      "bio": "Ancient continental empire fighting simultaneously on northern and Yangtze fronts."
+    },
+    {
+      "adjective": "Taiping",
+      "capital_id": 29,
+      "color_hex": "#3B8C6E",
+      "flag_colors": [
+        "#D4A528",
+        "#3B8C6E",
+        "#A62E2E"
+      ],
+      "flag_pattern": "tricolor_h",
+      "id": "taiping",
+      "ideology": "coalition",
+      "manpower": 72000,
+      "name": "Taiping Kingdom",
+      "starting_provinces": [
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38
+      ],
+      "treasury": 450,
+      "ruler": "Hong Xiuquan",
+      "bio": "Zealous revolutionary state centered at Nanking across China's richest valleys."
+    },
+    {
+      "adjective": "Korean",
+      "capital_id": 39,
+      "color_hex": "#3A66A8",
+      "flag_colors": [
+        "#2B4F8A",
+        "#F2EDE4",
+        "#B83B32"
+      ],
+      "flag_pattern": "canton",
+      "id": "joseon",
+      "ideology": "autocracy",
+      "manpower": 46000,
+      "name": "Joseon Korea",
+      "starting_provinces": [
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+      ],
+      "treasury": 400,
+      "ruler": "King Cheoljong",
+      "bio": "Mountainous Korean kingdom guarding the Yellow Sea and Manchurian border."
+    },
+    {
+      "adjective": "Russian",
+      "capital_id": 46,
+      "color_hex": "#4B7A4B",
+      "flag_colors": [
+        "#F2EDE4",
+        "#2B4F8A",
+        "#B83B32"
+      ],
+      "flag_pattern": "tricolor_h",
+      "id": "russia_fe",
+      "ideology": "empire",
+      "manpower": 54000,
+      "name": "Russian Far East",
+      "starting_provinces": [
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53
+      ],
+      "treasury": 460,
+      "ruler": "Eastern Governor",
+      "bio": "Frontier empire expanding rails and ports toward Vladivostok and the Pacific."
+    },
+    {
+      "adjective": "Raj",
+      "capital_id": 54,
+      "color_hex": "#B84A39",
+      "flag_colors": [
+        "#1E3F66",
+        "#B84A39",
+        "#F2EAD3"
+      ],
+      "flag_pattern": "canton",
+      "id": "raj",
+      "ideology": "empire",
+      "manpower": 74000,
+      "name": "British East India",
+      "starting_provinces": [
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65
+      ],
+      "treasury": 580,
+      "ruler": "British Viceroy",
+      "bio": "Steam-powered imperial administration radiating from Calcutta across Asia's seas."
+    },
+    {
+      "adjective": "Siamese",
+      "capital_id": 66,
+      "color_hex": "#8E4E9C",
+      "flag_colors": [
+        "#8E4E9C",
+        "#F2EDE4",
+        "#C8A44D"
+      ],
+      "flag_pattern": "tricolor_h",
+      "id": "siam",
+      "ideology": "autocracy",
+      "manpower": 48000,
+      "name": "Kingdom of Siam",
+      "starting_provinces": [
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73
+      ],
+      "treasury": 410,
+      "ruler": "King Mongkut",
+      "bio": "Diplomatic Southeast Asian kingdom skillfully navigating rival empires."
+    },
+    {
+      "adjective": "Vietnamese",
+      "capital_id": 74,
+      "color_hex": "#C97832",
+      "flag_colors": [
+        "#C97832",
+        "#E8C547",
+        "#A62E2E"
+      ],
+      "flag_pattern": "tricolor_v",
+      "id": "dainam",
+      "ideology": "empire",
+      "manpower": 47000,
+      "name": "Dai Nam Empire",
+      "starting_provinces": [
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80
+      ],
+      "treasury": 400,
+      "ruler": "Emperor Tu Duc",
+      "bio": "Coastal realm defending Hue, Tonkin, and the Mekong delta."
+    },
+    {
+      "adjective": "Philippine",
+      "capital_id": 81,
+      "color_hex": "#C9A449",
+      "flag_colors": [
+        "#F2EDE4",
+        "#A62E2E",
+        "#C9A449"
+      ],
+      "flag_pattern": "saltire",
+      "id": "philippines",
+      "ideology": "coalition",
+      "manpower": 38000,
+      "name": "Spanish Philippines",
+      "starting_provinces": [
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87
+      ],
+      "treasury": 410,
+      "ruler": "Manila Captaincy",
+      "bio": "Archipelago bastion astride the South China Sea galleon routes."
+    },
+    {
+      "adjective": "Archipelago",
+      "capital_id": 88,
+      "color_hex": "#2D8A8A",
+      "flag_colors": [
+        "#1F6363",
+        "#E8C547",
+        "#F2EDE4"
+      ],
+      "flag_pattern": "nordic_cross",
+      "id": "indies",
+      "ideology": "republic",
+      "manpower": 50000,
+      "name": "Maritime Sultanates",
+      "starting_provinces": [
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100
+      ],
+      "treasury": 490,
+      "ruler": "Batavia Council",
+      "bio": "Sprawling maritime spice archipelago spanning Sumatra, Java, and Borneo."
+    }
+  ],
+  "player_nation_id": "japan",
+  "scenario_id": "east_asia_1860",
+  "schema_version": "1.0.0",
+  "start_month": 4,
+  "start_turn": 1,
+  "start_year": 1860,
+  "starting_armies": {
+    "dainam": {
+      "border_regiments": 2,
+      "capital_regiments": 2
+    },
+    "indies": {
+      "border_regiments": 2,
+      "capital_regiments": 2
+    },
+    "japan": {
+      "border_regiments": 2,
+      "capital_regiments": 3
+    },
+    "joseon": {
+      "border_regiments": 2,
+      "capital_regiments": 2
+    },
+    "philippines": {
+      "border_regiments": 2,
+      "capital_regiments": 2
+    },
+    "qing": {
+      "border_regiments": 2,
+      "capital_regiments": 3
+    },
+    "raj": {
+      "border_regiments": 2,
+      "capital_regiments": 3
+    },
+    "russia_fe": {
+      "border_regiments": 2,
+      "capital_regiments": 2
+    },
+    "siam": {
+      "border_regiments": 2,
+      "capital_regiments": 2
+    },
+    "taiping": {
+      "border_regiments": 2,
+      "capital_regiments": 3
+    }
+  },
+  "starting_diplomacy": [
+    {
+      "a": "qing",
+      "b": "taiping",
+      "relations": -95,
+      "status": "AT_WAR"
+    },
+    {
+      "a": "raj",
+      "b": "qing",
+      "relations": -75,
+      "status": "AT_WAR"
+    },
+    {
+      "a": "qing",
+      "b": "joseon",
+      "relations": 65,
+      "status": "ALLIED"
+    },
+    {
+      "a": "japan",
+      "b": "joseon",
+      "relations": -45,
+      "status": "TRUCE",
+      "truce_until_turn": 5
+    },
+    {
+      "a": "raj",
+      "b": "indies",
+      "relations": 45,
+      "status": "NON_AGGRESSION"
+    },
+    {
+      "a": "dainam",
+      "b": "siam",
+      "relations": -60,
+      "status": "NEUTRAL"
+    },
+    {
+      "a": "russia_fe",
+      "b": "qing",
+      "relations": -55,
+      "status": "NEUTRAL"
+    }
+  ],
+  "era_summary": "April 1860: Steam frigates, imperial banners, and revolutionary armies reshape East Asia from Calcutta to Edo.",
+  "historical_wars": [
+    {
+      "name": "Taiping Rebellion",
+      "dates": "1850\u20131864",
+      "sides": "Qing Dynasty vs Taiping Heavenly Kingdom",
+      "summary": "Massive armies clash across the Yangtze valley in one of the largest civil wars in history."
+    },
+    {
+      "name": "Second Opium War",
+      "dates": "1856\u20131860",
+      "sides": "British Raj & Allies vs Qing Dynasty",
+      "summary": "Steam gunboats push toward Peking forcing dramatic treaty concessions."
+    },
+    {
+      "name": "Bakumatsu Opening",
+      "dates": "1853\u20131868",
+      "sides": "Tokugawa Japan & Foreign Powers",
+      "summary": "Samurai domains rapidly modernize ships, rifles, and coastal forts."
+    }
+  ]
 }

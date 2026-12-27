@@ -19,6 +19,8 @@ extends VBoxContainer
 @onready var _policy_button: Button = $SubRow/PolicyButton
 @onready var _diplomacy_button: Button = $SubRow/DiplomacyButton
 @onready var _ledger_button: Button = $SubRow/LedgerButton
+@onready var _chronicle_button: Button = $SubRow/ChronicleButton
+@onready var _next_army_button: Button = $SubRow/NextArmyButton
 @onready var _report_pill: Button = $SubRow/BattleReportPill
 @onready var _targeting_bar: PanelContainer = $SubRow/TargetingBar
 @onready var _targeting_label: Label = $SubRow/TargetingBar/TargetRow/TargetLabel
@@ -31,6 +33,7 @@ extends VBoxContainer
 
 var _world: WorldState = null
 var _toast_timer: float = 0.0
+var _default_target_text: String = "Tap highlighted target"
 
 
 func _ready() -> void:
@@ -44,6 +47,8 @@ func _ready() -> void:
 	_policy_button.pressed.connect(func() -> void: EventBus.open_policy_modal_requested.emit())
 	_diplomacy_button.pressed.connect(func() -> void: EventBus.open_diplomacy_modal_requested.emit())
 	_ledger_button.pressed.connect(func() -> void: EventBus.open_ledger_modal_requested.emit())
+	_chronicle_button.pressed.connect(func() -> void: EventBus.open_chronicle_requested.emit())
+	_next_army_button.pressed.connect(func() -> void: EventBus.next_idle_army_requested.emit())
 	_report_pill.pressed.connect(_toggle_report_drawer)
 	_close_drawer_button.pressed.connect(func() -> void: _report_drawer.visible = false)
 	_cancel_target_button.pressed.connect(func() -> void: EventBus.order_targeting_cancelled.emit())
@@ -55,6 +60,7 @@ func _ready() -> void:
 	EventBus.order_targeting_started.connect(_on_targeting_started)
 	EventBus.order_targeting_cancelled.connect(_on_targeting_cancelled)
 	EventBus.order_target_chosen.connect(_on_target_chosen)
+	EventBus.attack_preview_updated.connect(_on_attack_preview_updated)
 	EventBus.status_message.connect(_show_toast)
 
 	_targeting_bar.visible = false
@@ -71,13 +77,26 @@ func set_world(world: WorldState) -> void:
 func refresh() -> void:
 	if _world == null:
 		return
+	var is_obs: bool = (_world.player_nation_id == "")
+	if is_obs:
+		_flag_badge.set_sea()
+		_nation_name.text = "LIVING ATLAS OBSERVER"
+		_date_label.text = "%s • %s • T%d" % [_world.get_date_string(), _world.get_season_short(), _world.turn_number]
+		_treasury_val.text = "%d Wars" % _count_active_wars()
+		_manpower_val.text = "%d Battles" % _world.total_battles_fought
+		_stability_val.text = "%dP" % _world.peace_treaties_signed
+		_exhaustion_val.text = "AI"
+		_end_turn_button.text = "STEP TURN"
+		_next_army_button.text = "Auto: ON/OFF"
+		_update_report_pill()
+		return
 	var nat: NationData = _world.get_nation(_world.player_nation_id)
 	if nat == null:
 		return
 
 	_flag_badge.set_nation(nat)
 	_nation_name.text = nat.name.to_upper()
-	_date_label.text = "%s  •  TURN %d" % [_world.get_date_string(), _world.turn_number]
+	_date_label.text = "%s • %s • T%d" % [_world.get_date_string(), _world.get_season_short(), _world.turn_number]
 
 	var t_sign: String = "+" if nat.last_net_treasury >= 0 else ""
 	_treasury_val.text = "%d (%s%d)" % [nat.treasury, t_sign, nat.last_net_treasury]
@@ -101,14 +120,38 @@ func refresh() -> void:
 	var order_cnt: int = _world.get_orders_for_nation(_world.player_nation_id).size()
 	_end_turn_button.text = "END TURN (%d)" % order_cnt if order_cnt > 0 else "END TURN"
 
-	# Dynamic status badges on Tech, Policies, and Diplomacy buttons.
+	# Dynamic status badges on Tech, Policies, Diplomacy, and Idle Army buttons.
 	_tech_button.text = "Tech •" if nat.active_tech_id == "" else "Tech (%d/16)" % nat.completed_techs.size()
 	var active_pol_cnt: int = nat.active_policies.size()
 	_policy_button.text = "Policies (%d)" % active_pol_cnt if active_pol_cnt > 0 else "Policies"
 	var enemy_cnt: int = DiplomacyEngine.get_enemies(_world, nat.id).size()
 	_diplomacy_button.text = "Diplomacy (%d War)" % enemy_cnt if enemy_cnt > 0 else "Diplomacy"
+	var idle_cnt: int = _count_idle_player_armies()
+	_next_army_button.text = "Idle Army (%d)" % idle_cnt if idle_cnt > 0 else "All Ordered"
 
 	_update_report_pill()
+
+
+func _count_idle_player_armies() -> int:
+	if _world == null or _world.player_nation_id == "":
+		return 0
+	var cnt: int = 0
+	for k: Variant in _world.armies.keys():
+		var a: ArmyData = _world.armies[k] as ArmyData
+		if a != null and a.nation_id == _world.player_nation_id and _world.get_order_for_unit(a.id) == null:
+			cnt += 1
+	return cnt
+
+
+func _count_active_wars() -> int:
+	if _world == null:
+		return 0
+	var w_cnt: int = 0
+	for dk: Variant in _world.diplomacy.keys():
+		var rec: Dictionary = _world.diplomacy[dk] as Dictionary
+		if String(rec.get("status", "")) == DiplomacyEngine.STATUS_AT_WAR:
+			w_cnt += 1
+	return w_cnt
 
 
 func _process(delta: float) -> void:
@@ -217,7 +260,32 @@ func _on_targeting_started(_unit_id: String, order_type: String, valid_targets: 
 		label_txt = "%s MOVE: Tap adjacent sea zone (%d)" % [fleet_lbl, valid_targets.size()]
 	else:
 		label_txt = "MOVE / ATTACK: Tap highlighted province (%d)" % valid_targets.size()
+	_default_target_text = label_txt
 	_targeting_label.text = label_txt
+	_targeting_label.add_theme_color_override("font_color", Color(0.96, 0.84, 0.48, 1.0))
+
+
+func _on_attack_preview_updated(preview: Dictionary) -> void:
+	if not _targeting_bar.visible:
+		return
+	if not bool(preview.get("valid", false)):
+		_targeting_label.text = _default_target_text
+		_targeting_label.add_theme_color_override("font_color", Color(0.96, 0.84, 0.48, 1.0))
+		return
+	var p_name: String = String(preview.get("province_name", ""))
+	var verdict: String = String(preview.get("verdict", ""))
+	var tags: Array = preview.get("tags", []) as Array
+	var tag_str: String = ("  •  " + ", ".join(tags.slice(0, 2))) if not tags.is_empty() else ""
+	if not bool(preview.get("has_defender", false)):
+		_targeting_label.text = "%s: %s%s" % [p_name, verdict, tag_str]
+		_targeting_label.add_theme_color_override("font_color", Color(0.46, 0.88, 0.56, 1.0))
+		return
+	var win_pct: int = int(preview.get("win_pct", 50))
+	var atk_k: float = float(int(preview.get("atk_strength", 0))) / 1000.0
+	var def_k: float = float(int(preview.get("def_strength", 0))) / 1000.0
+	_targeting_label.text = "%s: %.1fK vs %.1fK  (%s %d%%)%s" % [p_name, atk_k, def_k, verdict, win_pct, tag_str]
+	var col: Color = Color(0.46, 0.88, 0.56, 1.0) if verdict == "FAVORABLE" else (Color(0.96, 0.82, 0.44, 1.0) if verdict == "EVEN" else Color(0.96, 0.42, 0.36, 1.0))
+	_targeting_label.add_theme_color_override("font_color", col)
 
 
 func _on_targeting_cancelled() -> void:

@@ -16,6 +16,8 @@ var manpower: int = 0
 var starting_provinces: PackedInt32Array = PackedInt32Array()
 var flag_pattern: String = "tricolor_v"
 var flag_colors: PackedStringArray = PackedStringArray()
+var ruler: String = ""
+var bio: String = ""
 
 ## Phase 2 stability, war exhaustion, and per-turn telemetry.
 var stability: float = 0.78
@@ -61,6 +63,8 @@ static func from_dict(data: Dictionary) -> NationData:
 		for item: Variant in arr_c:
 			parsed_c.append(String(item))
 		nation.flag_colors = parsed_c
+	nation.ruler = String(data.get("ruler", ""))
+	nation.bio = String(data.get("bio", ""))
 
 	nation.stability = clampf(float(data.get("stability", 0.78)), 0.0, 1.0)
 	nation.war_exhaustion = clampf(float(data.get("war_exhaustion", 0.0)), 0.0, 1.0)
@@ -115,6 +119,8 @@ func to_dict() -> Dictionary:
 		"starting_provinces": provs_arr,
 		"flag_pattern": flag_pattern,
 		"flag_colors": colors_arr,
+		"ruler": ruler,
+		"bio": bio,
 		"stability": stability,
 		"war_exhaustion": war_exhaustion,
 		"last_gross_tax": last_gross_tax,

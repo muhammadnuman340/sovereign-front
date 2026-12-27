@@ -142,9 +142,20 @@ layout_mode = 2
 text = "Diplomacy"
 
 [node name="LedgerButton" type="Button" parent="SubRow"]
-custom_minimum_size = Vector2(96, 48)
+custom_minimum_size = Vector2(92, 48)
 layout_mode = 2
 text = "Ledger"
+
+[node name="ChronicleButton" type="Button" parent="SubRow"]
+custom_minimum_size = Vector2(92, 48)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.80, 0.50, 1)
+text = "Atlas"
+
+[node name="NextArmyButton" type="Button" parent="SubRow"]
+custom_minimum_size = Vector2(106, 48)
+layout_mode = 2
+text = "Idle Army"
 
 [node name="BattleReportPill" type="Button" parent="SubRow"]
 visible = false

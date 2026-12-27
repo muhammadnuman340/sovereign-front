@@ -53,3 +53,10 @@ signal peace_offer_received(offer: Dictionary)
 signal ui_click_sfx()
 signal war_declared_sfx()
 signal victory_chime_sfx()
+
+## v2.5 Living Atlas Chronicle, Tactical Odds Preview & Army Ergonomics
+signal army_split_requested(army_id: String)
+signal army_disband_requested(army_id: String)
+signal next_idle_army_requested()
+signal open_chronicle_requested()
+signal attack_preview_updated(preview: Dictionary)

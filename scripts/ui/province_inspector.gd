@@ -194,6 +194,14 @@ func _refresh_current() -> void:
 				var air_tag: String = _world.get_unit_display_name("air_wing") if use_custom else "AIR"
 				garrison_parts.append("%s: %d (%s)" % [air_tag, wing.aircraft, wing.mission])
 			_garrison_label.text = "Garrison: %s" % ("   •   ".join(garrison_parts) if not garrison_parts.is_empty() else "None")
+			var ph: Array = _world.get_province_history(prov.id)
+			if not ph.is_empty():
+				var last_h: Dictionary = ph[ph.size() - 1] as Dictionary
+				var from_n: NationData = _world.get_nation(String(last_h.get("from", "")))
+				var to_n: NationData = _world.get_nation(String(last_h.get("to", "")))
+				var f_lbl: String = from_n.adjective if from_n != null else String(last_h.get("from", "?"))
+				var t_lbl: String = to_n.adjective if to_n != null else String(last_h.get("to", "?"))
+				_garrison_label.text += "   |   History: %s (%s -> %s)" % [String(last_h.get("date", "")), f_lbl, t_lbl]
 
 	_rebuild_neighbor_chips(prov)
 	if _active_tab == "recruit":
@@ -325,7 +333,7 @@ func _rebuild_orders_pane(prov: ProvinceData) -> void:
 		row.add_child(lbl)
 
 		var move_btn: Button = Button.new()
-		move_btn.custom_minimum_size = Vector2(148.0, 48.0)
+		move_btn.custom_minimum_size = Vector2(138.0, 48.0)
 		move_btn.text = "Move / Attack"
 		var a_id: String = army.id
 		move_btn.pressed.connect(func() -> void:
@@ -334,9 +342,23 @@ func _rebuild_orders_pane(prov: ProvinceData) -> void:
 		)
 		row.add_child(move_btn)
 
+		if army.get_total_strength() >= 1200:
+			var sp_btn: Button = Button.new()
+			sp_btn.custom_minimum_size = Vector2(92.0, 48.0)
+			sp_btn.text = "Split"
+			sp_btn.pressed.connect(func() -> void: EventBus.army_split_requested.emit(a_id))
+			row.add_child(sp_btn)
+
+		var dis_btn: Button = Button.new()
+		dis_btn.custom_minimum_size = Vector2(92.0, 48.0)
+		dis_btn.text = "Disband"
+		dis_btn.add_theme_color_override("font_color", Color(0.95, 0.56, 0.48, 1.0))
+		dis_btn.pressed.connect(func() -> void: EventBus.army_disband_requested.emit(a_id))
+		row.add_child(dis_btn)
+
 		if ord != null:
 			var c_btn: Button = Button.new()
-			c_btn.custom_minimum_size = Vector2(108.0, 48.0)
+			c_btn.custom_minimum_size = Vector2(96.0, 48.0)
 			c_btn.text = "Cancel"
 			c_btn.pressed.connect(func() -> void: EventBus.order_cancel_requested.emit(a_id))
 			row.add_child(c_btn)

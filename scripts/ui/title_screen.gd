@@ -21,6 +21,7 @@ extends Node
 @onready var _diff_balanced_btn: Button = $UI/SafeArea/MainRow/SetupPanel/VBox/DiffRow/BalancedBtn
 @onready var _diff_gm_btn: Button = $UI/SafeArea/MainRow/SetupPanel/VBox/DiffRow/GrandmasterBtn
 @onready var _fog_btn: Button = $UI/SafeArea/MainRow/SetupPanel/VBox/OptionsRow/FogBtn
+@onready var _observer_btn: Button = $UI/SafeArea/MainRow/SetupPanel/VBox/OptionsRow/ObserverBtn
 @onready var _start_btn: Button = $UI/SafeArea/MainRow/SetupPanel/VBox/StartBtn
 
 @onready var _saveload_modal: SaveLoadModal = $ModalsLayer/ModalRoot/SaveLoadModal
@@ -53,6 +54,7 @@ func _ready() -> void:
 	_diff_balanced_btn.pressed.connect(func() -> void: _set_difficulty("balanced"))
 	_diff_gm_btn.pressed.connect(func() -> void: _set_difficulty("grandmaster"))
 	_fog_btn.pressed.connect(_on_toggle_fog)
+	_observer_btn.pressed.connect(_on_start_observer)
 	_start_btn.pressed.connect(_on_start_campaign)
 
 	_saveload_modal.slot_loaded.connect(_on_slot_loaded)
@@ -257,8 +259,10 @@ func _rebuild_nation_picker() -> void:
 		vb.add_child(name_l)
 
 		var info_l: Label = Label.new()
-		info_l.text = "%s  |  %d Prov  |  $%d  |  %dK MP" % [
+		var ruler_tag: String = ("  •  " + nat.ruler) if nat.ruler != "" else ""
+		info_l.text = "%s%s  |  %d Prov  |  $%d  |  %dK MP" % [
 			PolicyEngine.normalize_ideology(nat.ideology).capitalize(),
+			ruler_tag,
 			prov_cnt,
 			nat.treasury,
 			int(round(float(nat.manpower) / 1000.0))
@@ -357,6 +361,24 @@ func _on_start_campaign() -> void:
 		_selected_nation_id,
 		_selected_difficulty,
 		_selected_fog,
-		_mod_warnings
+		_mod_warnings,
+		false
+	)
+	get_tree().change_scene_to_file("res://scenes/Main.tscn")
+
+
+func _on_start_observer() -> void:
+	EventBus.ui_click_sfx.emit()
+	if _selected_scenario_idx < 0 or _selected_scenario_idx >= _scenarios.size():
+		return
+	var sc: Dictionary = _scenarios[_selected_scenario_idx]
+	GameSession.configure_new_campaign(
+		String(sc.get("id", "default")),
+		sc.get("active_mods", PackedStringArray()) as PackedStringArray,
+		"",
+		_selected_difficulty,
+		false,
+		_mod_warnings,
+		true
 	)
 	get_tree().change_scene_to_file("res://scenes/Main.tscn")

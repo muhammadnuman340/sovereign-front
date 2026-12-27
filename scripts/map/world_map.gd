@@ -371,7 +371,21 @@ func _process(delta: float) -> void:
 			_clamp_camera()
 			_focus_active = false
 	elif (not _mouse_down) and (not _mouse_pan_button_down) and (not _pinch_active) and _active_touches.is_empty():
-		if _pan_velocity.length_squared() > 4.0:
+		var kb_dir: Vector2 = Vector2.ZERO
+		if Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT):
+			kb_dir.x -= 1.0
+		if Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT):
+			kb_dir.x += 1.0
+		if Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP):
+			kb_dir.y -= 1.0
+		if Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN):
+			kb_dir.y += 1.0
+		if kb_dir != Vector2.ZERO:
+			var kb_speed: float = 540.0 / maxf(_camera.zoom.x, 0.55)
+			_camera.position += kb_dir.normalized() * kb_speed * delta
+			_pan_velocity = Vector2.ZERO
+			_clamp_camera()
+		elif _pan_velocity.length_squared() > 4.0:
 			_camera.position += _pan_velocity * delta
 			_pan_velocity *= exp(-INERTIA_DECAY * delta)
 			_clamp_camera()
@@ -571,6 +585,16 @@ func _handle_mouse_motion(ev: InputEventMouseMotion) -> void:
 				_shader_mat.set_shader_parameter("hovered_province_id", _hovered_province_id)
 			if not editor_mode:
 				EventBus.province_hovered.emit(_hovered_province_id)
+				if _targeting_active and _world != null and (_targeting_order_type == OrderData.TYPE_MOVE_ARMY or _targeting_order_type == OrderData.TYPE_AMPHIBIOUS_ASSAULT):
+					if _hovered_province_id > 0 and _targeting_valid_ids.has(_hovered_province_id) and _world.armies.has(_targeting_unit_id):
+						var arm: ArmyData = _world.armies[_targeting_unit_id] as ArmyData
+						var tp: ProvinceData = _world.get_province(_hovered_province_id)
+						var is_amph: bool = _targeting_order_type == OrderData.TYPE_AMPHIBIOUS_ASSAULT
+						var prev: Dictionary = CombatResolver.preview_attack(_world, arm, tp, is_amph)
+						prev["province_name"] = tp.name if tp != null else ""
+						EventBus.attack_preview_updated.emit(prev)
+					else:
+						EventBus.attack_preview_updated.emit({"valid": false})
 
 
 func _try_editor_paint_at(screen_pos: Vector2) -> void:

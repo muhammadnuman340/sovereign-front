@@ -63,7 +63,7 @@ text = "SOVEREIGN FRONT"
 layout_mode = 2
 theme_override_colors/font_color = Color(0.75, 0.79, 0.84, 0.92)
 theme_override_font_size = 12
-text = "GRAND STRATEGY ENGINE  |  WAR-ROOM EDITION v1.0"
+text = "GRAND STRATEGY ENGINE  |  LIVING ATLAS v2.5"
 
 [node name="Sep1" type="HSeparator" parent="UI/SafeArea/MainRow/MenuCard/VBox"]
 layout_mode = 2
@@ -197,13 +197,19 @@ layout_mode = 2
 theme_override_constants/separation = 12
 
 [node name="FogBtn" type="Button" parent="UI/SafeArea/MainRow/SetupPanel/VBox/OptionsRow"]
-custom_minimum_size = Vector2(200, 48)
+custom_minimum_size = Vector2(190, 48)
 layout_mode = 2
 text = "Fog of War: ON"
 
 [node name="Fill" type="Control" parent="UI/SafeArea/MainRow/SetupPanel/VBox/OptionsRow"]
 layout_mode = 2
 size_flags_horizontal = 3
+
+[node name="ObserverBtn" type="Button" parent="UI/SafeArea/MainRow/SetupPanel/VBox/OptionsRow"]
+custom_minimum_size = Vector2(210, 48)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.56, 0.84, 0.96, 1)
+text = "Watch AI (Observer)"
 
 [node name="StartBtn" type="Button" parent="UI/SafeArea/MainRow/SetupPanel/VBox"]
 custom_minimum_size = Vector2(0, 54)

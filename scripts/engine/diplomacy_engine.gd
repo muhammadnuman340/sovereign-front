@@ -145,6 +145,13 @@ static func declare_war(world: WorldState, attacker_id: String, defender_id: Str
 	rec["battles_won"] = {attacker_id: 0, defender_id: 0}
 	rec["overlord_id"] = ""
 	rec["relations"] = clampi(int(rec.get("relations", 0)) - 60, -100, 100)
+	world.record_chronicle_event({
+		"type": "war",
+		"attacker_id": attacker_id,
+		"defender_id": defender_id,
+		"victor_id": "",
+		"losses": 0,
+	})
 	return {"ok": true, "reason": "War declared on %s!" % defender_id.to_upper()}
 
 
@@ -345,6 +352,18 @@ static func execute_peace_treaty(
 		}
 
 	world.peace_treaties_signed += 1
+	for ap_id: int in valid_annex:
+		world.record_province_capture(ap_id, loser_id, victor_id, "treaty")
+	world.record_chronicle_event({
+		"type": "peace",
+		"attacker_id": victor_id,
+		"defender_id": loser_id,
+		"victor_id": victor_id,
+		"annexed_count": valid_annex.size(),
+		"vassalized": demand_vassalize,
+		"reparations": demand_reparations,
+		"losses": 0,
+	})
 	SupplyEngine.recompute_all_supply(world)
 	TurnEngine.compute_economy_preview(world)
 	return {
