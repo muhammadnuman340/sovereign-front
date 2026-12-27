@@ -1,0 +1,130 @@
+{
+	"ideologies": {
+		"autocracy": {
+			"description": "Disciplined samurai or royal retinues trim upkeep under fire.",
+			"id": "autocracy",
+			"modifiers": {
+				"alliance_acceptance": -10,
+				"manpower_regen_bonus": 0.1,
+				"upkeep_discount": 0.1,
+				"war_exhaustion_gain_mult": 0.85
+			},
+			"name": "Shogunate / Crown"
+		},
+		"coalition": {
+			"description": "Popular leagues lift commercial wealth and diplomatic alignment.",
+			"id": "coalition",
+			"modifiers": {
+				"alliance_acceptance": 20,
+				"research_bonus": 0.08,
+				"tax_bonus": 0.12,
+				"war_exhaustion_gain_mult": 1.05
+			},
+			"name": "Reformist Movement"
+		},
+		"empire": {
+			"description": "Ancient bureaucracies marshal deep treasuries and vast manpower pools.",
+			"id": "empire",
+			"modifiers": {
+				"alliance_acceptance": 0,
+				"manpower_regen_bonus": 0.12,
+				"tax_bonus": 0.08,
+				"upkeep_discount": 0.05
+			},
+			"name": "Imperial Dynasty"
+		},
+		"republic": {
+			"description": "Merchant councils expand customs taxes, trade, and scholarship.",
+			"id": "republic",
+			"modifiers": {
+				"alliance_acceptance": 10,
+				"research_bonus": 0.12,
+				"stability_per_turn": 0.01,
+				"tax_bonus": 0.1
+			},
+			"name": "Maritime Republic"
+		}
+	},
+	"policies": [
+		{
+			"cooldown_turns": 8,
+			"cost_stability": 0.0,
+			"cost_treasury": 55,
+			"description": "Circulate edicts and broadsheets to ease war exhaustion steadily.",
+			"duration_turns": 6,
+			"id": "propaganda_campaign",
+			"modifiers": {
+				"stability_per_turn": 0.015,
+				"war_exhaustion_per_turn": -0.04
+			},
+			"name": "Imperial Rescript"
+		},
+		{
+			"cooldown_turns": 8,
+			"cost_stability": 0.0,
+			"cost_treasury": 40,
+			"description": "Cut wartime rice levies to calm provinces and restore stability.",
+			"duration_turns": 5,
+			"id": "war_tax_relief",
+			"modifiers": {
+				"stability_per_turn": 0.03,
+				"tax_bonus": -0.1,
+				"unrest_per_turn": -0.08
+			},
+			"name": "Grain Remission Edict"
+		},
+		{
+			"cooldown_turns": 10,
+			"cost_stability": 0.06,
+			"cost_treasury": 50,
+			"description": "Raise peasant rifle levies across every prefecture.",
+			"duration_turns": 6,
+			"id": "mass_conscription",
+			"modifiers": {
+				"manpower_regen_bonus": 0.4,
+				"war_exhaustion_per_turn": 0.02
+			},
+			"name": "Militia Banner Callup"
+		},
+		{
+			"cooldown_turns": 9,
+			"cost_stability": 0.04,
+			"cost_treasury": 65,
+			"description": "Deploy patrol banners in occupied towns to halt partisan unrest.",
+			"duration_turns": 6,
+			"id": "martial_law",
+			"modifiers": {
+				"prevent_partisans": 1.0,
+				"unrest_per_turn": -0.12
+			},
+			"name": "Garrison Curfew Decree"
+		},
+		{
+			"cooldown_turns": 10,
+			"cost_stability": 0.05,
+			"cost_treasury": 75,
+			"description": "Fund foundries and foreign instructors to boost tax and research.",
+			"duration_turns": 6,
+			"id": "industrial_mobilization",
+			"modifiers": {
+				"research_bonus": 0.25,
+				"tax_bonus": 0.2
+			},
+			"name": "Self-Strengthening Arsenals"
+		},
+		{
+			"cooldown_turns": 8,
+			"cost_stability": 0.0,
+			"cost_treasury": 45,
+			"description": "Dispatch bilingual missions to smooth relations with regional powers.",
+			"duration_turns": 6,
+			"id": "diplomatic_corps",
+			"modifiers": {
+				"alliance_acceptance": 15,
+				"relations_per_turn": 3
+			},
+			"name": "Treaty Port Envoys"
+		}
+	],
+	"schema_version": "1.0.0"
+}

@@ -6,7 +6,7 @@ extends RefCounted
 const MODS_ROOT: String = "user://mods"
 const SCENARIOS_ROOT: String = "res://scenarios"
 const DATA_ROOT: String = "res://data"
-const BUILTIN_SCENARIO_FALLBACKS: Array[String] = ["east_asia_1860", "europe_1936", "gunpowder_empires_1526"]
+const BUILTIN_SCENARIO_FALLBACKS: Array[String] = ["world_1936", "europe_1936", "americas_1861", "east_asia_1860", "gunpowder_empires_1526"]
 
 
 static func resolve_asset_path(
@@ -106,10 +106,15 @@ static func discover_scenarios() -> Dictionary:
 						builtin_slugs.append(sentry)
 				sentry = sdir.get_next()
 			sdir.list_dir_end()
-	builtin_slugs.sort()
+	var ordered_builtin: Array[String] = []
 	for fb_slug: String in BUILTIN_SCENARIO_FALLBACKS:
-		if (not builtin_slugs.has(fb_slug)) and FileAccess.file_exists("%s/%s/scenario.json" % [SCENARIOS_ROOT, fb_slug]):
-			builtin_slugs.append(fb_slug)
+		if builtin_slugs.has(fb_slug) or FileAccess.file_exists("%s/%s/scenario.json" % [SCENARIOS_ROOT, fb_slug]):
+			if not ordered_builtin.has(fb_slug):
+				ordered_builtin.append(fb_slug)
+	for extra_slug: String in builtin_slugs:
+		if not ordered_builtin.has(extra_slug):
+			ordered_builtin.append(extra_slug)
+	builtin_slugs = ordered_builtin
 
 	for b_slug: String in builtin_slugs:
 		var b_scen_path: String = "%s/%s/scenario.json" % [SCENARIOS_ROOT, b_slug]

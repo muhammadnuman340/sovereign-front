@@ -1,0 +1,299 @@
+{
+	"events": [
+		{
+			"choices": [
+				{
+					"effects": {
+						"manpower": 4000,
+						"spawn_regiment": "infantry",
+						"treasury": -75
+					},
+					"flavor": "Reinforce the capital immediately.",
+					"label": "Muster Volunteer Corps"
+				},
+				{
+					"effects": {
+						"stability": 0.03,
+						"treasury": 110
+					},
+					"flavor": "Stabilize finances and morale.",
+					"label": "Issue War Bonds First"
+				}
+			],
+			"description": "Telegraph wires crackle with urgent mobilization orders as regiments muster at railheads across the nation.",
+			"id": "fort_sumter_call",
+			"title": "Call for 75,000 Volunteers",
+			"triggers": {
+				"at_war": true,
+				"min_turn": 2,
+				"once_per_campaign": true,
+				"random_chance": 0.65
+			}
+		},
+		{
+			"choices": [
+				{
+					"effects": {
+						"research_progress": 26,
+						"treasury": -70
+					},
+					"flavor": "Accelerate naval engineering research.",
+					"label": "Commission Armorclads"
+				},
+				{
+					"effects": {
+						"treasury": 115
+					},
+					"flavor": "Raise ready silver for land forces.",
+					"label": "Sell Timber Contracts"
+				}
+			],
+			"description": "Steam-plated rams prove wooden broadsides obsolete overnight, spurring urgent naval foundry investments.",
+			"id": "ironclad_duel",
+			"title": "Ironclads at Hampton Roads",
+			"triggers": {
+				"min_turn": 2,
+				"once_per_campaign": true,
+				"random_chance": 0.55
+			}
+		},
+		{
+			"choices": [
+				{
+					"effects": {
+						"manpower": 2500,
+						"research_progress": 20,
+						"stability": 0.04,
+						"treasury": -80
+					},
+					"flavor": "Boost research, stability, and manpower.",
+					"label": "Subsidize Trunk Lines"
+				},
+				{
+					"effects": {
+						"stability": -0.02,
+						"treasury": 140
+					},
+					"flavor": "Short-term revenue boost.",
+					"label": "Tax Existing Railroads"
+				}
+			],
+			"description": "Industrialists propose spanning plains and mountains with standard-gauge iron rails.",
+			"id": "transcontinental_rail",
+			"title": "Pacific Railroad Act",
+			"triggers": {
+				"min_provinces": 5,
+				"min_turn": 3,
+				"once_per_campaign": true,
+				"random_chance": 0.5
+			}
+		},
+		{
+			"choices": [
+				{
+					"effects": {
+						"research_progress": 10,
+						"spawn_regiment": "artillery",
+						"treasury": -85
+					},
+					"flavor": "Add artillery at the capital.",
+					"label": "Deploy Rifled Battery"
+				},
+				{
+					"effects": {
+						"research_progress": 24,
+						"treasury": -40
+					},
+					"flavor": "Boost army-wide research.",
+					"label": "Expand Signal School"
+				}
+			],
+			"description": "Tethered hydrogen balloons map enemy earthworks and telegraph exact artillery bearings.",
+			"id": "balloons_at_fair_oaks",
+			"title": "Aerial Observation Corps",
+			"triggers": {
+				"at_war": true,
+				"min_turn": 3,
+				"once_per_campaign": true,
+				"random_chance": 0.55
+			}
+		},
+		{
+			"choices": [
+				{
+					"effects": {
+						"relations_delta": -8,
+						"treasury": 125
+					},
+					"flavor": "Increase treasury and steady resolve.",
+					"label": "Tighten Blockade Duties"
+				},
+				{
+					"effects": {
+						"relations_delta": 14,
+						"stability": 0.03,
+						"treasury": -45
+					},
+					"flavor": "Win goodwill abroad.",
+					"label": "Offer Trade Concessions"
+				}
+			],
+			"description": "Fast steamers slip past coastal pickets carrying cotton bales toward European ports.",
+			"id": "cotton_diplomacy",
+			"title": "Cotton & Blockade Runners",
+			"triggers": {
+				"min_turn": 2,
+				"once_per_campaign": true,
+				"random_chance": 0.5
+			}
+		},
+		{
+			"choices": [
+				{
+					"effects": {
+						"spawn_regiment": "armor",
+						"treasury": -90
+					},
+					"flavor": "Deploy raiders near the capital.",
+					"label": "Form Cavalry Brigade"
+				},
+				{
+					"effects": {
+						"stability": 0.05,
+						"war_exhaustion": -0.02
+					},
+					"flavor": "Preserve stability and ease strain.",
+					"label": "Guard Rail Bridges"
+				}
+			],
+			"description": "Light horsemen armed with repeating carbines strike behind the front tearing up telegraph poles.",
+			"id": "cavalry_raiders",
+			"title": "Thunder Across the Heartland",
+			"triggers": {
+				"at_war": true,
+				"min_turn": 4,
+				"once_per_campaign": true,
+				"random_chance": 0.5
+			}
+		},
+		{
+			"choices": [
+				{
+					"effects": {
+						"manpower": 3500,
+						"stability": 0.05
+					},
+					"flavor": "Boost manpower and stability.",
+					"label": "Grant Land Titles"
+				},
+				{
+					"effects": {
+						"treasury": 150
+					},
+					"flavor": "Direct windfall to the treasury.",
+					"label": "Auction Federal Lands"
+				}
+			],
+			"description": "New farmsteads open fertile valleys, expanding wheat harvests and future manpower.",
+			"id": "homestead_settlement",
+			"title": "Frontier Homestead Boom",
+			"triggers": {
+				"at_war": false,
+				"min_turn": 3,
+				"once_per_campaign": true,
+				"random_chance": 0.55
+			}
+		},
+		{
+			"choices": [
+				{
+					"effects": {
+						"stability": 0.05,
+						"treasury": -65,
+						"war_exhaustion": -0.07
+					},
+					"flavor": "Cut war exhaustion significantly.",
+					"label": "Fund Army Hospitals"
+				},
+				{
+					"effects": {
+						"treasury": 75,
+						"war_exhaustion": 0.02
+					},
+					"flavor": "Keep coffers full for combat.",
+					"label": "Prioritize Ammunition"
+				}
+			],
+			"description": "Nurses and surgeons reorganize army camps, cutting disease losses and steadying home-front morale.",
+			"id": "sanitary_commission",
+			"title": "Field Hospital & Sanitary Reform",
+			"triggers": {
+				"min_turn": 4,
+				"min_war_exhaustion": 0.05,
+				"once_per_campaign": true,
+				"random_chance": 0.55
+			}
+		},
+		{
+			"choices": [
+				{
+					"effects": {
+						"relations_delta": 12,
+						"research_progress": 18,
+						"treasury": -35
+					},
+					"flavor": "Smooth diplomacy and fund science.",
+					"label": "Ratify Transit Treaty"
+				},
+				{
+					"effects": {
+						"relations_delta": -10,
+						"treasury": 120
+					},
+					"flavor": "Collect silver from ocean traffic.",
+					"label": "Enforce Customs Tariffs"
+				}
+			],
+			"description": "Steamship lines negotiate safe passage across the narrow tropical isthmus uniting two oceans.",
+			"id": "panama_rail_transit",
+			"title": "Isthmus Transit Accord",
+			"triggers": {
+				"min_turn": 4,
+				"once_per_campaign": true,
+				"random_chance": 0.45
+			}
+		},
+		{
+			"choices": [
+				{
+					"effects": {
+						"stability": 0.06,
+						"treasury": -75,
+						"war_exhaustion": -0.08
+					},
+					"flavor": "Calm the streets and lower exhaustion.",
+					"label": "Ease Draft Quotas"
+				},
+				{
+					"effects": {
+						"manpower": 3800,
+						"stability": -0.05,
+						"war_exhaustion": 0.04
+					},
+					"flavor": "Draft fresh recruits at heavy strain.",
+					"label": "Enforce Enrollment Law"
+				}
+			],
+			"description": "Prolonged casualties spark fierce debate across port cities over mandatory military enrollment.",
+			"id": "draft_riots_crisis",
+			"title": "Conscription Exhaustion",
+			"triggers": {
+				"min_turn": 5,
+				"min_war_exhaustion": 0.08,
+				"once_per_campaign": true,
+				"random_chance": 0.55
+			}
+		}
+	],
+	"schema_version": "1.0.0"
+}

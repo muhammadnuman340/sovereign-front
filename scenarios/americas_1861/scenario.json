@@ -1,0 +1,372 @@
+{
+	"active_occupations": [],
+	"name": "House Divided: 1861",
+	"nations": [
+		{
+			"adjective": "Union",
+			"capital_id": 1,
+			"color_hex": "#2D5EA8",
+			"flag_colors": [
+				"#1E3F73",
+				"#B83B3B",
+				"#F2EDE4"
+			],
+			"flag_pattern": "canton",
+			"id": "union",
+			"ideology": "republic",
+			"manpower": 72000,
+			"name": "United States",
+			"starting_provinces": [
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				7,
+				8,
+				9,
+				10,
+				11,
+				12,
+				13,
+				14
+			],
+			"treasury": 580
+		},
+		{
+			"adjective": "Confederate",
+			"capital_id": 15,
+			"color_hex": "#7A8594",
+			"flag_colors": [
+				"#A62E2E",
+				"#2D4E80",
+				"#F2EDE4"
+			],
+			"flag_pattern": "saltire",
+			"id": "csa",
+			"ideology": "coalition",
+			"manpower": 58000,
+			"name": "Confederate States",
+			"starting_provinces": [
+				15,
+				16,
+				17,
+				18,
+				19,
+				20,
+				21,
+				22,
+				23,
+				24,
+				25,
+				26
+			],
+			"treasury": 450
+		},
+		{
+			"adjective": "Canadian",
+			"capital_id": 27,
+			"color_hex": "#B83B3B",
+			"flag_colors": [
+				"#1E3F66",
+				"#B83B3B",
+				"#F2EAD3"
+			],
+			"flag_pattern": "canton",
+			"id": "canada",
+			"ideology": "empire",
+			"manpower": 46000,
+			"name": "British North America",
+			"starting_provinces": [
+				27,
+				28,
+				29,
+				30,
+				31,
+				32,
+				33,
+				34,
+				35,
+				36
+			],
+			"treasury": 500
+		},
+		{
+			"adjective": "Mexican",
+			"capital_id": 37,
+			"color_hex": "#2E7D4F",
+			"flag_colors": [
+				"#2E7D4F",
+				"#F2EDE4",
+				"#B83B3B"
+			],
+			"flag_pattern": "tricolor_v",
+			"id": "mexico",
+			"ideology": "republic",
+			"manpower": 52000,
+			"name": "Mexican Republic",
+			"starting_provinces": [
+				37,
+				38,
+				39,
+				40,
+				41,
+				42,
+				43,
+				44,
+				45,
+				46,
+				100
+			],
+			"treasury": 430
+		},
+		{
+			"adjective": "Brazilian",
+			"capital_id": 47,
+			"color_hex": "#3B9C5E",
+			"flag_colors": [
+				"#3B9C5E",
+				"#E8C547",
+				"#1F4F8C"
+			],
+			"flag_pattern": "bicolor_star",
+			"id": "brazil",
+			"ideology": "empire",
+			"manpower": 56000,
+			"name": "Empire of Brazil",
+			"starting_provinces": [
+				47,
+				48,
+				49,
+				50,
+				51,
+				52,
+				53,
+				54,
+				55,
+				56
+			],
+			"treasury": 510
+		},
+		{
+			"adjective": "Granadine",
+			"capital_id": 57,
+			"color_hex": "#D4A528",
+			"flag_colors": [
+				"#D4A528",
+				"#2B4F8A",
+				"#B83B3B"
+			],
+			"flag_pattern": "tricolor_h",
+			"id": "colombia",
+			"ideology": "republic",
+			"manpower": 42000,
+			"name": "Granadine Confed.",
+			"starting_provinces": [
+				57,
+				58,
+				59,
+				60,
+				61,
+				62,
+				63,
+				64
+			],
+			"treasury": 400
+		},
+		{
+			"adjective": "Venezuelan",
+			"capital_id": 65,
+			"color_hex": "#C96832",
+			"flag_colors": [
+				"#C96832",
+				"#2B4F8A",
+				"#D4A528"
+			],
+			"flag_pattern": "tricolor_h",
+			"id": "venezuela",
+			"ideology": "coalition",
+			"manpower": 40000,
+			"name": "Venezuelan Fed.",
+			"starting_provinces": [
+				65,
+				66,
+				67,
+				68,
+				69,
+				70,
+				71,
+				72
+			],
+			"treasury": 395
+		},
+		{
+			"adjective": "Andean",
+			"capital_id": 73,
+			"color_hex": "#9C4A5E",
+			"flag_colors": [
+				"#9C4A5E",
+				"#F2EDE4",
+				"#9C4A5E"
+			],
+			"flag_pattern": "tricolor_v",
+			"id": "peru",
+			"ideology": "republic",
+			"manpower": 44000,
+			"name": "Andean Republic",
+			"starting_provinces": [
+				73,
+				74,
+				75,
+				76,
+				77,
+				78,
+				79,
+				80
+			],
+			"treasury": 410
+		},
+		{
+			"adjective": "Antilles",
+			"capital_id": 81,
+			"color_hex": "#B8933B",
+			"flag_colors": [
+				"#F2EDE4",
+				"#A62E2E",
+				"#B8933B"
+			],
+			"flag_pattern": "saltire",
+			"id": "caribbean",
+			"ideology": "autocracy",
+			"manpower": 36000,
+			"name": "Antilles Captaincy",
+			"starting_provinces": [
+				81,
+				82,
+				83,
+				84,
+				85,
+				86,
+				87,
+				88
+			],
+			"treasury": 420
+		},
+		{
+			"adjective": "CentralAm",
+			"capital_id": 89,
+			"color_hex": "#3B859C",
+			"flag_colors": [
+				"#2E6E8A",
+				"#F2EDE4",
+				"#2E6E8A"
+			],
+			"flag_pattern": "tricolor_h",
+			"id": "central_am",
+			"ideology": "coalition",
+			"manpower": 38000,
+			"name": "Central American Union",
+			"starting_provinces": [
+				89,
+				90,
+				91,
+				92,
+				93,
+				94,
+				95,
+				96,
+				97,
+				98,
+				99
+			],
+			"treasury": 390
+		}
+	],
+	"player_nation_id": "union",
+	"scenario_id": "americas_1861",
+	"schema_version": "1.0.0",
+	"start_month": 4,
+	"start_turn": 1,
+	"start_year": 1861,
+	"starting_armies": {
+		"brazil": {
+			"border_regiments": 2,
+			"capital_regiments": 2
+		},
+		"canada": {
+			"border_regiments": 2,
+			"capital_regiments": 2
+		},
+		"caribbean": {
+			"border_regiments": 2,
+			"capital_regiments": 2
+		},
+		"central_am": {
+			"border_regiments": 2,
+			"capital_regiments": 2
+		},
+		"colombia": {
+			"border_regiments": 2,
+			"capital_regiments": 2
+		},
+		"csa": {
+			"border_regiments": 2,
+			"capital_regiments": 3
+		},
+		"mexico": {
+			"border_regiments": 2,
+			"capital_regiments": 2
+		},
+		"peru": {
+			"border_regiments": 2,
+			"capital_regiments": 2
+		},
+		"union": {
+			"border_regiments": 2,
+			"capital_regiments": 3
+		},
+		"venezuela": {
+			"border_regiments": 2,
+			"capital_regiments": 2
+		}
+	},
+	"starting_diplomacy": [
+		{
+			"a": "union",
+			"b": "csa",
+			"relations": -100,
+			"status": "AT_WAR"
+		},
+		{
+			"a": "mexico",
+			"b": "caribbean",
+			"relations": -70,
+			"status": "AT_WAR"
+		},
+		{
+			"a": "union",
+			"b": "mexico",
+			"relations": 50,
+			"status": "ALLIED"
+		},
+		{
+			"a": "canada",
+			"b": "caribbean",
+			"relations": 40,
+			"status": "NON_AGGRESSION"
+		},
+		{
+			"a": "colombia",
+			"b": "venezuela",
+			"relations": -55,
+			"status": "NEUTRAL"
+		},
+		{
+			"a": "brazil",
+			"b": "peru",
+			"relations": -40,
+			"status": "NEUTRAL"
+		}
+	]
+}

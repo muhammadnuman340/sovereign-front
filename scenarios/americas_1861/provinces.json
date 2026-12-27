@@ -1,0 +1,2883 @@
+{
+	"land_count": 100,
+	"map_height": 1024,
+	"map_width": 2048,
+	"provinces": [
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 6,
+			"base_tax": 7,
+			"center_x": 1095.0,
+			"center_y": 205.0,
+			"id": 1,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Washington",
+			"neighbors": [
+				7,
+				14,
+				15,
+				27
+			],
+			"supply_limit": 25,
+			"terrain": "urban"
+		},
+		{
+			"adjacent_sea_zones": [
+				114
+			],
+			"base_manpower": 6,
+			"base_tax": 7,
+			"center_x": 1177.0,
+			"center_y": 173.0,
+			"id": 2,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "New York",
+			"neighbors": [
+				3,
+				4,
+				27,
+				28,
+				114
+			],
+			"supply_limit": 27,
+			"terrain": "urban"
+		},
+		{
+			"adjacent_sea_zones": [
+				114
+			],
+			"base_manpower": 4,
+			"base_tax": 5,
+			"center_x": 1223.0,
+			"center_y": 161.0,
+			"id": 3,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Boston",
+			"neighbors": [
+				2,
+				28,
+				30,
+				31,
+				114
+			],
+			"supply_limit": 25,
+			"terrain": "urban"
+		},
+		{
+			"adjacent_sea_zones": [
+				114,
+				117
+			],
+			"base_manpower": 5,
+			"base_tax": 6,
+			"center_x": 1145.0,
+			"center_y": 195.0,
+			"id": 4,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Philadelphia",
+			"neighbors": [
+				2,
+				14,
+				27,
+				114,
+				117
+			],
+			"supply_limit": 26,
+			"terrain": "urban"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 5,
+			"base_tax": 6,
+			"center_x": 881.0,
+			"center_y": 135.0,
+			"id": 5,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Chicago",
+			"neighbors": [
+				6,
+				8,
+				13,
+				20,
+				29,
+				32
+			],
+			"supply_limit": 20,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 4,
+			"base_tax": 4,
+			"center_x": 981.0,
+			"center_y": 173.0,
+			"id": 6,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Detroit",
+			"neighbors": [
+				5,
+				7,
+				13,
+				29
+			],
+			"supply_limit": 18,
+			"terrain": "forest"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 4,
+			"base_tax": 5,
+			"center_x": 1047.0,
+			"center_y": 195.0,
+			"id": 7,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Pittsburgh",
+			"neighbors": [
+				1,
+				6,
+				13,
+				15,
+				16,
+				19,
+				27,
+				29
+			],
+			"supply_limit": 19,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 4,
+			"base_tax": 5,
+			"center_x": 811.0,
+			"center_y": 199.0,
+			"id": 8,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "St. Louis",
+			"neighbors": [
+				5,
+				12,
+				20,
+				21,
+				25,
+				32
+			],
+			"supply_limit": 19,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [
+				101,
+				102
+			],
+			"base_manpower": 3,
+			"base_tax": 5,
+			"center_x": 141.0,
+			"center_y": 203.0,
+			"id": 9,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "San Francisco",
+			"neighbors": [
+				10,
+				33,
+				44,
+				101,
+				102
+			],
+			"supply_limit": 21,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 205.0,
+			"center_y": 149.0,
+			"id": 10,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Portland",
+			"neighbors": [
+				9,
+				11,
+				33,
+				34,
+				44
+			],
+			"supply_limit": 17,
+			"terrain": "forest"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 405.0,
+			"center_y": 195.0,
+			"id": 11,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Denver",
+			"neighbors": [
+				10,
+				12,
+				24,
+				32,
+				34,
+				36,
+				43,
+				44
+			],
+			"supply_limit": 15,
+			"terrain": "mountains"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 711.0,
+			"center_y": 165.0,
+			"id": 12,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Minneapolis",
+			"neighbors": [
+				8,
+				11,
+				24,
+				25,
+				32
+			],
+			"supply_limit": 17,
+			"terrain": "forest"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 4,
+			"base_tax": 4,
+			"center_x": 941.0,
+			"center_y": 213.0,
+			"id": 13,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Cincinnati",
+			"neighbors": [
+				5,
+				6,
+				7,
+				17,
+				19,
+				20
+			],
+			"supply_limit": 18,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [
+				117
+			],
+			"base_manpower": 4,
+			"base_tax": 4,
+			"center_x": 1119.0,
+			"center_y": 167.0,
+			"id": 14,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Baltimore",
+			"neighbors": [
+				1,
+				4,
+				26,
+				27,
+				117
+			],
+			"supply_limit": 20,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [
+				117
+			],
+			"base_manpower": 5,
+			"base_tax": 6,
+			"center_x": 1079.0,
+			"center_y": 247.0,
+			"id": 15,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Richmond",
+			"neighbors": [
+				1,
+				7,
+				16,
+				26,
+				117
+			],
+			"supply_limit": 26,
+			"terrain": "urban"
+		},
+		{
+			"adjacent_sea_zones": [
+				117
+			],
+			"base_manpower": 4,
+			"base_tax": 4,
+			"center_x": 1053.0,
+			"center_y": 269.0,
+			"id": 16,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Charleston",
+			"neighbors": [
+				7,
+				15,
+				19,
+				117
+			],
+			"supply_limit": 20,
+			"terrain": "marsh"
+		},
+		{
+			"adjacent_sea_zones": [
+				108
+			],
+			"base_manpower": 5,
+			"base_tax": 5,
+			"center_x": 953.0,
+			"center_y": 289.0,
+			"id": 17,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Atlanta",
+			"neighbors": [
+				13,
+				19,
+				20,
+				22,
+				108
+			],
+			"supply_limit": 21,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [
+				107,
+				108
+			],
+			"base_manpower": 4,
+			"base_tax": 5,
+			"center_x": 811.0,
+			"center_y": 319.0,
+			"id": 18,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "New Orleans",
+			"neighbors": [
+				21,
+				22,
+				23,
+				25,
+				107,
+				108
+			],
+			"supply_limit": 21,
+			"terrain": "marsh"
+		},
+		{
+			"adjacent_sea_zones": [
+				108,
+				109,
+				117
+			],
+			"base_manpower": 3,
+			"base_tax": 4,
+			"center_x": 1011.0,
+			"center_y": 357.0,
+			"id": 19,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Savannah",
+			"neighbors": [
+				7,
+				13,
+				16,
+				17,
+				108,
+				109,
+				117
+			],
+			"supply_limit": 20,
+			"terrain": "marsh"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 4,
+			"base_tax": 4,
+			"center_x": 901.0,
+			"center_y": 251.0,
+			"id": 20,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Nashville",
+			"neighbors": [
+				5,
+				8,
+				13,
+				17,
+				21,
+				22
+			],
+			"supply_limit": 18,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 3,
+			"base_tax": 4,
+			"center_x": 835.0,
+			"center_y": 269.0,
+			"id": 21,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Memphis",
+			"neighbors": [
+				8,
+				18,
+				20,
+				22,
+				25
+			],
+			"supply_limit": 18,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [
+				108
+			],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 873.0,
+			"center_y": 299.0,
+			"id": 22,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Mobile",
+			"neighbors": [
+				17,
+				18,
+				20,
+				21,
+				108
+			],
+			"supply_limit": 19,
+			"terrain": "marsh"
+		},
+		{
+			"adjacent_sea_zones": [
+				107
+			],
+			"base_manpower": 3,
+			"base_tax": 4,
+			"center_x": 719.0,
+			"center_y": 321.0,
+			"id": 23,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Houston",
+			"neighbors": [
+				18,
+				24,
+				25,
+				39,
+				46,
+				107
+			],
+			"supply_limit": 20,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 3,
+			"base_tax": 4,
+			"center_x": 631.0,
+			"center_y": 267.0,
+			"id": 24,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Dallas",
+			"neighbors": [
+				11,
+				12,
+				23,
+				25,
+				39,
+				43
+			],
+			"supply_limit": 18,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 767.0,
+			"center_y": 271.0,
+			"id": 25,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Little Rock",
+			"neighbors": [
+				8,
+				12,
+				18,
+				21,
+				23,
+				24
+			],
+			"supply_limit": 17,
+			"terrain": "forest"
+		},
+		{
+			"adjacent_sea_zones": [
+				117
+			],
+			"base_manpower": 3,
+			"base_tax": 4,
+			"center_x": 1121.0,
+			"center_y": 247.0,
+			"id": 26,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Norfolk",
+			"neighbors": [
+				14,
+				15,
+				117
+			],
+			"supply_limit": 20,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 4,
+			"base_tax": 5,
+			"center_x": 1115.0,
+			"center_y": 67.0,
+			"id": 27,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Ottawa",
+			"neighbors": [
+				1,
+				2,
+				4,
+				7,
+				14,
+				28,
+				29
+			],
+			"supply_limit": 19,
+			"terrain": "forest"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 4,
+			"base_tax": 5,
+			"center_x": 1187.0,
+			"center_y": 129.0,
+			"id": 28,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Montreal",
+			"neighbors": [
+				2,
+				3,
+				27,
+				30
+			],
+			"supply_limit": 23,
+			"terrain": "urban"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 4,
+			"base_tax": 5,
+			"center_x": 985.0,
+			"center_y": 81.0,
+			"id": 29,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Toronto",
+			"neighbors": [
+				5,
+				6,
+				7,
+				27
+			],
+			"supply_limit": 19,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [
+				116
+			],
+			"base_manpower": 3,
+			"base_tax": 4,
+			"center_x": 1243.0,
+			"center_y": 63.0,
+			"id": 30,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Quebec",
+			"neighbors": [
+				3,
+				28,
+				31,
+				35,
+				116
+			],
+			"supply_limit": 20,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [
+				114,
+				115,
+				116
+			],
+			"base_manpower": 3,
+			"base_tax": 4,
+			"center_x": 1345.0,
+			"center_y": 115.0,
+			"id": 31,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Halifax",
+			"neighbors": [
+				3,
+				30,
+				35,
+				114,
+				115,
+				116
+			],
+			"supply_limit": 20,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 747.0,
+			"center_y": 71.0,
+			"id": 32,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Winnipeg",
+			"neighbors": [
+				5,
+				8,
+				11,
+				12,
+				36
+			],
+			"supply_limit": 17,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [
+				101
+			],
+			"base_manpower": 2,
+			"base_tax": 3,
+			"center_x": 157.0,
+			"center_y": 65.0,
+			"id": 33,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Vancouver",
+			"neighbors": [
+				9,
+				10,
+				34,
+				36,
+				101
+			],
+			"supply_limit": 17,
+			"terrain": "mountains"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 2,
+			"base_tax": 2,
+			"center_x": 313.0,
+			"center_y": 99.0,
+			"id": 34,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Calgary",
+			"neighbors": [
+				10,
+				11,
+				33,
+				36
+			],
+			"supply_limit": 14,
+			"terrain": "mountains"
+		},
+		{
+			"adjacent_sea_zones": [
+				115,
+				116,
+				118
+			],
+			"base_manpower": 2,
+			"base_tax": 2,
+			"center_x": 1465.0,
+			"center_y": 45.0,
+			"id": 35,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "St. John's",
+			"neighbors": [
+				30,
+				31,
+				115,
+				116,
+				118
+			],
+			"supply_limit": 18,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 2,
+			"base_tax": 2,
+			"center_x": 419.0,
+			"center_y": 51.0,
+			"id": 36,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Edmonton",
+			"neighbors": [
+				11,
+				32,
+				33,
+				34
+			],
+			"supply_limit": 16,
+			"terrain": "forest"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 5,
+			"base_tax": 6,
+			"center_x": 637.0,
+			"center_y": 465.0,
+			"id": 37,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Mexico City",
+			"neighbors": [
+				38,
+				39,
+				40,
+				41,
+				45,
+				46
+			],
+			"supply_limit": 24,
+			"terrain": "urban"
+		},
+		{
+			"adjacent_sea_zones": [
+				107
+			],
+			"base_manpower": 3,
+			"base_tax": 4,
+			"center_x": 681.0,
+			"center_y": 467.0,
+			"id": 38,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Veracruz",
+			"neighbors": [
+				37,
+				45,
+				46,
+				100,
+				107
+			],
+			"supply_limit": 20,
+			"terrain": "marsh"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 3,
+			"base_tax": 4,
+			"center_x": 603.0,
+			"center_y": 379.0,
+			"id": 39,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Monterrey",
+			"neighbors": [
+				23,
+				24,
+				37,
+				40,
+				43,
+				46
+			],
+			"supply_limit": 15,
+			"terrain": "desert"
+		},
+		{
+			"adjacent_sea_zones": [
+				103,
+				104
+			],
+			"base_manpower": 4,
+			"base_tax": 4,
+			"center_x": 547.0,
+			"center_y": 435.0,
+			"id": 40,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Guadalajara",
+			"neighbors": [
+				37,
+				39,
+				41,
+				43,
+				103,
+				104
+			],
+			"supply_limit": 20,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [
+				104
+			],
+			"base_manpower": 2,
+			"base_tax": 3,
+			"center_x": 609.0,
+			"center_y": 489.0,
+			"id": 41,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Acapulco",
+			"neighbors": [
+				37,
+				40,
+				45,
+				104
+			],
+			"supply_limit": 17,
+			"terrain": "mountains"
+		},
+		{
+			"adjacent_sea_zones": [
+				107,
+				108
+			],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 843.0,
+			"center_y": 463.0,
+			"id": 42,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Merida",
+			"neighbors": [
+				89,
+				94,
+				99,
+				100,
+				107,
+				108
+			],
+			"supply_limit": 19,
+			"terrain": "forest"
+		},
+		{
+			"adjacent_sea_zones": [
+				103,
+				104
+			],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 479.0,
+			"center_y": 327.0,
+			"id": 43,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Chihuahua",
+			"neighbors": [
+				11,
+				24,
+				39,
+				40,
+				44,
+				103,
+				104
+			],
+			"supply_limit": 16,
+			"terrain": "desert"
+		},
+		{
+			"adjacent_sea_zones": [
+				102,
+				103
+			],
+			"base_manpower": 2,
+			"base_tax": 3,
+			"center_x": 289.0,
+			"center_y": 259.0,
+			"id": 44,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Tijuana",
+			"neighbors": [
+				9,
+				10,
+				11,
+				43,
+				102,
+				103
+			],
+			"supply_limit": 16,
+			"terrain": "desert"
+		},
+		{
+			"adjacent_sea_zones": [
+				104
+			],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 673.0,
+			"center_y": 497.0,
+			"id": 45,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Oaxaca",
+			"neighbors": [
+				37,
+				38,
+				41,
+				100,
+				104
+			],
+			"supply_limit": 17,
+			"terrain": "mountains"
+		},
+		{
+			"adjacent_sea_zones": [
+				107
+			],
+			"base_manpower": 2,
+			"base_tax": 3,
+			"center_x": 647.0,
+			"center_y": 421.0,
+			"id": 46,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Tampico",
+			"neighbors": [
+				23,
+				37,
+				38,
+				39,
+				107
+			],
+			"supply_limit": 19,
+			"terrain": "marsh"
+		},
+		{
+			"adjacent_sea_zones": [
+				124
+			],
+			"base_manpower": 5,
+			"base_tax": 6,
+			"center_x": 1867.0,
+			"center_y": 965.0,
+			"id": 47,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Rio de Janeiro",
+			"neighbors": [
+				48,
+				54,
+				124
+			],
+			"supply_limit": 26,
+			"terrain": "urban"
+		},
+		{
+			"adjacent_sea_zones": [
+				123,
+				124
+			],
+			"base_manpower": 4,
+			"base_tax": 4,
+			"center_x": 1879.0,
+			"center_y": 881.0,
+			"id": 48,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Salvador",
+			"neighbors": [
+				47,
+				49,
+				53,
+				54,
+				123,
+				124
+			],
+			"supply_limit": 20,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [
+				122,
+				123
+			],
+			"base_manpower": 3,
+			"base_tax": 4,
+			"center_x": 1977.0,
+			"center_y": 835.0,
+			"id": 49,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Recife",
+			"neighbors": [
+				48,
+				53,
+				56,
+				122,
+				123
+			],
+			"supply_limit": 20,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 4,
+			"base_tax": 5,
+			"center_x": 1725.0,
+			"center_y": 947.0,
+			"id": 50,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Sao Paulo",
+			"neighbors": [
+				51,
+				54,
+				55
+			],
+			"supply_limit": 19,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [
+				121
+			],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 1727.0,
+			"center_y": 805.0,
+			"id": 51,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Belem",
+			"neighbors": [
+				50,
+				52,
+				53,
+				54,
+				55,
+				71,
+				121
+			],
+			"supply_limit": 19,
+			"terrain": "forest"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 2,
+			"base_tax": 3,
+			"center_x": 1445.0,
+			"center_y": 779.0,
+			"id": 52,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Manaus",
+			"neighbors": [
+				51,
+				55,
+				65,
+				68,
+				69,
+				70,
+				71,
+				79,
+				80
+			],
+			"supply_limit": 17,
+			"terrain": "forest"
+		},
+		{
+			"adjacent_sea_zones": [
+				121,
+				122
+			],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 1857.0,
+			"center_y": 791.0,
+			"id": 53,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Fortaleza",
+			"neighbors": [
+				48,
+				49,
+				51,
+				54,
+				56,
+				121,
+				122
+			],
+			"supply_limit": 19,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 3,
+			"base_tax": 4,
+			"center_x": 1803.0,
+			"center_y": 891.0,
+			"id": 54,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Belo Horizonte",
+			"neighbors": [
+				47,
+				48,
+				50,
+				51,
+				53
+			],
+			"supply_limit": 18,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 2,
+			"base_tax": 3,
+			"center_x": 1557.0,
+			"center_y": 903.0,
+			"id": 55,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Cuiaba",
+			"neighbors": [
+				50,
+				51,
+				52,
+				79
+			],
+			"supply_limit": 17,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [
+				122
+			],
+			"base_manpower": 2,
+			"base_tax": 3,
+			"center_x": 1971.0,
+			"center_y": 799.0,
+			"id": 56,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Natal",
+			"neighbors": [
+				49,
+				53,
+				122
+			],
+			"supply_limit": 19,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 4,
+			"base_tax": 5,
+			"center_x": 1187.0,
+			"center_y": 677.0,
+			"id": 57,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Bogota",
+			"neighbors": [
+				59,
+				60,
+				63,
+				64,
+				67,
+				80
+			],
+			"supply_limit": 17,
+			"terrain": "mountains"
+		},
+		{
+			"adjacent_sea_zones": [
+				111
+			],
+			"base_manpower": 3,
+			"base_tax": 4,
+			"center_x": 1143.0,
+			"center_y": 601.0,
+			"id": 58,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Cartagena",
+			"neighbors": [
+				59,
+				62,
+				111
+			],
+			"supply_limit": 20,
+			"terrain": "marsh"
+		},
+		{
+			"adjacent_sea_zones": [
+				105,
+				111
+			],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 1141.0,
+			"center_y": 639.0,
+			"id": 59,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Medellin",
+			"neighbors": [
+				57,
+				58,
+				60,
+				61,
+				62,
+				63,
+				105,
+				111
+			],
+			"supply_limit": 17,
+			"terrain": "mountains"
+		},
+		{
+			"adjacent_sea_zones": [
+				105
+			],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 1125.0,
+			"center_y": 675.0,
+			"id": 60,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Cali",
+			"neighbors": [
+				57,
+				59,
+				64,
+				105
+			],
+			"supply_limit": 19,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [
+				105,
+				110,
+				111
+			],
+			"base_manpower": 2,
+			"base_tax": 4,
+			"center_x": 1093.0,
+			"center_y": 615.0,
+			"id": 61,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Panama",
+			"neighbors": [
+				59,
+				97,
+				105,
+				110,
+				111
+			],
+			"supply_limit": 20,
+			"terrain": "forest"
+		},
+		{
+			"adjacent_sea_zones": [
+				111
+			],
+			"base_manpower": 2,
+			"base_tax": 3,
+			"center_x": 1171.0,
+			"center_y": 589.0,
+			"id": 62,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Barranquilla",
+			"neighbors": [
+				58,
+				59,
+				63,
+				66,
+				111
+			],
+			"supply_limit": 19,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 2,
+			"base_tax": 2,
+			"center_x": 1193.0,
+			"center_y": 621.0,
+			"id": 63,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Bucaramanga",
+			"neighbors": [
+				57,
+				59,
+				62,
+				66,
+				67
+			],
+			"supply_limit": 14,
+			"terrain": "mountains"
+		},
+		{
+			"adjacent_sea_zones": [
+				105
+			],
+			"base_manpower": 2,
+			"base_tax": 2,
+			"center_x": 1129.0,
+			"center_y": 725.0,
+			"id": 64,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Pasto",
+			"neighbors": [
+				57,
+				60,
+				76,
+				77,
+				80,
+				105
+			],
+			"supply_limit": 16,
+			"terrain": "mountains"
+		},
+		{
+			"adjacent_sea_zones": [
+				112
+			],
+			"base_manpower": 4,
+			"base_tax": 5,
+			"center_x": 1337.0,
+			"center_y": 599.0,
+			"id": 65,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Caracas",
+			"neighbors": [
+				52,
+				67,
+				68,
+				72,
+				80,
+				112
+			],
+			"supply_limit": 21,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [
+				111,
+				112
+			],
+			"base_manpower": 3,
+			"base_tax": 4,
+			"center_x": 1207.0,
+			"center_y": 583.0,
+			"id": 66,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Maracaibo",
+			"neighbors": [
+				62,
+				63,
+				67,
+				111,
+				112
+			],
+			"supply_limit": 20,
+			"terrain": "marsh"
+		},
+		{
+			"adjacent_sea_zones": [
+				112
+			],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 1285.0,
+			"center_y": 601.0,
+			"id": 67,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Valencia",
+			"neighbors": [
+				57,
+				63,
+				65,
+				66,
+				80,
+				112
+			],
+			"supply_limit": 19,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [
+				112
+			],
+			"base_manpower": 2,
+			"base_tax": 3,
+			"center_x": 1397.0,
+			"center_y": 651.0,
+			"id": 68,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Ciudad Bolivar",
+			"neighbors": [
+				52,
+				65,
+				69,
+				72,
+				112
+			],
+			"supply_limit": 19,
+			"terrain": "forest"
+		},
+		{
+			"adjacent_sea_zones": [
+				112,
+				120
+			],
+			"base_manpower": 2,
+			"base_tax": 3,
+			"center_x": 1489.0,
+			"center_y": 653.0,
+			"id": 69,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Georgetown",
+			"neighbors": [
+				52,
+				68,
+				70,
+				112,
+				120
+			],
+			"supply_limit": 19,
+			"terrain": "marsh"
+		},
+		{
+			"adjacent_sea_zones": [
+				120,
+				121
+			],
+			"base_manpower": 2,
+			"base_tax": 2,
+			"center_x": 1569.0,
+			"center_y": 671.0,
+			"id": 70,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Paramaribo",
+			"neighbors": [
+				52,
+				69,
+				71,
+				120,
+				121
+			],
+			"supply_limit": 18,
+			"terrain": "forest"
+		},
+		{
+			"adjacent_sea_zones": [
+				121
+			],
+			"base_manpower": 2,
+			"base_tax": 2,
+			"center_x": 1639.0,
+			"center_y": 695.0,
+			"id": 71,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Cayenne",
+			"neighbors": [
+				51,
+				52,
+				70,
+				121
+			],
+			"supply_limit": 18,
+			"terrain": "forest"
+		},
+		{
+			"adjacent_sea_zones": [
+				112
+			],
+			"base_manpower": 2,
+			"base_tax": 2,
+			"center_x": 1387.0,
+			"center_y": 589.0,
+			"id": 72,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Cumana",
+			"neighbors": [
+				65,
+				68,
+				112
+			],
+			"supply_limit": 18,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [
+				106
+			],
+			"base_manpower": 4,
+			"base_tax": 5,
+			"center_x": 1139.0,
+			"center_y": 865.0,
+			"id": 73,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Lima",
+			"neighbors": [
+				74,
+				75,
+				76,
+				80,
+				106
+			],
+			"supply_limit": 25,
+			"terrain": "urban"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 1223.0,
+			"center_y": 865.0,
+			"id": 74,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Cusco",
+			"neighbors": [
+				73,
+				75,
+				79,
+				80
+			],
+			"supply_limit": 15,
+			"terrain": "mountains"
+		},
+		{
+			"adjacent_sea_zones": [
+				106
+			],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 1241.0,
+			"center_y": 931.0,
+			"id": 75,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Arequipa",
+			"neighbors": [
+				73,
+				74,
+				79,
+				106
+			],
+			"supply_limit": 17,
+			"terrain": "mountains"
+		},
+		{
+			"adjacent_sea_zones": [
+				106
+			],
+			"base_manpower": 2,
+			"base_tax": 3,
+			"center_x": 1089.0,
+			"center_y": 813.0,
+			"id": 76,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Trujillo",
+			"neighbors": [
+				64,
+				73,
+				77,
+				78,
+				80,
+				106
+			],
+			"supply_limit": 16,
+			"terrain": "desert"
+		},
+		{
+			"adjacent_sea_zones": [
+				105
+			],
+			"base_manpower": 3,
+			"base_tax": 4,
+			"center_x": 1075.0,
+			"center_y": 721.0,
+			"id": 77,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Quito",
+			"neighbors": [
+				64,
+				76,
+				78,
+				105
+			],
+			"supply_limit": 18,
+			"terrain": "mountains"
+		},
+		{
+			"adjacent_sea_zones": [
+				105,
+				106
+			],
+			"base_manpower": 2,
+			"base_tax": 3,
+			"center_x": 1059.0,
+			"center_y": 765.0,
+			"id": 78,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Guayaquil",
+			"neighbors": [
+				76,
+				77,
+				105,
+				106
+			],
+			"supply_limit": 19,
+			"terrain": "marsh"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 1343.0,
+			"center_y": 907.0,
+			"id": 79,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "La Paz",
+			"neighbors": [
+				52,
+				55,
+				74,
+				75,
+				80
+			],
+			"supply_limit": 15,
+			"terrain": "mountains"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 2,
+			"base_tax": 2,
+			"center_x": 1191.0,
+			"center_y": 775.0,
+			"id": 80,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Iquitos",
+			"neighbors": [
+				52,
+				57,
+				64,
+				65,
+				67,
+				73,
+				74,
+				76,
+				79
+			],
+			"supply_limit": 16,
+			"terrain": "forest"
+		},
+		{
+			"adjacent_sea_zones": [
+				108,
+				109,
+				110
+			],
+			"base_manpower": 4,
+			"base_tax": 5,
+			"center_x": 1013.0,
+			"center_y": 425.0,
+			"id": 81,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Havana",
+			"neighbors": [
+				82,
+				83,
+				87,
+				108,
+				109,
+				110
+			],
+			"supply_limit": 25,
+			"terrain": "urban"
+		},
+		{
+			"adjacent_sea_zones": [
+				109,
+				110,
+				111,
+				113
+			],
+			"base_manpower": 2,
+			"base_tax": 3,
+			"center_x": 1087.0,
+			"center_y": 439.0,
+			"id": 82,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Santiago de Cuba",
+			"neighbors": [
+				81,
+				84,
+				109,
+				110,
+				111,
+				113
+			],
+			"supply_limit": 19,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [
+				110,
+				111
+			],
+			"base_manpower": 2,
+			"base_tax": 3,
+			"center_x": 1091.0,
+			"center_y": 483.0,
+			"id": 83,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Kingston",
+			"neighbors": [
+				81,
+				110,
+				111
+			],
+			"supply_limit": 19,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [
+				111,
+				113
+			],
+			"base_manpower": 2,
+			"base_tax": 3,
+			"center_x": 1225.0,
+			"center_y": 473.0,
+			"id": 84,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Port-au-Prince",
+			"neighbors": [
+				82,
+				85,
+				111,
+				113
+			],
+			"supply_limit": 17,
+			"terrain": "mountains"
+		},
+		{
+			"adjacent_sea_zones": [
+				111,
+				112,
+				113
+			],
+			"base_manpower": 2,
+			"base_tax": 3,
+			"center_x": 1249.0,
+			"center_y": 473.0,
+			"id": 85,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Santo Domingo",
+			"neighbors": [
+				84,
+				86,
+				111,
+				112,
+				113
+			],
+			"supply_limit": 19,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [
+				112
+			],
+			"base_manpower": 2,
+			"base_tax": 3,
+			"center_x": 1323.0,
+			"center_y": 483.0,
+			"id": 86,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "San Juan",
+			"neighbors": [
+				85,
+				88,
+				112
+			],
+			"supply_limit": 19,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [
+				109,
+				113
+			],
+			"base_manpower": 1,
+			"base_tax": 2,
+			"center_x": 1087.0,
+			"center_y": 399.0,
+			"id": 87,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Nassau",
+			"neighbors": [
+				81,
+				109,
+				113
+			],
+			"supply_limit": 18,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [
+				112
+			],
+			"base_manpower": 1,
+			"base_tax": 2,
+			"center_x": 1441.0,
+			"center_y": 507.0,
+			"id": 88,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Port of Spain",
+			"neighbors": [
+				86,
+				112
+			],
+			"supply_limit": 18,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [
+				104,
+				105
+			],
+			"base_manpower": 3,
+			"base_tax": 4,
+			"center_x": 817.0,
+			"center_y": 515.0,
+			"id": 89,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Guatemala City",
+			"neighbors": [
+				42,
+				90,
+				94,
+				100,
+				104,
+				105
+			],
+			"supply_limit": 18,
+			"terrain": "mountains"
+		},
+		{
+			"adjacent_sea_zones": [
+				105,
+				106
+			],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 851.0,
+			"center_y": 533.0,
+			"id": 90,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "San Salvador",
+			"neighbors": [
+				89,
+				91,
+				94,
+				95,
+				96,
+				105,
+				106
+			],
+			"supply_limit": 19,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [
+				105,
+				110
+			],
+			"base_manpower": 2,
+			"base_tax": 3,
+			"center_x": 893.0,
+			"center_y": 535.0,
+			"id": 91,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Tegucigalpa",
+			"neighbors": [
+				90,
+				92,
+				93,
+				95,
+				96,
+				105,
+				110
+			],
+			"supply_limit": 17,
+			"terrain": "mountains"
+		},
+		{
+			"adjacent_sea_zones": [
+				105
+			],
+			"base_manpower": 2,
+			"base_tax": 3,
+			"center_x": 927.0,
+			"center_y": 561.0,
+			"id": 92,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Managua",
+			"neighbors": [
+				91,
+				93,
+				96,
+				105
+			],
+			"supply_limit": 19,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [
+				105,
+				110
+			],
+			"base_manpower": 2,
+			"base_tax": 3,
+			"center_x": 951.0,
+			"center_y": 579.0,
+			"id": 93,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "San Jose",
+			"neighbors": [
+				91,
+				92,
+				95,
+				96,
+				98,
+				105,
+				110
+			],
+			"supply_limit": 17,
+			"terrain": "mountains"
+		},
+		{
+			"adjacent_sea_zones": [
+				108,
+				110
+			],
+			"base_manpower": 2,
+			"base_tax": 2,
+			"center_x": 855.0,
+			"center_y": 489.0,
+			"id": 94,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Belize",
+			"neighbors": [
+				42,
+				89,
+				90,
+				95,
+				99,
+				108,
+				110
+			],
+			"supply_limit": 18,
+			"terrain": "forest"
+		},
+		{
+			"adjacent_sea_zones": [
+				110
+			],
+			"base_manpower": 2,
+			"base_tax": 2,
+			"center_x": 871.0,
+			"center_y": 527.0,
+			"id": 95,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "San Pedro Sula",
+			"neighbors": [
+				90,
+				91,
+				93,
+				94,
+				110
+			],
+			"supply_limit": 18,
+			"terrain": "forest"
+		},
+		{
+			"adjacent_sea_zones": [
+				105,
+				106
+			],
+			"base_manpower": 2,
+			"base_tax": 2,
+			"center_x": 899.0,
+			"center_y": 553.0,
+			"id": 96,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Leon",
+			"neighbors": [
+				90,
+				91,
+				92,
+				93,
+				105,
+				106
+			],
+			"supply_limit": 18,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [
+				105,
+				110
+			],
+			"base_manpower": 2,
+			"base_tax": 3,
+			"center_x": 1043.0,
+			"center_y": 605.0,
+			"id": 97,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Colon",
+			"neighbors": [
+				61,
+				98,
+				105,
+				110
+			],
+			"supply_limit": 19,
+			"terrain": "marsh"
+		},
+		{
+			"adjacent_sea_zones": [
+				105,
+				110
+			],
+			"base_manpower": 2,
+			"base_tax": 2,
+			"center_x": 985.0,
+			"center_y": 603.0,
+			"id": 98,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "David",
+			"neighbors": [
+				93,
+				97,
+				105,
+				110
+			],
+			"supply_limit": 18,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [
+				108
+			],
+			"base_manpower": 2,
+			"base_tax": 2,
+			"center_x": 881.0,
+			"center_y": 451.0,
+			"id": 99,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Cancun",
+			"neighbors": [
+				42,
+				94,
+				108
+			],
+			"supply_limit": 18,
+			"terrain": "marsh"
+		},
+		{
+			"adjacent_sea_zones": [
+				104,
+				107
+			],
+			"base_manpower": 2,
+			"base_tax": 2,
+			"center_x": 779.0,
+			"center_y": 501.0,
+			"id": 100,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Villahermosa",
+			"neighbors": [
+				38,
+				42,
+				45,
+				89,
+				104,
+				107
+			],
+			"supply_limit": 18,
+			"terrain": "marsh"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 69.0,
+			"center_y": 223.0,
+			"id": 101,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Northeast Pacific",
+			"neighbors": [
+				9,
+				33,
+				102
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 155.0,
+			"center_y": 409.0,
+			"id": 102,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "California Current",
+			"neighbors": [
+				9,
+				44,
+				101,
+				103,
+				104
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 331.0,
+			"center_y": 429.0,
+			"id": 103,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Gulf of California",
+			"neighbors": [
+				40,
+				43,
+				44,
+				102,
+				104
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 453.0,
+			"center_y": 671.0,
+			"id": 104,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Mexican Pacific",
+			"neighbors": [
+				40,
+				41,
+				43,
+				45,
+				89,
+				100,
+				102,
+				103,
+				105,
+				106
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 833.0,
+			"center_y": 637.0,
+			"id": 105,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Panama Pacific",
+			"neighbors": [
+				59,
+				60,
+				61,
+				64,
+				77,
+				78,
+				89,
+				90,
+				91,
+				92,
+				93,
+				96,
+				97,
+				98,
+				104,
+				106,
+				110
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 797.0,
+			"center_y": 867.0,
+			"id": 106,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Peru Current",
+			"neighbors": [
+				73,
+				75,
+				76,
+				78,
+				90,
+				96,
+				104,
+				105
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 753.0,
+			"center_y": 407.0,
+			"id": 107,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Western Gulf of Mexico",
+			"neighbors": [
+				18,
+				23,
+				38,
+				42,
+				46,
+				100,
+				108
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 911.0,
+			"center_y": 389.0,
+			"id": 108,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Eastern Gulf of Mexico",
+			"neighbors": [
+				17,
+				18,
+				19,
+				22,
+				42,
+				81,
+				94,
+				99,
+				107,
+				109,
+				110
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 1055.0,
+			"center_y": 399.0,
+			"id": 109,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Florida Strait",
+			"neighbors": [
+				19,
+				81,
+				82,
+				87,
+				108,
+				110,
+				113,
+				117
+			],
+			"supply_limit": 0,
+			"terrain": "strait"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 1037.0,
+			"center_y": 513.0,
+			"id": 110,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Western Caribbean",
+			"neighbors": [
+				61,
+				81,
+				82,
+				83,
+				91,
+				93,
+				94,
+				95,
+				97,
+				98,
+				105,
+				108,
+				109,
+				111
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 1149.0,
+			"center_y": 523.0,
+			"id": 111,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Central Caribbean",
+			"neighbors": [
+				58,
+				59,
+				61,
+				62,
+				66,
+				82,
+				83,
+				84,
+				85,
+				110,
+				112,
+				113
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 1493.0,
+			"center_y": 499.0,
+			"id": 112,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Eastern Caribbean",
+			"neighbors": [
+				65,
+				66,
+				67,
+				68,
+				69,
+				72,
+				85,
+				86,
+				88,
+				111,
+				113,
+				114,
+				119,
+				120
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 1189.0,
+			"center_y": 359.0,
+			"id": 113,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Bahamas Sea",
+			"neighbors": [
+				82,
+				84,
+				85,
+				87,
+				109,
+				111,
+				112,
+				114,
+				117
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 1321.0,
+			"center_y": 267.0,
+			"id": 114,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Mid-Atlantic West",
+			"neighbors": [
+				2,
+				3,
+				4,
+				31,
+				112,
+				113,
+				115,
+				117,
+				119
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 1525.0,
+			"center_y": 213.0,
+			"id": 115,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "North Atlantic West",
+			"neighbors": [
+				31,
+				35,
+				114,
+				116,
+				118,
+				119
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 1469.0,
+			"center_y": 93.0,
+			"id": 116,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Gulf of St. Lawrence",
+			"neighbors": [
+				30,
+				31,
+				35,
+				115,
+				117,
+				118
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 1119.0,
+			"center_y": 309.0,
+			"id": 117,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Hudson Bay",
+			"neighbors": [
+				4,
+				14,
+				15,
+				16,
+				19,
+				26,
+				109,
+				113,
+				114,
+				116
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 1797.0,
+			"center_y": 149.0,
+			"id": 118,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Labrador Sea",
+			"neighbors": [
+				35,
+				115,
+				116,
+				119
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 1645.0,
+			"center_y": 353.0,
+			"id": 119,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Sargasso Sea",
+			"neighbors": [
+				112,
+				114,
+				115,
+				118,
+				120,
+				122
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 1731.0,
+			"center_y": 529.0,
+			"id": 120,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Tropical Atlantic",
+			"neighbors": [
+				69,
+				70,
+				112,
+				119,
+				121,
+				122
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 1815.0,
+			"center_y": 673.0,
+			"id": 121,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Guiana Current",
+			"neighbors": [
+				51,
+				53,
+				70,
+				71,
+				120,
+				122
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 1957.0,
+			"center_y": 709.0,
+			"id": 122,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Northeast Brazil Sea",
+			"neighbors": [
+				49,
+				53,
+				56,
+				119,
+				120,
+				121,
+				123
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 1975.0,
+			"center_y": 909.0,
+			"id": 123,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "South Atlantic",
+			"neighbors": [
+				48,
+				49,
+				122,
+				124
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 1935.0,
+			"center_y": 975.0,
+			"id": 124,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Rio de Janeiro Sea",
+			"neighbors": [
+				47,
+				48,
+				123
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		}
+	],
+	"schema_version": "1.0.0",
+	"sea_count": 24
+}

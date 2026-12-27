@@ -1,0 +1,298 @@
+{
+	"events": [
+		{
+			"choices": [
+				{
+					"effects": {
+						"stability": 0.02,
+						"treasury": 170
+					},
+					"flavor": "Build a deep wartime treasury reserve.",
+					"label": "Tax Ocean Freight"
+				},
+				{
+					"effects": {
+						"research_progress": 26,
+						"treasury": 55
+					},
+					"flavor": "Accelerate global logistics doctrine.",
+					"label": "Fund Overseas Research"
+				}
+			],
+			"description": "Shipping lanes across the Atlantic, Suez, and Panama surge with raw materials and manufactured exports.",
+			"id": "global_trade_boom",
+			"title": "Global Maritime Trade Boom",
+			"triggers": {
+				"min_turn": 2,
+				"once_per_campaign": true,
+				"random_chance": 0.55
+			}
+		},
+		{
+			"choices": [
+				{
+					"effects": {
+						"relations_delta": 10,
+						"research_progress": 24,
+						"treasury": -70
+					},
+					"flavor": "Boost research and maritime goodwill.",
+					"label": "Upgrade Canal Locks"
+				},
+				{
+					"effects": {
+						"relations_delta": -10,
+						"treasury": 135
+					},
+					"flavor": "Raise silver despite diplomatic grumbling.",
+					"label": "Levy Heavy Transit Tolls"
+				}
+			],
+			"description": "Naval planners request emergency funding to expand canal locks and speed fleet transfers between oceans.",
+			"id": "panama_canal_transit",
+			"title": "Interoceanic Canal Priority",
+			"triggers": {
+				"min_turn": 2,
+				"once_per_campaign": true,
+				"random_chance": 0.5
+			}
+		},
+		{
+			"choices": [
+				{
+					"effects": {
+						"spawn_regiment": "armor",
+						"treasury": -105
+					},
+					"flavor": "Raise armor at the capital.",
+					"label": "Deploy Tank Corps"
+				},
+				{
+					"effects": {
+						"research_progress": 24,
+						"stability": 0.02,
+						"treasury": -45
+					},
+					"flavor": "Speed up military doctrine research.",
+					"label": "Refine Combined Arms"
+				}
+			],
+			"description": "Generals push for mass-produced tank divisions capable of crossing vast continental plains.",
+			"id": "continental_armor_drive",
+			"title": "Armored Mechanization Act",
+			"triggers": {
+				"at_war": true,
+				"min_turn": 3,
+				"once_per_campaign": true,
+				"random_chance": 0.55
+			}
+		},
+		{
+			"choices": [
+				{
+					"effects": {
+						"research_progress": 28,
+						"stability": 0.03,
+						"treasury": -60
+					},
+					"flavor": "Advance aviation and morale.",
+					"label": "Commission Scout Wings"
+				},
+				{
+					"effects": {
+						"stability": 0.02,
+						"treasury": 115
+					},
+					"flavor": "Monetize passenger airlines.",
+					"label": "License Commercial Routes"
+				}
+			],
+			"description": "Long-range flying boats complete nonstop ocean crossings, revolutionizing strategic reconnaissance.",
+			"id": "pacific_air_mail",
+			"title": "Transoceanic Aviation Breakthrough",
+			"triggers": {
+				"min_turn": 3,
+				"once_per_campaign": true,
+				"random_chance": 0.5
+			}
+		},
+		{
+			"choices": [
+				{
+					"effects": {
+						"relations_delta": 14,
+						"stability": 0.05,
+						"treasury": 45
+					},
+					"flavor": "Improve foreign relations and stability.",
+					"label": "Sign Stabilization Pact"
+				},
+				{
+					"effects": {
+						"relations_delta": -10,
+						"treasury": 130
+					},
+					"flavor": "Short-term treasury boost.",
+					"label": "Protect Domestic Tariffs"
+				}
+			],
+			"description": "Central banks meet to curb tariff wars and steady industrial credit across hemispheres.",
+			"id": "world_monetary_accord",
+			"title": "Currency Stabilization Accord",
+			"triggers": {
+				"at_war": false,
+				"min_turn": 2,
+				"once_per_campaign": true,
+				"random_chance": 0.55
+			}
+		},
+		{
+			"choices": [
+				{
+					"effects": {
+						"research_progress": 18,
+						"stability": 0.04,
+						"treasury": -75
+					},
+					"flavor": "Steady reserves and boost science.",
+					"label": "Secure Long-Term Leases"
+				},
+				{
+					"effects": {
+						"relations_delta": -14,
+						"treasury": 155
+					},
+					"flavor": "Surge revenue at diplomatic cost.",
+					"label": "Nationalize Output"
+				}
+			],
+			"description": "Rival syndicates bid fiercely over petroleum reserves vital to mechanized fleets and armor.",
+			"id": "oil_concession_dispute",
+			"title": "Strategic Oil Concession Crisis",
+			"triggers": {
+				"min_turn": 4,
+				"once_per_campaign": true,
+				"random_chance": 0.5
+			}
+		},
+		{
+			"choices": [
+				{
+					"effects": {
+						"stability": 0.06,
+						"treasury": -55,
+						"war_exhaustion": -0.07
+					},
+					"flavor": "Reduce war exhaustion sharply.",
+					"label": "Rally National Unity"
+				},
+				{
+					"effects": {
+						"manpower": 4200,
+						"war_exhaustion": 0.02
+					},
+					"flavor": "Call up reserve manpower.",
+					"label": "Launch Volunteer Drive"
+				}
+			],
+			"description": "A synchronized radio speech unites far-flung provinces and eases war-weary households.",
+			"id": "global_radio_address",
+			"title": "Worldwide Shortwave Broadcast",
+			"triggers": {
+				"min_turn": 4,
+				"min_war_exhaustion": 0.05,
+				"once_per_campaign": true,
+				"random_chance": 0.55
+			}
+		},
+		{
+			"choices": [
+				{
+					"effects": {
+						"spawn_regiment": "artillery",
+						"treasury": -85
+					},
+					"flavor": "Deploy guns at the capital.",
+					"label": "Equip Artillery Battery"
+				},
+				{
+					"effects": {
+						"relations_delta": 6,
+						"treasury": 140
+					},
+					"flavor": "Bolster the treasury quickly.",
+					"label": "Sell Surplus Munitions"
+				}
+			],
+			"description": "Overburdened shipyards and munitions plants accept emergency orders for artillery and ammunition.",
+			"id": "industrial_lend_lease",
+			"title": "Arsenal Export Program",
+			"triggers": {
+				"at_war": true,
+				"min_turn": 3,
+				"once_per_campaign": true,
+				"random_chance": 0.5
+			}
+		},
+		{
+			"choices": [
+				{
+					"effects": {
+						"stability": 0.04,
+						"treasury": -70
+					},
+					"flavor": "Protect supply integrity.",
+					"label": "Reinforce Escort Squadrons"
+				},
+				{
+					"effects": {
+						"treasury": 40,
+						"war_exhaustion": 0.02
+					},
+					"flavor": "Save silver with minor strain.",
+					"label": "Reroute Through Milder Seas"
+				}
+			],
+			"description": "Winter gales threaten shipping across northern oceans, straining escort crews and timber docks.",
+			"id": "arctic_convoy_hazard",
+			"title": "High-Latitude Convoy Storms",
+			"triggers": {
+				"min_turn": 5,
+				"once_per_campaign": true,
+				"random_chance": 0.45
+			}
+		},
+		{
+			"choices": [
+				{
+					"effects": {
+						"relations_delta": 10,
+						"stability": 0.06,
+						"treasury": -65,
+						"war_exhaustion": -0.08
+					},
+					"flavor": "Lower exhaustion and lift morale.",
+					"label": "Join Humanitarian Accord"
+				},
+				{
+					"effects": {
+						"manpower": 3000,
+						"stability": -0.03
+					},
+					"flavor": "Keep full wartime mobilization.",
+					"label": "Stay the Strategic Course"
+				}
+			],
+			"description": "International delegates propose grain shipments and hospital treaties to calm global turmoil.",
+			"id": "world_relief_summit",
+			"title": "Geneva Relief Summit",
+			"triggers": {
+				"min_turn": 6,
+				"min_war_exhaustion": 0.08,
+				"once_per_campaign": true,
+				"random_chance": 0.55
+			}
+		}
+	],
+	"schema_version": "1.0.0"
+}

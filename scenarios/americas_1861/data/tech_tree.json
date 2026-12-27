@@ -1,0 +1,239 @@
+{
+	"branches": [
+		{
+			"id": "military",
+			"name": "Rifled Warfare"
+		},
+		{
+			"id": "industrial",
+			"name": "Rail & Industry"
+		},
+		{
+			"id": "naval",
+			"name": "Ironclad Navy"
+		},
+		{
+			"id": "aviation",
+			"name": "Telegraph & Balloons"
+		}
+	],
+	"schema_version": "1.0.0",
+	"technologies": [
+		{
+			"branch": "military",
+			"cost_rp": 30,
+			"description": "Timber abatis and earthwork trenches fortify defending corps.",
+			"id": "trench_warfare",
+			"modifiers": {
+				"max_entrench_bonus": 0.1
+			},
+			"name": "Entrenched Rifle Pits",
+			"prereqs": [],
+			"tier": 1
+		},
+		{
+			"branch": "military",
+			"cost_rp": 45,
+			"description": "Spencer carbines and fast raids shatter unguarded flanks.",
+			"id": "blitzkrieg",
+			"modifiers": {
+				"armor_breakthrough_bonus": 0.2
+			},
+			"name": "Repeating Cavalry Raids",
+			"prereqs": [
+				"trench_warfare"
+			],
+			"tier": 2
+		},
+		{
+			"branch": "military",
+			"cost_rp": 65,
+			"description": "Heavy banded siege guns tear through brick and earthen forts.",
+			"id": "combined_arms",
+			"modifiers": {
+				"artillery_fort_damage_bonus": 0.25
+			},
+			"name": "Parrott Rifled Artillery",
+			"prereqs": [
+				"blitzkrieg"
+			],
+			"tier": 3
+		},
+		{
+			"branch": "military",
+			"cost_rp": 85,
+			"description": "Standardized rail depots lower standing army upkeep.",
+			"id": "elite_logistics",
+			"modifiers": {
+				"upkeep_discount": 0.15
+			},
+			"name": "Quartermaster Bureaus",
+			"prereqs": [
+				"combined_arms"
+			],
+			"tier": 4
+		},
+		{
+			"branch": "industrial",
+			"cost_rp": 30,
+			"description": "Horse-drawn harvesters free rural laborers for enlistment.",
+			"id": "mechanized_farming",
+			"modifiers": {
+				"manpower_regen_bonus": 0.2
+			},
+			"name": "Mechanical Reapers",
+			"prereqs": [],
+			"tier": 1
+		},
+		{
+			"branch": "industrial",
+			"cost_rp": 45,
+			"description": "Expanded foundries raise national tax receipts by 20%.",
+			"id": "heavy_industry",
+			"modifiers": {
+				"tax_bonus": 0.2
+			},
+			"name": "Bessemer Steel Mills",
+			"prereqs": [
+				"mechanized_farming"
+			],
+			"tier": 2
+		},
+		{
+			"branch": "industrial",
+			"cost_rp": 65,
+			"description": "Treasury notes unlock surge wartime financing.",
+			"id": "war_bonds",
+			"modifiers": {
+				"wartime_tax_bonus": 0.25
+			},
+			"name": "Greenbacks & War Bonds",
+			"prereqs": [
+				"heavy_industry"
+			],
+			"tier": 3
+		},
+		{
+			"branch": "industrial",
+			"cost_rp": 85,
+			"description": "Unified trunk lines add +2 supply capacity in every state.",
+			"id": "efficient_supply",
+			"modifiers": {
+				"supply_limit_bonus": 2.0
+			},
+			"name": "Standard-Gauge Railroads",
+			"prereqs": [
+				"war_bonds"
+			],
+			"tier": 4
+		},
+		{
+			"branch": "naval",
+			"cost_rp": 30,
+			"description": "Turreted steam rams boost fleet attack and defense power.",
+			"id": "ironclads",
+			"modifiers": {
+				"fleet_power_bonus": 0.2
+			},
+			"name": "Casemate Ironclads",
+			"prereqs": [],
+			"tier": 1
+		},
+		{
+			"branch": "naval",
+			"cost_rp": 45,
+			"description": "Shallow-draft transports halve amphibious landing penalties.",
+			"id": "landing_craft",
+			"modifiers": {
+				"amphibious_penalty_scale": 0.5
+			},
+			"name": "River Gunboat Barges",
+			"prereqs": [
+				"ironclads"
+			],
+			"tier": 2
+		},
+		{
+			"branch": "naval",
+			"cost_rp": 65,
+			"description": "Tight coastal cordons choke an extra 30% tax from blockaded ports.",
+			"id": "naval_blockade",
+			"modifiers": {
+				"blockade_tax_penalty_bonus": 0.3
+			},
+			"name": "Anaconda Blockade",
+			"prereqs": [
+				"landing_craft"
+			],
+			"tier": 3
+		},
+		{
+			"branch": "naval",
+			"cost_rp": 85,
+			"description": "Steam machine shops cut recurring naval upkeep by 20%.",
+			"id": "blue_water_navy",
+			"modifiers": {
+				"fleet_upkeep_discount": 0.2
+			},
+			"name": "Federal Navy Yards",
+			"prereqs": [
+				"naval_blockade"
+			],
+			"tier": 4
+		},
+		{
+			"branch": "aviation",
+			"cost_rp": 30,
+			"description": "Hydrogen observation balloons extend recon range by 1 hop.",
+			"id": "recon_planes",
+			"modifiers": {
+				"air_range_bonus": 1.0
+			},
+			"name": "Signal Balloon Corps",
+			"prereqs": [],
+			"tier": 1
+		},
+		{
+			"branch": "aviation",
+			"cost_rp": 45,
+			"description": "Spotted indirect artillery adds +10% ground support.",
+			"id": "dive_bombers",
+			"modifiers": {
+				"ground_support_bonus": 0.1
+			},
+			"name": "Balloon-Directed Fire",
+			"prereqs": [
+				"recon_planes"
+			],
+			"tier": 2
+		},
+		{
+			"branch": "aviation",
+			"cost_rp": 65,
+			"description": "Rapid wire warnings blunt enemy support damage by 35%.",
+			"id": "radar_defense",
+			"modifiers": {
+				"enemy_air_support_reduction": 0.35
+			},
+			"name": "Field Telegraph Nets",
+			"prereqs": [
+				"dive_bombers"
+			],
+			"tier": 3
+		},
+		{
+			"branch": "aviation",
+			"cost_rp": 85,
+			"description": "Coordinated observation wings raise superiority by 20%.",
+			"id": "air_doctrine",
+			"modifiers": {
+				"air_superiority_bonus": 0.2
+			},
+			"name": "Unified Signal Service",
+			"prereqs": [
+				"radar_defense"
+			],
+			"tier": 4
+		}
+	]
+}

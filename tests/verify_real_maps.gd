@@ -1,17 +1,21 @@
 extends SceneTree
 ## Verification suite for the real-world Natural Earth 50m built-in scenarios:
+##   - world_1936      ("Global Domination: 1936")
 ##   - europe_1936     ("Storm Over Europe: 1936")
+##   - americas_1861   ("House Divided: 1861")
 ##   - east_asia_1860  ("Dragon & Chrysanthemum: 1860")
-## Plus discovery check across all 4 built-in campaigns.
+## Plus curated Atlas discovery check across all 6 built-in campaigns.
 
 var _failures: int = 0
 
 
 func _init() -> void:
-	print("=== Real-World Theaters Verification Suite ===")
+	print("=== Real-World Theaters Verification Suite (v2.0 World Atlas) ===")
 	_check_engine_mvc_purity()
-	_check_discovery_all_four()
+	_check_discovery_all_six()
+	_check_world_1936()
 	_check_europe_1936()
+	_check_americas_1861()
 	_check_east_asia_1860()
 
 	if _failures == 0:
@@ -52,25 +56,33 @@ func _check_engine_mvc_purity() -> void:
 	print("[OK] MVC purity verified across %d engine scripts." % checked)
 
 
-func _check_discovery_all_four() -> void:
+func _check_discovery_all_six() -> void:
 	var disc: Dictionary = DataLoader.discover_scenarios()
 	var scens: Array = disc.get("scenarios", []) as Array
 	var warns: Array = disc.get("warnings", []) as Array
 	_assert_true(warns.is_empty(), "Unexpected scenario discovery warnings: %s" % [str(warns)])
 	var expected_titles: Array[String] = [
 		"Shattered Crowns — 1936",
+		"Global Domination: 1936",
+		"Storm Over Europe: 1936",
+		"House Divided: 1861",
 		"Dragon & Chrysanthemum: 1860",
 		"Gunpowder Empires: 1526",
-		"Storm Over Europe: 1936",
 	]
 	var counts: Dictionary = {}
+	var titles_in_order: Array[String] = []
 	for sc_v: Variant in scens:
 		var t: String = String((sc_v as Dictionary).get("title", ""))
 		counts[t] = int(counts.get(t, 0)) + 1
+		titles_in_order.append(t)
 	for req: String in expected_titles:
 		_assert_true(int(counts.get(req, 0)) == 1, "Expected exactly 1 '%s', got %d" % [req, int(counts.get(req, 0))])
+	_assert_true(scens.size() >= expected_titles.size(), "Expected >= %d scenarios, got %d" % [expected_titles.size(), scens.size()])
+	for i: int in range(expected_titles.size()):
+		if i < titles_in_order.size():
+			_assert_true(titles_in_order[i] == expected_titles[i], "Atlas order mismatch at %d: expected '%s', got '%s'" % [i, expected_titles[i], titles_in_order[i]])
 	_assert_true(String((scens[0] as Dictionary).get("id", "")) == "default", "Default campaign must remain first")
-	print("[OK] discover_scenarios() lists all 4 campaigns cleanly (0 warnings, 0 duplicates).")
+	print("[OK] discover_scenarios() lists all 6 campaigns in curated Atlas order (0 warnings, 0 duplicates).")
 
 
 func _check_common_real_map(slug: String, exp_year: int, exp_month: int, exp_date: String, exp_player: String) -> Dictionary:
@@ -139,6 +151,28 @@ func _run_15_turn_smoke(slug: String, w: WorldState) -> void:
 	print("[OK] [%s] 15-turn AI smoke test valid: end_date=%s, battles=%d, armies=%d, fleets=%d." % [slug, w.get_date_string(), battles, w.armies.size(), w.fleets.size()])
 
 
+func _check_world_1936() -> void:
+	var ctx: Dictionary = _check_common_real_map("world_1936", 1936, 1, "JAN 1936", "usa")
+	if ctx.is_empty():
+		return
+	var w: WorldState = ctx["world"] as WorldState
+	var by_name: Dictionary = ctx["by_name"] as Dictionary
+	var sfo: ProvinceData = by_name["San Francisco"] as ProvinceData
+	var was: ProvinceData = by_name["Washington"] as ProvinceData
+	var lon: ProvinceData = by_name["London"] as ProvinceData
+	var mos: ProvinceData = by_name["Moscow"] as ProvinceData
+	var tok: ProvinceData = by_name["Tokyo"] as ProvinceData
+	var cai: ProvinceData = by_name["Cairo"] as ProvinceData
+	var cpt: ProvinceData = by_name["Cape Town"] as ProvinceData
+	_assert_true(sfo.center_x < was.center_x and was.center_x < lon.center_x and lon.center_x < mos.center_x and mos.center_x < tok.center_x, "World 1936 W->E ordering failed")
+	_assert_true(lon.center_y < cai.center_y and cai.center_y < cpt.center_y, "World 1936 N->S ordering failed")
+	_assert_true(DiplomacyEngine.is_at_war(w, "japan", "china"), "Expected japan/china AT_WAR")
+	_assert_true(DiplomacyEngine.get_status(w, "usa", "britain") == DiplomacyEngine.STATUS_ALLIED, "Expected usa/britain ALLIED")
+	_assert_true(DiplomacyEngine.get_status(w, "germany", "britain") == DiplomacyEngine.STATUS_TRUCE, "Expected germany/britain TRUCE")
+	print("[OK] [world_1936] 2048x1024 map, 124/124 centroids, global geography, diplomacy & 10 events verified.")
+	_run_15_turn_smoke("world_1936", w)
+
+
 func _check_europe_1936() -> void:
 	var ctx: Dictionary = _check_common_real_map("europe_1936", 1936, 1, "JAN 1936", "britain")
 	if ctx.is_empty():
@@ -161,6 +195,34 @@ func _check_europe_1936() -> void:
 	_run_15_turn_smoke("europe_1936", w)
 
 
+func _check_americas_1861() -> void:
+	var ctx: Dictionary = _check_common_real_map("americas_1861", 1861, 4, "APR 1861", "union")
+	if ctx.is_empty():
+		return
+	var w: WorldState = ctx["world"] as WorldState
+	var by_name: Dictionary = ctx["by_name"] as Dictionary
+	var sfo: ProvinceData = by_name["San Francisco"] as ProvinceData
+	var chi: ProvinceData = by_name["Chicago"] as ProvinceData
+	var was: ProvinceData = by_name["Washington"] as ProvinceData
+	var ott: ProvinceData = by_name["Ottawa"] as ProvinceData
+	var ric: ProvinceData = by_name["Richmond"] as ProvinceData
+	var hav: ProvinceData = by_name["Havana"] as ProvinceData
+	var bog: ProvinceData = by_name["Bogota"] as ProvinceData
+	var rio: ProvinceData = by_name["Rio de Janeiro"] as ProvinceData
+	_assert_true(sfo.center_x < chi.center_x and chi.center_x < was.center_x, "Americas W->E ordering failed")
+	_assert_true(ott.center_y < was.center_y and was.center_y < ric.center_y and ric.center_y < hav.center_y and hav.center_y < bog.center_y and bog.center_y < rio.center_y, "Americas N->S ordering failed")
+	_assert_true(DiplomacyEngine.is_at_war(w, "union", "csa"), "Expected union/csa AT_WAR")
+	_assert_true(w.get_unit_display_name("infantry") == "Infantry Corps", "Expected 1861 Infantry Corps")
+	_assert_true(w.get_unit_display_name("fleet") == "Ironclad Fleet", "Expected 1861 Ironclad Fleet")
+	_assert_true(w.get_unit_display_name("air_wing") == "Signal Balloons", "Expected 1861 Signal Balloons")
+	_assert_true(TechEngine.get_all_techs(w).size() == 16, "Expected 16 americas_1861 techs")
+	var trench_def: Dictionary = TechEngine.get_tech_def(w, "trench_warfare")
+	_assert_true(String(trench_def.get("name", "")) == "Entrenched Rifle Pits", "Expected americas_1861 trench_warfare='Entrenched Rifle Pits', got '%s'" % String(trench_def.get("name", "")))
+	_assert_true(PolicyEngine.get_all_policies(w).size() == 6, "Expected 6 americas_1861 policies")
+	print("[OK] [americas_1861] 2048x1024 map, 124/124 centroids, geography, diplomacy, unit labels, 16 techs, 6 policies & 10 events verified.")
+	_run_15_turn_smoke("americas_1861", w)
+
+
 func _check_east_asia_1860() -> void:
 	var ctx: Dictionary = _check_common_real_map("east_asia_1860", 1860, 4, "APR 1860", "japan")
 	if ctx.is_empty():
@@ -181,5 +243,11 @@ func _check_east_asia_1860() -> void:
 	_assert_true(w.get_unit_display_name("infantry") == "Rifle Banners", "Expected 1860 Rifle Banners")
 	_assert_true(w.get_unit_display_name("fleet") == "Steam Frigates", "Expected 1860 Steam Frigates")
 	_assert_true(w.get_unit_display_name("air_wing") == "Recon Balloons", "Expected 1860 Recon Balloons")
-	print("[OK] [east_asia_1860] 2048x1024 map, 124/124 centroids, geography, diplomacy, unit labels & 10 events verified.")
+	_assert_true(TechEngine.get_all_techs(w).size() == 16, "Expected 16 east_asia_1860 techs")
+	var trench_def: Dictionary = TechEngine.get_tech_def(w, "trench_warfare")
+	_assert_true(String(trench_def.get("name", "")) == "Bamboo & Earthworks", "Expected east_asia_1860 trench_warfare='Bamboo & Earthworks', got '%s'" % String(trench_def.get("name", "")))
+	_assert_true(PolicyEngine.get_all_policies(w).size() == 6, "Expected 6 east_asia_1860 policies")
+	var prop_name: String = String((w.policy_defs.get("propaganda_campaign", {}) as Dictionary).get("name", ""))
+	_assert_true(prop_name == "Imperial Rescript", "Expected east_asia_1860 propaganda_campaign='Imperial Rescript', got '%s'" % prop_name)
+	print("[OK] [east_asia_1860] 2048x1024 map, 124/124 centroids, geography, diplomacy, unit labels, 16 techs, 6 policies & 10 events verified.")
 	_run_15_turn_smoke("east_asia_1860", w)

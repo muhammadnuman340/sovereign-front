@@ -1,0 +1,239 @@
+{
+	"branches": [
+		{
+			"id": "military",
+			"name": "Rifled Banners & Cannon"
+		},
+		{
+			"id": "industrial",
+			"name": "Self-Strengthening & Trade"
+		},
+		{
+			"id": "naval",
+			"name": "Steam & Treaty Fleet"
+		},
+		{
+			"id": "aviation",
+			"name": "Signal Corps & Balloons"
+		}
+	],
+	"schema_version": "1.0.0",
+	"technologies": [
+		{
+			"branch": "military",
+			"cost_rp": 30,
+			"description": "Layered field redoubts and volley ranks sharpen defensive resistance.",
+			"id": "trench_warfare",
+			"modifiers": {
+				"max_entrench_bonus": 0.1
+			},
+			"name": "Bamboo & Earthworks",
+			"prereqs": [],
+			"tier": 1
+		},
+		{
+			"branch": "military",
+			"cost_rp": 45,
+			"description": "Fast banner cavalry sweep broken rifle lines before reserves reform.",
+			"id": "blitzkrieg",
+			"modifiers": {
+				"armor_breakthrough_bonus": 0.2
+			},
+			"name": "Shock Lancer Wings",
+			"prereqs": [
+				"trench_warfare"
+			],
+			"tier": 2
+		},
+		{
+			"branch": "military",
+			"cost_rp": 65,
+			"description": "Breech-loading field cannon dismantle masonry walls and coastal forts.",
+			"id": "combined_arms",
+			"modifiers": {
+				"artillery_fort_damage_bonus": 0.25
+			},
+			"name": "Armstrong Rifled Guns",
+			"prereqs": [
+				"blitzkrieg"
+			],
+			"tier": 3
+		},
+		{
+			"branch": "military",
+			"cost_rp": 85,
+			"description": "Standardized rice and powder magazines lower standing army upkeep.",
+			"id": "elite_logistics",
+			"modifiers": {
+				"upkeep_discount": 0.15
+			},
+			"name": "Imperial Commissariat",
+			"prereqs": [
+				"combined_arms"
+			],
+			"tier": 4
+		},
+		{
+			"branch": "industrial",
+			"cost_rp": 30,
+			"description": "Expanded canal networks boost rural grain surplus and manpower.",
+			"id": "mechanized_farming",
+			"modifiers": {
+				"manpower_regen_bonus": 0.2
+			},
+			"name": "Irrigated Terrace Reform",
+			"prereqs": [],
+			"tier": 1
+		},
+		{
+			"branch": "industrial",
+			"cost_rp": 45,
+			"description": "State arsenals and export looms raise recurring national revenue.",
+			"id": "heavy_industry",
+			"modifiers": {
+				"tax_bonus": 0.2
+			},
+			"name": "Arsenal & Silk Works",
+			"prereqs": [
+				"mechanized_farming"
+			],
+			"tier": 2
+		},
+		{
+			"branch": "industrial",
+			"cost_rp": 65,
+			"description": "Wartime transit duties unlock surge silver during prolonged conflict.",
+			"id": "war_bonds",
+			"modifiers": {
+				"wartime_tax_bonus": 0.25
+			},
+			"name": "Customs Likin Levies",
+			"prereqs": [
+				"heavy_industry"
+			],
+			"tier": 3
+		},
+		{
+			"branch": "industrial",
+			"cost_rp": 85,
+			"description": "River paddle-steamers add +2 supply capacity across every province.",
+			"id": "efficient_supply",
+			"modifiers": {
+				"supply_limit_bonus": 2.0
+			},
+			"name": "Grand Canal Steam Barges",
+			"prereqs": [
+				"war_bonds"
+			],
+			"tier": 4
+		},
+		{
+			"branch": "naval",
+			"cost_rp": 30,
+			"description": "Plated hulls and pivot rifles boost naval combat strength.",
+			"id": "ironclads",
+			"modifiers": {
+				"fleet_power_bonus": 0.2
+			},
+			"name": "Armored Gunboats",
+			"prereqs": [],
+			"tier": 1
+		},
+		{
+			"branch": "naval",
+			"cost_rp": 45,
+			"description": "Shallow-draft landing boats halve amphibious assault penalties.",
+			"id": "landing_craft",
+			"modifiers": {
+				"amphibious_penalty_scale": 0.5
+			},
+			"name": "River Assault Sampans",
+			"prereqs": [
+				"ironclads"
+			],
+			"tier": 2
+		},
+		{
+			"branch": "naval",
+			"cost_rp": 65,
+			"description": "Steam cruisers choke an extra 30% tariff tax from blockaded coasts.",
+			"id": "naval_blockade",
+			"modifiers": {
+				"blockade_tax_penalty_bonus": 0.3
+			},
+			"name": "Treaty Port Blockade",
+			"prereqs": [
+				"landing_craft"
+			],
+			"tier": 3
+		},
+		{
+			"branch": "naval",
+			"cost_rp": 85,
+			"description": "Fortified naval yards reduce recurring fleet upkeep by 20%.",
+			"id": "blue_water_navy",
+			"modifiers": {
+				"fleet_upkeep_discount": 0.2
+			},
+			"name": "Drydock & Coaling Depots",
+			"prereqs": [
+				"naval_blockade"
+			],
+			"tier": 4
+		},
+		{
+			"branch": "aviation",
+			"cost_rp": 30,
+			"description": "Tethered spotters extend scouting and mission range by 1 hop.",
+			"id": "recon_planes",
+			"modifiers": {
+				"air_range_bonus": 1.0
+			},
+			"name": "High-Altitude Balloons",
+			"prereqs": [],
+			"tier": 1
+		},
+		{
+			"branch": "aviation",
+			"cost_rp": 45,
+			"description": "Long-range incendiary barrages add +10% ground support power.",
+			"id": "dive_bombers",
+			"modifiers": {
+				"ground_support_bonus": 0.1
+			},
+			"name": "Congreve Rocket Batteries",
+			"prereqs": [
+				"recon_planes"
+			],
+			"tier": 2
+		},
+		{
+			"branch": "aviation",
+			"cost_rp": 65,
+			"description": "Early warning cables blunt enemy support damage by 35%.",
+			"id": "radar_defense",
+			"modifiers": {
+				"enemy_air_support_reduction": 0.35
+			},
+			"name": "Coastal Telegraph Nets",
+			"prereqs": [
+				"dive_bombers"
+			],
+			"tier": 3
+		},
+		{
+			"branch": "aviation",
+			"cost_rp": 85,
+			"description": "Coordinated observation wings raise superiority strength by 20%.",
+			"id": "air_doctrine",
+			"modifiers": {
+				"air_superiority_bonus": 0.2
+			},
+			"name": "Integrated Signal Staff",
+			"prereqs": [
+				"radar_defense"
+			],
+			"tier": 4
+		}
+	]
+}

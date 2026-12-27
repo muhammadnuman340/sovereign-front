@@ -609,6 +609,35 @@ def build_scenario(gj, cfg):
         (data_dir / "units.json").write_text(
             json.dumps(base_units, indent="\t", sort_keys=True) + "\n", encoding="utf-8"
         )
+    if "tech_overrides" in cfg:
+        base_tech = json.loads((REPO_ROOT / "data" / "tech_tree.json").read_text(encoding="utf-8"))
+        bmap = cfg["tech_overrides"].get("branches", {})
+        tmap = cfg["tech_overrides"].get("technologies", {})
+        for b in base_tech.get("branches", []):
+            if b["id"] in bmap:
+                b["name"] = bmap[b["id"]]
+        for t in base_tech.get("technologies", []):
+            if t["id"] in tmap:
+                t["name"] = tmap[t["id"]]["name"]
+                t["description"] = tmap[t["id"]]["description"]
+        (data_dir / "tech_tree.json").write_text(
+            json.dumps(base_tech, indent="\t", sort_keys=True) + "\n", encoding="utf-8"
+        )
+    if "policy_overrides" in cfg:
+        base_pol = json.loads((REPO_ROOT / "data" / "policies.json").read_text(encoding="utf-8"))
+        imap = cfg["policy_overrides"].get("ideologies", {})
+        pmap = cfg["policy_overrides"].get("policies", {})
+        for ik, iv in imap.items():
+            if ik in base_pol.get("ideologies", {}):
+                base_pol["ideologies"][ik]["name"] = iv["name"]
+                base_pol["ideologies"][ik]["description"] = iv["description"]
+        for p in base_pol.get("policies", []):
+            if p["id"] in pmap:
+                p["name"] = pmap[p["id"]]["name"]
+                p["description"] = pmap[p["id"]]["description"]
+        (data_dir / "policies.json").write_text(
+            json.dumps(base_pol, indent="\t", sort_keys=True) + "\n", encoding="utf-8"
+        )
 
     # Diagnostic full-theater composite PNG.
     nat_colors = {n["id"]: hex_to_rgb(n["color_hex"]) for n in cfg["nations"]}
@@ -1091,6 +1120,522 @@ EAST_ASIA_1860 = {
         {"id": "monsoon_supply_strain", "title": "Monsoon Floods on Supply Roads", "description": "Swollen rivers wash out bridge approaches, stranding ammunition carts and exhausting garrison troops.", "triggers": {"min_turn": 5, "min_war_exhaustion": 0.06, "random_chance": 0.55, "once_per_campaign": True}, "choices": [{"label": "Release Relief Grain", "flavor": "Ease war exhaustion and protect stability.", "effects": {"treasury": -75, "war_exhaustion": -0.07, "stability": 0.05}}, {"label": "Levy Forced Labor", "flavor": "Keep the offensive moving at heavy strain.", "effects": {"treasury": 75, "manpower": -1200, "war_exhaustion": 0.03}}]},
         {"id": "imperial_foundry_opening", "title": "Coastal Arsenal Commissioned", "description": "New brick foundries begin casting bronze and iron cannon barrels without relying on distant imports.", "triggers": {"min_turn": 4, "min_provinces": 6, "random_chance": 0.50, "once_per_campaign": True}, "choices": [{"label": "Cast Reserve Field Guns", "flavor": "Equip a battery at the capital.", "effects": {"treasury": -80, "spawn_regiment": "artillery", "research_progress": 10}}, {"label": "Expand Metallurgy Schools", "flavor": "Push research progress ahead.", "effects": {"treasury": -40, "research_progress": 26, "stability": 0.03}}]},
     ],
+    "tech_overrides": {
+        "branches": {
+            "military": "Rifled Banners & Cannon",
+            "industrial": "Self-Strengthening & Trade",
+            "naval": "Steam & Treaty Fleet",
+            "aviation": "Signal Corps & Balloons",
+        },
+        "technologies": {
+            "trench_warfare": {"name": "Bamboo & Earthworks", "description": "Layered field redoubts and volley ranks sharpen defensive resistance."},
+            "blitzkrieg": {"name": "Shock Lancer Wings", "description": "Fast banner cavalry sweep broken rifle lines before reserves reform."},
+            "combined_arms": {"name": "Armstrong Rifled Guns", "description": "Breech-loading field cannon dismantle masonry walls and coastal forts."},
+            "elite_logistics": {"name": "Imperial Commissariat", "description": "Standardized rice and powder magazines lower standing army upkeep."},
+            "mechanized_farming": {"name": "Irrigated Terrace Reform", "description": "Expanded canal networks boost rural grain surplus and manpower."},
+            "heavy_industry": {"name": "Arsenal & Silk Works", "description": "State arsenals and export looms raise recurring national revenue."},
+            "war_bonds": {"name": "Customs Likin Levies", "description": "Wartime transit duties unlock surge silver during prolonged conflict."},
+            "efficient_supply": {"name": "Grand Canal Steam Barges", "description": "River paddle-steamers add +2 supply capacity across every province."},
+            "ironclads": {"name": "Armored Gunboats", "description": "Plated hulls and pivot rifles boost naval combat strength."},
+            "landing_craft": {"name": "River Assault Sampans", "description": "Shallow-draft landing boats halve amphibious assault penalties."},
+            "naval_blockade": {"name": "Treaty Port Blockade", "description": "Steam cruisers choke an extra 30% tariff tax from blockaded coasts."},
+            "blue_water_navy": {"name": "Drydock & Coaling Depots", "description": "Fortified naval yards reduce recurring fleet upkeep by 20%."},
+            "recon_planes": {"name": "High-Altitude Balloons", "description": "Tethered spotters extend scouting and mission range by 1 hop."},
+            "dive_bombers": {"name": "Congreve Rocket Batteries", "description": "Long-range incendiary barrages add +10% ground support power."},
+            "radar_defense": {"name": "Coastal Telegraph Nets", "description": "Early warning cables blunt enemy support damage by 35%."},
+            "air_doctrine": {"name": "Integrated Signal Staff", "description": "Coordinated observation wings raise superiority strength by 20%."},
+        },
+    },
+    "policy_overrides": {
+        "ideologies": {
+            "empire": {"name": "Imperial Dynasty", "description": "Ancient bureaucracies marshal deep treasuries and vast manpower pools."},
+            "autocracy": {"name": "Shogunate / Crown", "description": "Disciplined samurai or royal retinues trim upkeep under fire."},
+            "republic": {"name": "Maritime Republic", "description": "Merchant councils expand customs taxes, trade, and scholarship."},
+            "coalition": {"name": "Reformist Movement", "description": "Popular leagues lift commercial wealth and diplomatic alignment."},
+        },
+        "policies": {
+            "war_tax_relief": {"name": "Grain Remission Edict", "description": "Cut wartime rice levies to calm provinces and restore stability."},
+            "propaganda_campaign": {"name": "Imperial Rescript", "description": "Circulate edicts and broadsheets to ease war exhaustion steadily."},
+            "mass_conscription": {"name": "Militia Banner Callup", "description": "Raise peasant rifle levies across every prefecture."},
+            "martial_law": {"name": "Garrison Curfew Decree", "description": "Deploy patrol banners in occupied towns to halt partisan unrest."},
+            "industrial_mobilization": {"name": "Self-Strengthening Arsenals", "description": "Fund foundries and foreign instructors to boost tax and research."},
+            "diplomatic_corps": {"name": "Treaty Port Envoys", "description": "Dispatch bilingual missions to smooth relations with regional powers."},
+        },
+    },
+}
+
+
+# =====================================================================
+# SCENARIO 3: GLOBAL DOMINATION: 1936 (FULL REAL WORLD MAP)
+# =====================================================================
+WORLD_1936 = {
+    "slug": "world_1936",
+    "title": "Global Domination: 1936",
+    "description": "January 1936: Full real-world atlas spanning every continent, 10 global powers, and 24 connected oceans linked by Suez and Panama.",
+    "bounds": (-168.0, 178.0, -54.0, 70.0),
+    "seed": 193601,
+    "start_year": 1936,
+    "start_month": 1,
+    "player_nation_id": "usa",
+    "caspian_mask": True,
+    "sea_anchors": [(-140.0, 35.0), (-40.0, 35.0), (15.0, 35.0), (75.0, -20.0), (155.0, -35.0)],
+    "nations": [
+        {"id": "usa", "name": "United States", "adjective": "American", "color_hex": "#3B6EB5", "ideology": "republic", "flag_pattern": "canton", "flag_colors": ["#1D3B6B", "#B83B3B", "#F2EDE4"], "treasury": 620, "manpower": 78000, "cap_regs": 3, "border_regs": 2},
+        {"id": "britain", "name": "British Empire", "adjective": "British", "color_hex": "#C44545", "ideology": "empire", "flag_pattern": "canton", "flag_colors": ["#1E3F66", "#C44545", "#F2EAD3"], "treasury": 600, "manpower": 74000, "cap_regs": 3, "border_regs": 2},
+        {"id": "france", "name": "French Empire", "adjective": "French", "color_hex": "#3A7CA5", "ideology": "republic", "flag_pattern": "tricolor_v", "flag_colors": ["#234A82", "#EDE6D6", "#B33636"], "treasury": 520, "manpower": 62000, "cap_regs": 2, "border_regs": 2},
+        {"id": "germany", "name": "Axis Europe", "adjective": "Axis", "color_hex": "#4E5863", "ideology": "autocracy", "flag_pattern": "tricolor_h", "flag_colors": ["#1E2228", "#EDE6D6", "#A62E2E"], "treasury": 580, "manpower": 76000, "cap_regs": 3, "border_regs": 2},
+        {"id": "soviet", "name": "Soviet Union", "adjective": "Soviet", "color_hex": "#A32626", "ideology": "empire", "flag_pattern": "bicolor_star", "flag_colors": ["#A32626", "#7D1B1B", "#E8C547"], "treasury": 560, "manpower": 92000, "cap_regs": 3, "border_regs": 2},
+        {"id": "japan", "name": "Empire of Japan", "adjective": "Japanese", "color_hex": "#D1495B", "ideology": "autocracy", "flag_pattern": "bicolor_star", "flag_colors": ["#F2EDE4", "#D1495B", "#D1495B"], "treasury": 510, "manpower": 60000, "cap_regs": 3, "border_regs": 2},
+        {"id": "china", "name": "Republic of China", "adjective": "Chinese", "color_hex": "#D4A528", "ideology": "republic", "flag_pattern": "bicolor_star", "flag_colors": ["#2B4F8A", "#D4A528", "#F2EDE4"], "treasury": 450, "manpower": 88000, "cap_regs": 2, "border_regs": 2},
+        {"id": "brazil", "name": "South American Pact", "adjective": "SouthAm", "color_hex": "#2E8B57", "ideology": "coalition", "flag_pattern": "saltire", "flag_colors": ["#2E8B57", "#E8C547", "#1F4F8C"], "treasury": 470, "manpower": 58000, "cap_regs": 2, "border_regs": 2},
+        {"id": "mexico", "name": "Latin Federation", "adjective": "Latin", "color_hex": "#C97832", "ideology": "republic", "flag_pattern": "tricolor_v", "flag_colors": ["#2E7D4F", "#F2EDE4", "#C97832"], "treasury": 420, "manpower": 50000, "cap_regs": 2, "border_regs": 2},
+        {"id": "middle_east", "name": "Afro-Eurasian League", "adjective": "League", "color_hex": "#8A5CA8", "ideology": "coalition", "flag_pattern": "tricolor_h", "flag_colors": ["#5B3A75", "#EDE6D6", "#C8A44D"], "treasury": 490, "manpower": 66000, "cap_regs": 2, "border_regs": 2},
+    ],
+    "land_seeds": [
+        # usa (10)
+        ("usa", "Washington", -77.04, 38.91, "urban", True, 7, 6, True),
+        ("usa", "New York", -74.01, 40.71, "urban", True, 7, 6, False),
+        ("usa", "Chicago", -87.63, 41.88, "plains", True, 6, 5, False),
+        ("usa", "Los Angeles", -118.24, 34.05, "hills", True, 6, 5, False),
+        ("usa", "San Francisco", -122.42, 37.77, "hills", False, 5, 4, False),
+        ("usa", "Houston", -95.37, 29.76, "plains", False, 5, 4, False),
+        ("usa", "Miami", -80.19, 25.76, "marsh", False, 4, 3, False),
+        ("usa", "Seattle", -122.33, 47.61, "forest", False, 4, 4, False),
+        ("usa", "Anchorage", -149.90, 61.22, "mountains", False, 3, 2, False),
+        ("usa", "Honolulu", -157.86, 21.31, "hills", True, 3, 2, False),
+        # britain (13)
+        ("britain", "London", -0.12, 51.51, "urban", True, 7, 6, True),
+        ("britain", "Ottawa", -75.70, 45.42, "forest", False, 4, 4, False),
+        ("britain", "Montreal", -73.57, 45.50, "plains", False, 4, 4, False),
+        ("britain", "Toronto", -79.38, 43.65, "plains", False, 5, 4, False),
+        ("britain", "Cairo", 31.24, 30.04, "desert", True, 5, 4, False),
+        ("britain", "Cape Town", 18.42, -33.92, "hills", True, 4, 3, False),
+        ("britain", "Delhi", 77.21, 28.61, "urban", True, 6, 6, False),
+        ("britain", "Bombay", 72.88, 19.08, "plains", False, 5, 5, False),
+        ("britain", "Calcutta", 88.36, 22.57, "marsh", True, 5, 5, False),
+        ("britain", "Singapore", 103.82, 1.35, "urban", True, 5, 3, False),
+        ("britain", "Sydney", 151.21, -33.87, "plains", True, 5, 4, False),
+        ("britain", "Melbourne", 144.96, -37.81, "plains", False, 4, 3, False),
+        ("britain", "Auckland", 174.76, -36.85, "hills", False, 3, 2, False),
+        # france (7)
+        ("france", "Paris", 2.35, 48.86, "urban", True, 7, 5, True),
+        ("france", "Marseille", 5.37, 43.30, "hills", False, 5, 4, False),
+        ("france", "Algiers", 3.06, 36.75, "desert", False, 3, 3, False),
+        ("france", "Casablanca", -7.59, 33.57, "desert", False, 3, 3, False),
+        ("france", "Dakar", -17.45, 14.69, "desert", False, 3, 2, False),
+        ("france", "Saigon", 106.63, 10.82, "marsh", True, 4, 3, False),
+        ("france", "Antananarivo", 47.51, -18.88, "hills", False, 3, 2, False),
+        # germany (9)
+        ("germany", "Berlin", 13.40, 52.52, "urban", True, 7, 6, True),
+        ("germany", "Munich", 11.58, 48.14, "hills", False, 5, 4, False),
+        ("germany", "Vienna", 16.37, 48.21, "urban", False, 5, 4, False),
+        ("germany", "Rome", 12.50, 41.90, "urban", True, 6, 5, False),
+        ("germany", "Milan", 9.19, 45.46, "plains", False, 5, 4, False),
+        ("germany", "Naples", 14.27, 40.85, "hills", False, 4, 4, False),
+        ("germany", "Tripoli", 13.19, 32.89, "desert", False, 3, 2, False),
+        ("germany", "Madrid", -3.70, 40.42, "hills", False, 4, 4, False),
+        ("germany", "Warsaw", 21.01, 52.23, "plains", True, 5, 4, False),
+        # soviet (12)
+        ("soviet", "Moscow", 37.62, 55.76, "urban", True, 7, 7, True),
+        ("soviet", "Leningrad", 30.34, 59.93, "marsh", True, 5, 5, False),
+        ("soviet", "Kiev", 30.52, 50.45, "plains", False, 5, 5, False),
+        ("soviet", "Stalingrad", 44.51, 48.71, "plains", True, 5, 5, False),
+        ("soviet", "Baku", 49.87, 40.41, "hills", False, 4, 4, False),
+        ("soviet", "Sverdlovsk", 60.61, 56.84, "mountains", False, 4, 4, False),
+        ("soviet", "Novosibirsk", 82.93, 55.01, "forest", False, 4, 4, False),
+        ("soviet", "Irkutsk", 104.28, 52.29, "forest", False, 3, 3, False),
+        ("soviet", "Vladivostok", 131.89, 43.12, "hills", True, 4, 3, False),
+        ("soviet", "Tashkent", 69.24, 41.30, "desert", False, 3, 3, False),
+        ("soviet", "Almaty", 76.89, 43.24, "mountains", False, 3, 3, False),
+        ("soviet", "Yakutsk", 129.74, 62.03, "forest", False, 2, 2, False),
+        # japan (8)
+        ("japan", "Tokyo", 139.69, 35.69, "urban", True, 7, 6, True),
+        ("japan", "Osaka", 135.50, 34.69, "plains", False, 5, 4, False),
+        ("japan", "Sapporo", 141.35, 43.06, "forest", False, 3, 3, False),
+        ("japan", "Seoul", 126.98, 37.57, "hills", True, 4, 4, False),
+        ("japan", "Mukden", 123.43, 41.80, "plains", False, 4, 4, False),
+        ("japan", "Taipei", 121.56, 25.03, "hills", False, 4, 3, False),
+        ("japan", "Okinawa", 127.68, 26.21, "hills", False, 2, 2, False),
+        ("japan", "Manila", 120.98, 14.60, "hills", True, 4, 3, False),
+        # china (10)
+        ("china", "Nanking", 118.80, 32.06, "urban", True, 6, 6, True),
+        ("china", "Peking", 116.41, 39.90, "urban", True, 6, 6, False),
+        ("china", "Shanghai", 121.47, 31.23, "urban", True, 6, 5, False),
+        ("china", "Canton", 113.26, 23.13, "plains", False, 5, 5, False),
+        ("china", "Chongqing", 106.55, 29.56, "mountains", False, 4, 5, False),
+        ("china", "Wuhan", 114.30, 30.59, "plains", False, 5, 5, False),
+        ("china", "Xian", 108.94, 34.34, "hills", False, 4, 4, False),
+        ("china", "Chengdu", 104.07, 30.57, "plains", False, 4, 4, False),
+        ("china", "Urumqi", 87.62, 43.83, "desert", False, 2, 3, False),
+        ("china", "Lhasa", 91.11, 29.65, "mountains", False, 2, 2, False),
+        # brazil (10)
+        ("brazil", "Rio de Janeiro", -43.17, -22.91, "urban", True, 6, 5, True),
+        ("brazil", "Sao Paulo", -46.63, -23.55, "hills", False, 5, 4, False),
+        ("brazil", "Buenos Aires", -58.38, -34.60, "plains", True, 5, 4, False),
+        ("brazil", "Santiago", -70.65, -33.45, "mountains", False, 4, 3, False),
+        ("brazil", "Lima", -77.04, -12.05, "mountains", True, 4, 3, False),
+        ("brazil", "Bogota", -74.07, 4.71, "mountains", False, 4, 3, False),
+        ("brazil", "Caracas", -66.90, 10.48, "hills", False, 4, 3, False),
+        ("brazil", "Quito", -78.47, -0.18, "mountains", False, 3, 2, False),
+        ("brazil", "La Paz", -68.12, -16.50, "mountains", False, 3, 2, False),
+        ("brazil", "Manaus", -60.02, -3.12, "forest", False, 3, 2, False),
+        # mexico (7)
+        ("mexico", "Mexico City", -99.13, 19.43, "urban", True, 5, 5, True),
+        ("mexico", "Guadalajara", -103.35, 20.66, "hills", False, 4, 3, False),
+        ("mexico", "Monterrey", -100.32, 25.69, "desert", False, 4, 3, False),
+        ("mexico", "Havana", -82.37, 23.11, "plains", True, 4, 3, False),
+        ("mexico", "Panama", -79.52, 8.98, "forest", True, 4, 2, False),
+        ("mexico", "Guatemala", -90.51, 14.63, "mountains", False, 3, 2, False),
+        ("mexico", "Santo Domingo", -69.93, 18.49, "hills", False, 3, 2, False),
+        # middle_east (14)
+        ("middle_east", "Istanbul", 28.98, 41.01, "urban", True, 6, 5, True),
+        ("middle_east", "Ankara", 32.86, 39.93, "hills", False, 4, 4, False),
+        ("middle_east", "Tehran", 51.39, 35.69, "mountains", True, 5, 4, False),
+        ("middle_east", "Baghdad", 44.37, 33.31, "desert", False, 4, 4, False),
+        ("middle_east", "Riyadh", 46.72, 24.71, "desert", False, 3, 3, False),
+        ("middle_east", "Addis Ababa", 38.76, 9.01, "mountains", False, 3, 3, False),
+        ("middle_east", "Nairobi", 36.82, -1.29, "hills", False, 3, 3, False),
+        ("middle_east", "Lagos", 3.38, 6.52, "forest", False, 4, 4, False),
+        ("middle_east", "Kinshasa", 15.27, -4.44, "forest", False, 3, 3, False),
+        ("middle_east", "Bangkok", 100.50, 13.76, "marsh", False, 4, 3, False),
+        ("britain", "Jakarta", 106.85, -6.21, "forest", True, 4, 3, False),
+        ("germany", "Stockholm", 18.07, 59.33, "forest", False, 4, 3, False),
+        ("middle_east", "Athens", 23.73, 37.98, "hills", False, 4, 3, False),
+        ("middle_east", "Belgrade", 20.46, 44.81, "plains", False, 4, 3, False),
+    ],
+    "sea_seeds": [
+        ("North Pacific West", 155.0, 35.0, "sea"),
+        ("North Pacific East", -138.0, 38.0, "sea"),
+        ("Central Pacific", -155.0, 12.0, "sea"),
+        ("South Pacific West", -158.0, -25.0, "sea"),
+        ("South Pacific East", -98.0, -25.0, "sea"),
+        ("Bering Sea", -165.0, 58.0, "sea"),
+        ("Arctic Atlantic", -25.0, 62.0, "sea"),
+        ("North Atlantic West", -55.0, 38.0, "sea"),
+        ("North Atlantic East", -18.0, 42.0, "sea"),
+        ("Caribbean Sea", -75.0, 15.0, "sea"),
+        ("Gulf of Mexico", -90.0, 25.0, "sea"),
+        ("Central Atlantic", -32.0, 10.0, "sea"),
+        ("South Atlantic West", -38.0, -32.0, "sea"),
+        ("South Atlantic East", 0.0, -25.0, "sea"),
+        ("North Sea", 3.5, 56.0, "sea"),
+        ("Mediterranean West", 6.0, 38.5, "sea"),
+        ("Mediterranean East", 26.0, 34.5, "sea"),
+        ("Red Sea", 38.0, 20.0, "sea"),
+        ("Arabian Sea", 64.0, 14.0, "sea"),
+        ("Bay of Bengal", 88.0, 14.0, "sea"),
+        ("South China Sea", 114.0, 14.0, "sea"),
+        ("Sea of Japan", 134.0, 39.0, "sea"),
+        ("Indian Ocean South", 78.0, -26.0, "sea"),
+        ("Tasman Sea", 162.0, -36.0, "sea"),
+    ],
+    "extra_sea_links": [
+        (101, 102), (101, 103), (101, 106), (101, 121), (101, 122), (102, 103), (102, 106),
+        (103, 104), (103, 105), (104, 105), (104, 124), (105, 110), (105, 113),
+        (106, 107), (107, 108), (107, 109), (107, 115), (108, 109), (108, 110), (108, 111),
+        (108, 112), (109, 112), (109, 115), (109, 116), (110, 111), (110, 112),
+        (112, 113), (112, 114), (113, 114), (114, 123), (116, 117), (117, 118),
+        (118, 119), (119, 120), (119, 123), (120, 121), (120, 123), (121, 122),
+        (123, 124),
+    ],
+    "extra_land_straits": [
+        ("London", "Paris"),
+        ("Tokyo", "Seoul"),
+        ("Singapore", "Jakarta"),
+        ("Sydney", "Auckland"),
+        ("Anchorage", "Yakutsk"),
+        ("Casablanca", "Madrid"),
+    ],
+    "mountain_ridges": [
+        (-112.0, 46.0, 10.0, 16.0, 0.90),  # Rockies
+        (-70.0, -22.0, 4.5, 22.0, 0.96),   # Andes
+        (10.0, 46.5, 6.0, 2.5, 0.88),      # Alps
+        (44.0, 42.0, 6.0, 2.5, 0.82),      # Caucasus
+        (60.0, 58.0, 3.0, 10.0, 0.65),     # Urals
+        (86.0, 31.0, 14.0, 6.0, 1.00),     # Himalayas / Tibet
+        (38.0, 9.0, 5.0, 6.0, 0.72),       # Ethiopian Highlands
+    ],
+    "starting_diplomacy": [
+        {"a": "japan", "b": "china", "status": "AT_WAR", "relations": -90},
+        {"a": "germany", "b": "britain", "status": "TRUCE", "relations": -70, "truce_until_turn": 4},
+        {"a": "usa", "b": "britain", "status": "ALLIED", "relations": 70},
+        {"a": "britain", "b": "france", "status": "ALLIED", "relations": 75},
+        {"a": "germany", "b": "japan", "status": "ALLIED", "relations": 60},
+        {"a": "germany", "b": "soviet", "status": "NON_AGGRESSION", "relations": -20},
+        {"a": "usa", "b": "brazil", "status": "NON_AGGRESSION", "relations": 50},
+        {"a": "soviet", "b": "japan", "status": "NEUTRAL", "relations": -65},
+    ],
+    "events": [
+        {"id": "global_trade_boom", "title": "Global Maritime Trade Boom", "description": "Shipping lanes across the Atlantic, Suez, and Panama surge with raw materials and manufactured exports.", "triggers": {"min_turn": 2, "random_chance": 0.55, "once_per_campaign": True}, "choices": [{"label": "Tax Ocean Freight", "flavor": "Build a deep wartime treasury reserve.", "effects": {"treasury": 170, "stability": 0.02}}, {"label": "Fund Overseas Research", "flavor": "Accelerate global logistics doctrine.", "effects": {"treasury": 55, "research_progress": 26}}]},
+        {"id": "panama_canal_transit", "title": "Interoceanic Canal Priority", "description": "Naval planners request emergency funding to expand canal locks and speed fleet transfers between oceans.", "triggers": {"min_turn": 2, "random_chance": 0.50, "once_per_campaign": True}, "choices": [{"label": "Upgrade Canal Locks", "flavor": "Boost research and maritime goodwill.", "effects": {"treasury": -70, "research_progress": 24, "relations_delta": 10}}, {"label": "Levy Heavy Transit Tolls", "flavor": "Raise silver despite diplomatic grumbling.", "effects": {"treasury": 135, "relations_delta": -10}}]},
+        {"id": "continental_armor_drive", "title": "Armored Mechanization Act", "description": "Generals push for mass-produced tank divisions capable of crossing vast continental plains.", "triggers": {"min_turn": 3, "at_war": True, "random_chance": 0.55, "once_per_campaign": True}, "choices": [{"label": "Deploy Tank Corps", "flavor": "Raise armor at the capital.", "effects": {"treasury": -105, "spawn_regiment": "armor"}}, {"label": "Refine Combined Arms", "flavor": "Speed up military doctrine research.", "effects": {"treasury": -45, "research_progress": 24, "stability": 0.02}}]},
+        {"id": "pacific_air_mail", "title": "Transoceanic Aviation Breakthrough", "description": "Long-range flying boats complete nonstop ocean crossings, revolutionizing strategic reconnaissance.", "triggers": {"min_turn": 3, "random_chance": 0.50, "once_per_campaign": True}, "choices": [{"label": "Commission Scout Wings", "flavor": "Advance aviation and morale.", "effects": {"treasury": -60, "research_progress": 28, "stability": 0.03}}, {"label": "License Commercial Routes", "flavor": "Monetize passenger airlines.", "effects": {"treasury": 115, "stability": 0.02}}]},
+        {"id": "world_monetary_accord", "title": "Currency Stabilization Accord", "description": "Central banks meet to curb tariff wars and steady industrial credit across hemispheres.", "triggers": {"min_turn": 2, "at_war": False, "random_chance": 0.55, "once_per_campaign": True}, "choices": [{"label": "Sign Stabilization Pact", "flavor": "Improve foreign relations and stability.", "effects": {"relations_delta": 14, "stability": 0.05, "treasury": 45}}, {"label": "Protect Domestic Tariffs", "flavor": "Short-term treasury boost.", "effects": {"treasury": 130, "relations_delta": -10}}]},
+        {"id": "oil_concession_dispute", "title": "Strategic Oil Concession Crisis", "description": "Rival syndicates bid fiercely over petroleum reserves vital to mechanized fleets and armor.", "triggers": {"min_turn": 4, "random_chance": 0.50, "once_per_campaign": True}, "choices": [{"label": "Secure Long-Term Leases", "flavor": "Steady reserves and boost science.", "effects": {"treasury": -75, "research_progress": 18, "stability": 0.04}}, {"label": "Nationalize Output", "flavor": "Surge revenue at diplomatic cost.", "effects": {"treasury": 155, "relations_delta": -14}}]},
+        {"id": "global_radio_address", "title": "Worldwide Shortwave Broadcast", "description": "A synchronized radio speech unites far-flung provinces and eases war-weary households.", "triggers": {"min_turn": 4, "min_war_exhaustion": 0.05, "random_chance": 0.55, "once_per_campaign": True}, "choices": [{"label": "Rally National Unity", "flavor": "Reduce war exhaustion sharply.", "effects": {"treasury": -55, "war_exhaustion": -0.07, "stability": 0.06}}, {"label": "Launch Volunteer Drive", "flavor": "Call up reserve manpower.", "effects": {"manpower": 4200, "war_exhaustion": 0.02}}]},
+        {"id": "industrial_lend_lease", "title": "Arsenal Export Program", "description": "Overburdened shipyards and munitions plants accept emergency orders for artillery and ammunition.", "triggers": {"min_turn": 3, "at_war": True, "random_chance": 0.50, "once_per_campaign": True}, "choices": [{"label": "Equip Artillery Battery", "flavor": "Deploy guns at the capital.", "effects": {"treasury": -85, "spawn_regiment": "artillery"}}, {"label": "Sell Surplus Munitions", "flavor": "Bolster the treasury quickly.", "effects": {"treasury": 140, "relations_delta": 6}}]},
+        {"id": "arctic_convoy_hazard", "title": "High-Latitude Convoy Storms", "description": "Winter gales threaten shipping across northern oceans, straining escort crews and timber docks.", "triggers": {"min_turn": 5, "random_chance": 0.45, "once_per_campaign": True}, "choices": [{"label": "Reinforce Escort Squadrons", "flavor": "Protect supply integrity.", "effects": {"treasury": -70, "stability": 0.04}}, {"label": "Reroute Through Milder Seas", "flavor": "Save silver with minor strain.", "effects": {"treasury": 40, "war_exhaustion": 0.02}}]},
+        {"id": "world_relief_summit", "title": "Geneva Relief Summit", "description": "International delegates propose grain shipments and hospital treaties to calm global turmoil.", "triggers": {"min_turn": 6, "min_war_exhaustion": 0.08, "random_chance": 0.55, "once_per_campaign": True}, "choices": [{"label": "Join Humanitarian Accord", "flavor": "Lower exhaustion and lift morale.", "effects": {"treasury": -65, "war_exhaustion": -0.08, "stability": 0.06, "relations_delta": 10}}, {"label": "Stay the Strategic Course", "flavor": "Keep full wartime mobilization.", "effects": {"manpower": 3000, "stability": -0.03}}]},
+    ],
+}
+
+
+# =====================================================================
+# SCENARIO 4: HOUSE DIVIDED: 1861 (AMERICAS CIVIL WAR THEATER)
+# =====================================================================
+AMERICAS_1861 = {
+    "slug": "americas_1861",
+    "title": "House Divided: 1861",
+    "description": "April 1861: Fight across real North and South American coastlines — Union vs Confederacy, Mexico, Canada, Brazil, the Andes, and the Caribbean.",
+    "bounds": (-128.0, -34.0, -22.0, 54.0),
+    "seed": 1861,
+    "start_year": 1861,
+    "start_month": 4,
+    "player_nation_id": "union",
+    "caspian_mask": False,
+    "sea_anchors": [(-120.0, 20.0), (-55.0, 30.0), (-90.0, 25.0), (-75.0, 15.0), (-82.0, 52.0)],
+    "nations": [
+        {"id": "union", "name": "United States", "adjective": "Union", "color_hex": "#2D5EA8", "ideology": "republic", "flag_pattern": "canton", "flag_colors": ["#1E3F73", "#B83B3B", "#F2EDE4"], "treasury": 580, "manpower": 72000, "cap_regs": 3, "border_regs": 2},
+        {"id": "csa", "name": "Confederate States", "adjective": "Confederate", "color_hex": "#7A8594", "ideology": "coalition", "flag_pattern": "saltire", "flag_colors": ["#A62E2E", "#2D4E80", "#F2EDE4"], "treasury": 450, "manpower": 58000, "cap_regs": 3, "border_regs": 2},
+        {"id": "canada", "name": "British North America", "adjective": "Canadian", "color_hex": "#B83B3B", "ideology": "empire", "flag_pattern": "canton", "flag_colors": ["#1E3F66", "#B83B3B", "#F2EAD3"], "treasury": 500, "manpower": 46000, "cap_regs": 2, "border_regs": 2},
+        {"id": "mexico", "name": "Mexican Republic", "adjective": "Mexican", "color_hex": "#2E7D4F", "ideology": "republic", "flag_pattern": "tricolor_v", "flag_colors": ["#2E7D4F", "#F2EDE4", "#B83B3B"], "treasury": 430, "manpower": 52000, "cap_regs": 2, "border_regs": 2},
+        {"id": "brazil", "name": "Empire of Brazil", "adjective": "Brazilian", "color_hex": "#3B9C5E", "ideology": "empire", "flag_pattern": "bicolor_star", "flag_colors": ["#3B9C5E", "#E8C547", "#1F4F8C"], "treasury": 510, "manpower": 56000, "cap_regs": 2, "border_regs": 2},
+        {"id": "colombia", "name": "Granadine Confed.", "adjective": "Granadine", "color_hex": "#D4A528", "ideology": "republic", "flag_pattern": "tricolor_h", "flag_colors": ["#D4A528", "#2B4F8A", "#B83B3B"], "treasury": 400, "manpower": 42000, "cap_regs": 2, "border_regs": 2},
+        {"id": "venezuela", "name": "Venezuelan Fed.", "adjective": "Venezuelan", "color_hex": "#C96832", "ideology": "coalition", "flag_pattern": "tricolor_h", "flag_colors": ["#C96832", "#2B4F8A", "#D4A528"], "treasury": 395, "manpower": 40000, "cap_regs": 2, "border_regs": 2},
+        {"id": "peru", "name": "Andean Republic", "adjective": "Andean", "color_hex": "#9C4A5E", "ideology": "republic", "flag_pattern": "tricolor_v", "flag_colors": ["#9C4A5E", "#F2EDE4", "#9C4A5E"], "treasury": 410, "manpower": 44000, "cap_regs": 2, "border_regs": 2},
+        {"id": "caribbean", "name": "Antilles Captaincy", "adjective": "Antilles", "color_hex": "#B8933B", "ideology": "autocracy", "flag_pattern": "saltire", "flag_colors": ["#F2EDE4", "#A62E2E", "#B8933B"], "treasury": 420, "manpower": 36000, "cap_regs": 2, "border_regs": 2},
+        {"id": "central_am", "name": "Central American Union", "adjective": "CentralAm", "color_hex": "#3B859C", "ideology": "coalition", "flag_pattern": "tricolor_h", "flag_colors": ["#2E6E8A", "#F2EDE4", "#2E6E8A"], "treasury": 390, "manpower": 38000, "cap_regs": 2, "border_regs": 2},
+    ],
+    "unit_overrides": {
+        "infantry": {"display_name": "Infantry Corps", "short_label": "INF"},
+        "armor": {"display_name": "Cavalry Brigade", "short_label": "CAV"},
+        "artillery": {"display_name": "Rifled Cannon", "short_label": "ART"},
+        "fleet": {"display_name": "Ironclad Fleet", "short_label": "IRN"},
+        "air_wing": {"display_name": "Signal Balloons", "short_label": "BAL"},
+    },
+    "tech_overrides": {
+        "branches": {
+            "military": "Rifled Warfare",
+            "industrial": "Rail & Industry",
+            "naval": "Ironclad Navy",
+            "aviation": "Telegraph & Balloons",
+        },
+        "technologies": {
+            "trench_warfare": {"name": "Entrenched Rifle Pits", "description": "Timber abatis and earthwork trenches fortify defending corps."},
+            "blitzkrieg": {"name": "Repeating Cavalry Raids", "description": "Spencer carbines and fast raids shatter unguarded flanks."},
+            "combined_arms": {"name": "Parrott Rifled Artillery", "description": "Heavy banded siege guns tear through brick and earthen forts."},
+            "elite_logistics": {"name": "Quartermaster Bureaus", "description": "Standardized rail depots lower standing army upkeep."},
+            "mechanized_farming": {"name": "Mechanical Reapers", "description": "Horse-drawn harvesters free rural laborers for enlistment."},
+            "heavy_industry": {"name": "Bessemer Steel Mills", "description": "Expanded foundries raise national tax receipts by 20%."},
+            "war_bonds": {"name": "Greenbacks & War Bonds", "description": "Treasury notes unlock surge wartime financing."},
+            "efficient_supply": {"name": "Standard-Gauge Railroads", "description": "Unified trunk lines add +2 supply capacity in every state."},
+            "ironclads": {"name": "Casemate Ironclads", "description": "Turreted steam rams boost fleet attack and defense power."},
+            "landing_craft": {"name": "River Gunboat Barges", "description": "Shallow-draft transports halve amphibious landing penalties."},
+            "naval_blockade": {"name": "Anaconda Blockade", "description": "Tight coastal cordons choke an extra 30% tax from blockaded ports."},
+            "blue_water_navy": {"name": "Federal Navy Yards", "description": "Steam machine shops cut recurring naval upkeep by 20%."},
+            "recon_planes": {"name": "Signal Balloon Corps", "description": "Hydrogen observation balloons extend recon range by 1 hop."},
+            "dive_bombers": {"name": "Balloon-Directed Fire", "description": "Spotted indirect artillery adds +10% ground support."},
+            "radar_defense": {"name": "Field Telegraph Nets", "description": "Rapid wire warnings blunt enemy support damage by 35%."},
+            "air_doctrine": {"name": "Unified Signal Service", "description": "Coordinated observation wings raise superiority by 20%."},
+        },
+    },
+    "policy_overrides": {
+        "ideologies": {
+            "empire": {"name": "Constitutional Empire", "description": "Imperial institutions sustain deep treasuries and steady reserves."},
+            "autocracy": {"name": "Captaincy-General", "description": "Centralized military command cuts upkeep during crises."},
+            "republic": {"name": "Federal Republic", "description": "Industrial charters boost tax receipts, science, and stability."},
+            "coalition": {"name": "Planter Confederacy", "description": "State-rights leagues lift commerce and diplomatic ties."},
+        },
+        "policies": {
+            "war_tax_relief": {"name": "Tariff Relief Act", "description": "Ease excise duties to restore calm and stability."},
+            "propaganda_campaign": {"name": "War-Press Circulars", "description": "Dispatches and town rallies steadily lower war exhaustion."},
+            "mass_conscription": {"name": "National Enrollment Act", "description": "Call up draft cohorts across every loyal district."},
+            "martial_law": {"name": "Suspension of Habeas Corpus", "description": "Station provost guards in occupied zones to halt partisans."},
+            "industrial_mobilization": {"name": "War Production Boards", "description": "Convert workshops to rifles and railcars for tax and research."},
+            "diplomatic_corps": {"name": "European Legations", "description": "Fund envoys abroad to sway recognition and alliances."},
+        },
+    },
+    "land_seeds": [
+        # union (14)
+        ("union", "Washington", -77.04, 38.91, "urban", True, 7, 6, True),
+        ("union", "New York", -74.01, 40.71, "urban", True, 7, 6, False),
+        ("union", "Boston", -71.06, 42.36, "urban", False, 5, 4, False),
+        ("union", "Philadelphia", -75.17, 39.95, "urban", False, 6, 5, False),
+        ("union", "Chicago", -87.63, 41.88, "plains", True, 6, 5, False),
+        ("union", "Detroit", -83.05, 42.33, "forest", False, 4, 4, False),
+        ("union", "Pittsburgh", -79.99, 40.44, "hills", False, 5, 4, False),
+        ("union", "St. Louis", -90.20, 38.63, "plains", False, 5, 4, False),
+        ("union", "San Francisco", -122.42, 37.77, "hills", True, 5, 3, False),
+        ("union", "Portland", -120.50, 43.20, "forest", False, 3, 3, False),
+        ("union", "Denver", -110.00, 40.50, "mountains", False, 3, 3, False),
+        ("union", "Minneapolis", -95.50, 43.20, "forest", False, 3, 3, False),
+        ("union", "Cincinnati", -84.51, 39.10, "plains", False, 4, 4, False),
+        ("union", "Baltimore", -76.61, 39.29, "plains", False, 4, 4, False),
+        # csa (12)
+        ("csa", "Richmond", -77.44, 37.54, "urban", True, 6, 5, True),
+        ("csa", "Charleston", -79.93, 32.78, "marsh", True, 4, 4, False),
+        ("csa", "Atlanta", -84.39, 33.75, "hills", True, 5, 5, False),
+        ("csa", "New Orleans", -90.07, 29.95, "marsh", True, 5, 4, False),
+        ("csa", "Savannah", -81.10, 32.08, "marsh", False, 4, 3, False),
+        ("csa", "Nashville", -86.78, 36.16, "hills", False, 4, 4, False),
+        ("csa", "Memphis", -90.05, 35.15, "plains", False, 4, 3, False),
+        ("csa", "Mobile", -88.04, 30.69, "marsh", False, 3, 3, False),
+        ("csa", "Houston", -95.37, 29.76, "plains", False, 4, 3, False),
+        ("csa", "Dallas", -96.80, 32.78, "plains", False, 4, 3, False),
+        ("csa", "Little Rock", -92.29, 34.75, "forest", False, 3, 3, False),
+        ("csa", "Norfolk", -76.29, 36.85, "plains", False, 4, 3, False),
+        # canada (10)
+        ("canada", "Ottawa", -75.70, 46.20, "forest", True, 5, 4, True),
+        ("canada", "Montreal", -73.57, 46.40, "urban", True, 5, 4, False),
+        ("canada", "Toronto", -82.50, 46.80, "plains", False, 5, 4, False),
+        ("canada", "Quebec", -71.21, 47.40, "hills", False, 4, 3, False),
+        ("canada", "Halifax", -63.57, 44.65, "hills", True, 4, 3, False),
+        ("canada", "Winnipeg", -94.00, 51.00, "plains", False, 3, 3, False),
+        ("canada", "Vancouver", -123.12, 50.80, "mountains", False, 3, 2, False),
+        ("canada", "Calgary", -114.07, 52.20, "mountains", False, 2, 2, False),
+        ("canada", "St. John's", -52.71, 47.56, "hills", False, 2, 2, False),
+        ("canada", "Edmonton", -113.49, 53.30, "forest", False, 2, 2, False),
+        # mexico (10)
+        ("mexico", "Mexico City", -99.13, 19.43, "urban", True, 6, 5, True),
+        ("mexico", "Veracruz", -96.13, 19.17, "marsh", True, 4, 3, False),
+        ("mexico", "Monterrey", -100.32, 25.69, "desert", False, 4, 3, False),
+        ("mexico", "Guadalajara", -103.35, 20.66, "hills", False, 4, 4, False),
+        ("mexico", "Acapulco", -99.82, 16.85, "mountains", False, 3, 2, False),
+        ("mexico", "Merida", -89.59, 20.97, "forest", False, 3, 3, False),
+        ("mexico", "Chihuahua", -106.07, 28.63, "desert", False, 3, 3, False),
+        ("mexico", "Tijuana", -115.80, 31.20, "desert", False, 3, 2, False),
+        ("mexico", "Oaxaca", -96.73, 17.07, "mountains", False, 3, 3, False),
+        ("mexico", "Tampico", -97.86, 22.23, "marsh", False, 3, 2, False),
+        # brazil (10)
+        ("brazil", "Rio de Janeiro", -43.17, -21.00, "urban", True, 6, 5, True),
+        ("brazil", "Salvador", -38.50, -12.97, "hills", True, 4, 4, False),
+        ("brazil", "Recife", -34.88, -8.05, "plains", False, 4, 3, False),
+        ("brazil", "Sao Paulo", -46.63, -21.50, "hills", False, 5, 4, False),
+        ("brazil", "Belem", -48.50, -1.46, "forest", False, 3, 3, False),
+        ("brazil", "Manaus", -60.02, -3.12, "forest", False, 3, 2, False),
+        ("brazil", "Fortaleza", -38.54, -3.73, "plains", False, 3, 3, False),
+        ("brazil", "Belo Horizonte", -43.94, -19.92, "hills", False, 4, 3, False),
+        ("brazil", "Cuiaba", -56.10, -15.60, "plains", False, 3, 2, False),
+        ("brazil", "Natal", -35.21, -5.79, "plains", False, 3, 2, False),
+        # colombia (8)
+        ("colombia", "Bogota", -74.07, 4.71, "mountains", True, 5, 4, True),
+        ("colombia", "Cartagena", -75.48, 10.39, "marsh", True, 4, 3, False),
+        ("colombia", "Medellin", -75.56, 6.24, "mountains", False, 3, 3, False),
+        ("colombia", "Cali", -76.53, 3.45, "hills", False, 3, 3, False),
+        ("colombia", "Panama", -79.52, 8.98, "forest", True, 4, 2, False),
+        ("colombia", "Barranquilla", -74.78, 10.96, "plains", False, 3, 2, False),
+        ("colombia", "Bucaramanga", -73.12, 7.13, "mountains", False, 2, 2, False),
+        ("colombia", "Pasto", -77.28, 1.21, "mountains", False, 2, 2, False),
+        # venezuela (8)
+        ("venezuela", "Caracas", -66.90, 10.48, "hills", True, 5, 4, True),
+        ("venezuela", "Maracaibo", -71.64, 10.65, "marsh", False, 4, 3, False),
+        ("venezuela", "Valencia", -68.00, 10.16, "hills", False, 3, 3, False),
+        ("venezuela", "Ciudad Bolivar", -63.55, 8.12, "forest", False, 3, 2, False),
+        ("venezuela", "Georgetown", -58.16, 6.80, "marsh", False, 3, 2, False),
+        ("venezuela", "Paramaribo", -55.20, 5.85, "forest", False, 2, 2, False),
+        ("venezuela", "Cayenne", -52.33, 4.94, "forest", False, 2, 2, False),
+        ("venezuela", "Cumana", -64.18, 10.46, "hills", False, 2, 2, False),
+        # peru (8)
+        ("peru", "Lima", -77.04, -12.05, "urban", True, 5, 4, True),
+        ("peru", "Cusco", -71.97, -13.53, "mountains", False, 3, 3, False),
+        ("peru", "Arequipa", -71.54, -16.41, "mountains", False, 3, 3, False),
+        ("peru", "Trujillo", -79.03, -8.11, "desert", False, 3, 2, False),
+        ("peru", "Quito", -78.47, -0.18, "mountains", True, 4, 3, False),
+        ("peru", "Guayaquil", -79.89, -2.19, "marsh", False, 3, 2, False),
+        ("peru", "La Paz", -68.12, -16.50, "mountains", False, 3, 3, False),
+        ("peru", "Iquitos", -73.25, -3.75, "forest", False, 2, 2, False),
+        # caribbean (8)
+        ("caribbean", "Havana", -82.37, 23.11, "urban", True, 5, 4, True),
+        ("caribbean", "Santiago de Cuba", -75.83, 20.02, "hills", False, 3, 2, False),
+        ("caribbean", "Kingston", -76.79, 17.97, "hills", False, 3, 2, False),
+        ("caribbean", "Port-au-Prince", -72.34, 18.59, "mountains", False, 3, 2, False),
+        ("caribbean", "Santo Domingo", -69.93, 18.49, "hills", True, 3, 2, False),
+        ("caribbean", "San Juan", -66.11, 18.47, "hills", False, 3, 2, False),
+        ("caribbean", "Nassau", -77.35, 25.05, "plains", False, 2, 1, False),
+        ("caribbean", "Port of Spain", -61.20, 14.50, "hills", False, 2, 1, False),
+        # central_am (11)
+        ("central_am", "Guatemala City", -90.51, 14.63, "mountains", True, 4, 3, True),
+        ("central_am", "San Salvador", -89.22, 13.69, "hills", False, 3, 3, False),
+        ("central_am", "Tegucigalpa", -87.19, 14.07, "mountains", False, 3, 2, False),
+        ("central_am", "Managua", -86.24, 12.11, "hills", False, 3, 2, False),
+        ("central_am", "San Jose", -84.09, 9.93, "mountains", False, 3, 2, False),
+        ("central_am", "Belize", -88.20, 17.50, "forest", False, 2, 2, False),
+        ("central_am", "San Pedro Sula", -88.03, 15.50, "forest", False, 2, 2, False),
+        ("central_am", "Leon", -86.88, 12.43, "plains", False, 2, 2, False),
+        ("central_am", "Colon", -79.90, 9.36, "marsh", False, 3, 2, False),
+        ("central_am", "David", -82.43, 8.43, "hills", False, 2, 2, False),
+        ("central_am", "Cancun", -86.85, 21.16, "marsh", False, 2, 2, False),
+        ("mexico", "Villahermosa", -92.93, 17.99, "marsh", False, 2, 2, False),
+    ],
+    "sea_seeds": [
+        ("Northeast Pacific", -125.0, 44.0, "sea"),
+        ("California Current", -122.0, 30.0, "sea"),
+        ("Gulf of California", -111.0, 26.0, "sea"),
+        ("Mexican Pacific", -105.0, 15.0, "sea"),
+        ("Panama Pacific", -84.0, 5.0, "sea"),
+        ("Peru Current", -86.0, -10.0, "sea"),
+        ("Western Gulf of Mexico", -94.5, 24.0, "sea"),
+        ("Eastern Gulf of Mexico", -86.5, 26.0, "sea"),
+        ("Florida Strait", -80.5, 25.0, "strait"),
+        ("Western Caribbean", -82.0, 16.0, "sea"),
+        ("Central Caribbean", -74.0, 15.0, "sea"),
+        ("Eastern Caribbean", -66.0, 14.0, "sea"),
+        ("Bahamas Sea", -73.0, 24.5, "sea"),
+        ("Mid-Atlantic West", -68.0, 34.0, "sea"),
+        ("North Atlantic West", -58.0, 42.0, "sea"),
+        ("Gulf of St. Lawrence", -62.0, 48.0, "sea"),
+        ("Hudson Bay", -82.0, 53.0, "sea"),
+        ("Labrador Sea", -46.0, 50.0, "sea"),
+        ("Sargasso Sea", -52.0, 28.0, "sea"),
+        ("Tropical Atlantic", -48.0, 12.0, "sea"),
+        ("Guiana Current", -46.0, 4.0, "sea"),
+        ("Northeast Brazil Sea", -36.0, -3.0, "sea"),
+        ("South Atlantic", -36.0, -15.0, "sea"),
+        ("Rio de Janeiro Sea", -40.0, -21.0, "sea"),
+    ],
+    "extra_sea_links": [
+        (101, 102), (102, 103), (102, 104), (104, 105), (105, 106), (105, 110),
+        (107, 108), (108, 109), (109, 110), (109, 113), (110, 111), (111, 112),
+        (112, 113), (112, 120), (113, 114), (114, 115), (114, 119), (115, 116),
+        (115, 118), (116, 117), (116, 118), (118, 119), (119, 120), (120, 121),
+        (121, 122), (122, 123), (123, 124),
+    ],
+    "extra_land_straits": [
+        ("Havana", "Nassau"),
+        ("Havana", "Kingston"),
+        ("Santiago de Cuba", "Port-au-Prince"),
+        ("Santo Domingo", "San Juan"),
+        ("Panama", "Colon"),
+        ("St. John's", "Halifax"),
+    ],
+    "mountain_ridges": [
+        (-112.0, 42.0, 6.5, 12.0, 0.95),  # Rockies
+        (-121.0, 42.0, 2.5, 8.0, 0.78),   # Cascades/Sierra
+        (-80.0, 36.5, 2.5, 6.5, 0.56),    # Appalachians
+        (-102.0, 22.0, 3.8, 6.0, 0.74),   # Sierra Madre
+        (-74.0, -8.0, 3.2, 14.0, 1.00),   # Andes
+        (-45.0, -18.0, 3.5, 5.0, 0.52),   # Brazilian Highlands
+    ],
+    "starting_diplomacy": [
+        {"a": "union", "b": "csa", "status": "AT_WAR", "relations": -100},
+        {"a": "mexico", "b": "caribbean", "status": "AT_WAR", "relations": -70},
+        {"a": "union", "b": "mexico", "status": "ALLIED", "relations": 50},
+        {"a": "canada", "b": "caribbean", "status": "NON_AGGRESSION", "relations": 40},
+        {"a": "colombia", "b": "venezuela", "status": "NEUTRAL", "relations": -55},
+        {"a": "brazil", "b": "peru", "status": "NEUTRAL", "relations": -40},
+    ],
+    "events": [
+        {"id": "fort_sumter_call", "title": "Call for 75,000 Volunteers", "description": "Telegraph wires crackle with urgent mobilization orders as regiments muster at railheads across the nation.", "triggers": {"min_turn": 2, "at_war": True, "random_chance": 0.65, "once_per_campaign": True}, "choices": [{"label": "Muster Volunteer Corps", "flavor": "Reinforce the capital immediately.", "effects": {"treasury": -75, "manpower": 4000, "spawn_regiment": "infantry"}}, {"label": "Issue War Bonds First", "flavor": "Stabilize finances and morale.", "effects": {"treasury": 110, "stability": 0.03}}]},
+        {"id": "ironclad_duel", "title": "Ironclads at Hampton Roads", "description": "Steam-plated rams prove wooden broadsides obsolete overnight, spurring urgent naval foundry investments.", "triggers": {"min_turn": 2, "random_chance": 0.55, "once_per_campaign": True}, "choices": [{"label": "Commission Armorclads", "flavor": "Accelerate naval engineering research.", "effects": {"treasury": -70, "research_progress": 26}}, {"label": "Sell Timber Contracts", "flavor": "Raise ready silver for land forces.", "effects": {"treasury": 115}}]},
+        {"id": "transcontinental_rail", "title": "Pacific Railroad Act", "description": "Industrialists propose spanning plains and mountains with standard-gauge iron rails.", "triggers": {"min_turn": 3, "min_provinces": 5, "random_chance": 0.50, "once_per_campaign": True}, "choices": [{"label": "Subsidize Trunk Lines", "flavor": "Boost research, stability, and manpower.", "effects": {"treasury": -80, "research_progress": 20, "stability": 0.04, "manpower": 2500}}, {"label": "Tax Existing Railroads", "flavor": "Short-term revenue boost.", "effects": {"treasury": 140, "stability": -0.02}}]},
+        {"id": "balloons_at_fair_oaks", "title": "Aerial Observation Corps", "description": "Tethered hydrogen balloons map enemy earthworks and telegraph exact artillery bearings.", "triggers": {"min_turn": 3, "at_war": True, "random_chance": 0.55, "once_per_campaign": True}, "choices": [{"label": "Deploy Rifled Battery", "flavor": "Add artillery at the capital.", "effects": {"treasury": -85, "spawn_regiment": "artillery", "research_progress": 10}}, {"label": "Expand Signal School", "flavor": "Boost army-wide research.", "effects": {"treasury": -40, "research_progress": 24}}]},
+        {"id": "cotton_diplomacy", "title": "Cotton & Blockade Runners", "description": "Fast steamers slip past coastal pickets carrying cotton bales toward European ports.", "triggers": {"min_turn": 2, "random_chance": 0.50, "once_per_campaign": True}, "choices": [{"label": "Tighten Blockade Duties", "flavor": "Increase treasury and steady resolve.", "effects": {"treasury": 125, "relations_delta": -8}}, {"label": "Offer Trade Concessions", "flavor": "Win goodwill abroad.", "effects": {"treasury": -45, "relations_delta": 14, "stability": 0.03}}]},
+        {"id": "cavalry_raiders", "title": "Thunder Across the Heartland", "description": "Light horsemen armed with repeating carbines strike behind the front tearing up telegraph poles.", "triggers": {"min_turn": 4, "at_war": True, "random_chance": 0.50, "once_per_campaign": True}, "choices": [{"label": "Form Cavalry Brigade", "flavor": "Deploy raiders near the capital.", "effects": {"treasury": -90, "spawn_regiment": "armor"}}, {"label": "Guard Rail Bridges", "flavor": "Preserve stability and ease strain.", "effects": {"stability": 0.05, "war_exhaustion": -0.02}}]},
+        {"id": "homestead_settlement", "title": "Frontier Homestead Boom", "description": "New farmsteads open fertile valleys, expanding wheat harvests and future manpower.", "triggers": {"min_turn": 3, "at_war": False, "random_chance": 0.55, "once_per_campaign": True}, "choices": [{"label": "Grant Land Titles", "flavor": "Boost manpower and stability.", "effects": {"manpower": 3500, "stability": 0.05}}, {"label": "Auction Federal Lands", "flavor": "Direct windfall to the treasury.", "effects": {"treasury": 150}}]},
+        {"id": "sanitary_commission", "title": "Field Hospital & Sanitary Reform", "description": "Nurses and surgeons reorganize army camps, cutting disease losses and steadying home-front morale.", "triggers": {"min_turn": 4, "min_war_exhaustion": 0.05, "random_chance": 0.55, "once_per_campaign": True}, "choices": [{"label": "Fund Army Hospitals", "flavor": "Cut war exhaustion significantly.", "effects": {"treasury": -65, "war_exhaustion": -0.07, "stability": 0.05}}, {"label": "Prioritize Ammunition", "flavor": "Keep coffers full for combat.", "effects": {"treasury": 75, "war_exhaustion": 0.02}}]},
+        {"id": "panama_rail_transit", "title": "Isthmus Transit Accord", "description": "Steamship lines negotiate safe passage across the narrow tropical isthmus uniting two oceans.", "triggers": {"min_turn": 4, "random_chance": 0.45, "once_per_campaign": True}, "choices": [{"label": "Ratify Transit Treaty", "flavor": "Smooth diplomacy and fund science.", "effects": {"relations_delta": 12, "research_progress": 18, "treasury": -35}}, {"label": "Enforce Customs Tariffs", "flavor": "Collect silver from ocean traffic.", "effects": {"treasury": 120, "relations_delta": -10}}]},
+        {"id": "draft_riots_crisis", "title": "Conscription Exhaustion", "description": "Prolonged casualties spark fierce debate across port cities over mandatory military enrollment.", "triggers": {"min_turn": 5, "min_war_exhaustion": 0.08, "random_chance": 0.55, "once_per_campaign": True}, "choices": [{"label": "Ease Draft Quotas", "flavor": "Calm the streets and lower exhaustion.", "effects": {"treasury": -75, "war_exhaustion": -0.08, "stability": 0.06}}, {"label": "Enforce Enrollment Law", "flavor": "Draft fresh recruits at heavy strain.", "effects": {"manpower": 3800, "war_exhaustion": 0.04, "stability": -0.05}}]},
+    ],
 }
 
 
@@ -1099,6 +1644,8 @@ def main():
     gj = json.loads(NE_CACHE.read_text(encoding="utf-8"))
     build_scenario(gj, EUROPE_1936)
     build_scenario(gj, EAST_ASIA_1860)
+    build_scenario(gj, WORLD_1936)
+    build_scenario(gj, AMERICAS_1861)
     print("\nALL_NEW_REAL_MAPS_OK")
 
 

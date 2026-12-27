@@ -1,0 +1,385 @@
+{
+	"active_occupations": [],
+	"name": "Global Domination: 1936",
+	"nations": [
+		{
+			"adjective": "American",
+			"capital_id": 1,
+			"color_hex": "#3B6EB5",
+			"flag_colors": [
+				"#1D3B6B",
+				"#B83B3B",
+				"#F2EDE4"
+			],
+			"flag_pattern": "canton",
+			"id": "usa",
+			"ideology": "republic",
+			"manpower": 78000,
+			"name": "United States",
+			"starting_provinces": [
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				7,
+				8,
+				9,
+				10
+			],
+			"treasury": 620
+		},
+		{
+			"adjective": "British",
+			"capital_id": 11,
+			"color_hex": "#C44545",
+			"flag_colors": [
+				"#1E3F66",
+				"#C44545",
+				"#F2EAD3"
+			],
+			"flag_pattern": "canton",
+			"id": "britain",
+			"ideology": "empire",
+			"manpower": 74000,
+			"name": "British Empire",
+			"starting_provinces": [
+				11,
+				12,
+				13,
+				14,
+				15,
+				16,
+				17,
+				18,
+				19,
+				20,
+				21,
+				22,
+				23,
+				97
+			],
+			"treasury": 600
+		},
+		{
+			"adjective": "French",
+			"capital_id": 24,
+			"color_hex": "#3A7CA5",
+			"flag_colors": [
+				"#234A82",
+				"#EDE6D6",
+				"#B33636"
+			],
+			"flag_pattern": "tricolor_v",
+			"id": "france",
+			"ideology": "republic",
+			"manpower": 62000,
+			"name": "French Empire",
+			"starting_provinces": [
+				24,
+				25,
+				26,
+				27,
+				28,
+				29,
+				30
+			],
+			"treasury": 520
+		},
+		{
+			"adjective": "Axis",
+			"capital_id": 31,
+			"color_hex": "#4E5863",
+			"flag_colors": [
+				"#1E2228",
+				"#EDE6D6",
+				"#A62E2E"
+			],
+			"flag_pattern": "tricolor_h",
+			"id": "germany",
+			"ideology": "autocracy",
+			"manpower": 76000,
+			"name": "Axis Europe",
+			"starting_provinces": [
+				31,
+				32,
+				33,
+				34,
+				35,
+				36,
+				37,
+				38,
+				39,
+				98
+			],
+			"treasury": 580
+		},
+		{
+			"adjective": "Soviet",
+			"capital_id": 40,
+			"color_hex": "#A32626",
+			"flag_colors": [
+				"#A32626",
+				"#7D1B1B",
+				"#E8C547"
+			],
+			"flag_pattern": "bicolor_star",
+			"id": "soviet",
+			"ideology": "empire",
+			"manpower": 92000,
+			"name": "Soviet Union",
+			"starting_provinces": [
+				40,
+				41,
+				42,
+				43,
+				44,
+				45,
+				46,
+				47,
+				48,
+				49,
+				50,
+				51
+			],
+			"treasury": 560
+		},
+		{
+			"adjective": "Japanese",
+			"capital_id": 52,
+			"color_hex": "#D1495B",
+			"flag_colors": [
+				"#F2EDE4",
+				"#D1495B",
+				"#D1495B"
+			],
+			"flag_pattern": "bicolor_star",
+			"id": "japan",
+			"ideology": "autocracy",
+			"manpower": 60000,
+			"name": "Empire of Japan",
+			"starting_provinces": [
+				52,
+				53,
+				54,
+				55,
+				56,
+				57,
+				58,
+				59
+			],
+			"treasury": 510
+		},
+		{
+			"adjective": "Chinese",
+			"capital_id": 60,
+			"color_hex": "#D4A528",
+			"flag_colors": [
+				"#2B4F8A",
+				"#D4A528",
+				"#F2EDE4"
+			],
+			"flag_pattern": "bicolor_star",
+			"id": "china",
+			"ideology": "republic",
+			"manpower": 88000,
+			"name": "Republic of China",
+			"starting_provinces": [
+				60,
+				61,
+				62,
+				63,
+				64,
+				65,
+				66,
+				67,
+				68,
+				69
+			],
+			"treasury": 450
+		},
+		{
+			"adjective": "SouthAm",
+			"capital_id": 70,
+			"color_hex": "#2E8B57",
+			"flag_colors": [
+				"#2E8B57",
+				"#E8C547",
+				"#1F4F8C"
+			],
+			"flag_pattern": "saltire",
+			"id": "brazil",
+			"ideology": "coalition",
+			"manpower": 58000,
+			"name": "South American Pact",
+			"starting_provinces": [
+				70,
+				71,
+				72,
+				73,
+				74,
+				75,
+				76,
+				77,
+				78,
+				79
+			],
+			"treasury": 470
+		},
+		{
+			"adjective": "Latin",
+			"capital_id": 80,
+			"color_hex": "#C97832",
+			"flag_colors": [
+				"#2E7D4F",
+				"#F2EDE4",
+				"#C97832"
+			],
+			"flag_pattern": "tricolor_v",
+			"id": "mexico",
+			"ideology": "republic",
+			"manpower": 50000,
+			"name": "Latin Federation",
+			"starting_provinces": [
+				80,
+				81,
+				82,
+				83,
+				84,
+				85,
+				86
+			],
+			"treasury": 420
+		},
+		{
+			"adjective": "League",
+			"capital_id": 87,
+			"color_hex": "#8A5CA8",
+			"flag_colors": [
+				"#5B3A75",
+				"#EDE6D6",
+				"#C8A44D"
+			],
+			"flag_pattern": "tricolor_h",
+			"id": "middle_east",
+			"ideology": "coalition",
+			"manpower": 66000,
+			"name": "Afro-Eurasian League",
+			"starting_provinces": [
+				87,
+				88,
+				89,
+				90,
+				91,
+				92,
+				93,
+				94,
+				95,
+				96,
+				99,
+				100
+			],
+			"treasury": 490
+		}
+	],
+	"player_nation_id": "usa",
+	"scenario_id": "world_1936",
+	"schema_version": "1.0.0",
+	"start_month": 1,
+	"start_turn": 1,
+	"start_year": 1936,
+	"starting_armies": {
+		"brazil": {
+			"border_regiments": 2,
+			"capital_regiments": 2
+		},
+		"britain": {
+			"border_regiments": 2,
+			"capital_regiments": 3
+		},
+		"china": {
+			"border_regiments": 2,
+			"capital_regiments": 2
+		},
+		"france": {
+			"border_regiments": 2,
+			"capital_regiments": 2
+		},
+		"germany": {
+			"border_regiments": 2,
+			"capital_regiments": 3
+		},
+		"japan": {
+			"border_regiments": 2,
+			"capital_regiments": 3
+		},
+		"mexico": {
+			"border_regiments": 2,
+			"capital_regiments": 2
+		},
+		"middle_east": {
+			"border_regiments": 2,
+			"capital_regiments": 2
+		},
+		"soviet": {
+			"border_regiments": 2,
+			"capital_regiments": 3
+		},
+		"usa": {
+			"border_regiments": 2,
+			"capital_regiments": 3
+		}
+	},
+	"starting_diplomacy": [
+		{
+			"a": "japan",
+			"b": "china",
+			"relations": -90,
+			"status": "AT_WAR"
+		},
+		{
+			"a": "germany",
+			"b": "britain",
+			"relations": -70,
+			"status": "TRUCE",
+			"truce_until_turn": 4
+		},
+		{
+			"a": "usa",
+			"b": "britain",
+			"relations": 70,
+			"status": "ALLIED"
+		},
+		{
+			"a": "britain",
+			"b": "france",
+			"relations": 75,
+			"status": "ALLIED"
+		},
+		{
+			"a": "germany",
+			"b": "japan",
+			"relations": 60,
+			"status": "ALLIED"
+		},
+		{
+			"a": "germany",
+			"b": "soviet",
+			"relations": -20,
+			"status": "NON_AGGRESSION"
+		},
+		{
+			"a": "usa",
+			"b": "brazil",
+			"relations": 50,
+			"status": "NON_AGGRESSION"
+		},
+		{
+			"a": "soviet",
+			"b": "japan",
+			"relations": -65,
+			"status": "NEUTRAL"
+		}
+	]
+}

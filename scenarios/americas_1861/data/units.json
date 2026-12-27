@@ -1,0 +1,122 @@
+{
+	"buildings": {
+		"airbase": {
+			"base_cost": 75,
+			"coastal_only": false,
+			"cost_step": 45,
+			"max_level": 5,
+			"name": "Airbase"
+		},
+		"fort": {
+			"base_cost": 60,
+			"coastal_only": false,
+			"cost_step": 40,
+			"max_level": 5,
+			"name": "Fort"
+		},
+		"industry": {
+			"base_cost": 70,
+			"coastal_only": false,
+			"cost_step": 45,
+			"max_level": 5,
+			"name": "Industry"
+		},
+		"infra": {
+			"base_cost": 55,
+			"coastal_only": false,
+			"cost_step": 35,
+			"max_level": 5,
+			"name": "Infrastructure"
+		},
+		"port": {
+			"base_cost": 65,
+			"coastal_only": true,
+			"cost_step": 40,
+			"max_level": 5,
+			"name": "Port"
+		}
+	},
+	"schema_version": "1.0.0",
+	"units": {
+		"air_wing": {
+			"air_range": 3,
+			"attack": 15.0,
+			"breakthrough": 0.0,
+			"cost_manpower": 500,
+			"cost_treasury": 125,
+			"defense": 15.0,
+			"display_name": "Signal Balloons",
+			"domain": "air",
+			"fort_damage": 0.1,
+			"movement": 0,
+			"name": "Air Wing",
+			"short_label": "BAL",
+			"strength_per_unit": 25,
+			"upkeep": 8
+		},
+		"armor": {
+			"air_range": 0,
+			"attack": 22.0,
+			"breakthrough": 0.25,
+			"cost_manpower": 750,
+			"cost_treasury": 110,
+			"defense": 14.0,
+			"display_name": "Cavalry Brigade",
+			"domain": "land",
+			"fort_damage": 0.15,
+			"movement": 1,
+			"name": "Armor",
+			"short_label": "CAV",
+			"strength_per_unit": 750,
+			"upkeep": 7
+		},
+		"artillery": {
+			"air_range": 0,
+			"attack": 16.0,
+			"breakthrough": 0.05,
+			"cost_manpower": 600,
+			"cost_treasury": 85,
+			"defense": 9.0,
+			"display_name": "Rifled Cannon",
+			"domain": "land",
+			"fort_damage": 0.45,
+			"movement": 1,
+			"name": "Artillery",
+			"short_label": "ART",
+			"strength_per_unit": 600,
+			"upkeep": 5
+		},
+		"fleet": {
+			"air_range": 0,
+			"attack": 18.0,
+			"breakthrough": 0.0,
+			"cost_manpower": 1200,
+			"cost_treasury": 140,
+			"defense": 18.0,
+			"display_name": "Ironclad Fleet",
+			"domain": "naval",
+			"fort_damage": 0.0,
+			"movement": 1,
+			"name": "Fleet",
+			"short_label": "IRN",
+			"strength_per_unit": 5,
+			"upkeep": 9
+		},
+		"infantry": {
+			"air_range": 0,
+			"attack": 10.0,
+			"breakthrough": 0.0,
+			"cost_manpower": 1500,
+			"cost_treasury": 45,
+			"defense": 13.0,
+			"display_name": "Infantry Corps",
+			"domain": "land",
+			"fort_damage": 0.0,
+			"movement": 1,
+			"name": "Infantry",
+			"short_label": "INF",
+			"strength_per_unit": 1500,
+			"upkeep": 3
+		}
+	}
+}

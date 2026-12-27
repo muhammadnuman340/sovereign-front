@@ -78,10 +78,12 @@ void fragment() {
 			col = mix(col, vec3(0.08, 0.06, 0.05), stripe_edge * 0.45);
 		}
 
-		// Warm parchment-tinted multiply with relief map for hand-painted depth.
+		// Warm parchment-tinted multiply with relief map + subtle antique paper grain.
 		float shade = mix(0.62, 1.16, relief);
 		vec3 parchment = mix(vec3(0.94, 0.90, 0.82), vec3(1.04, 1.01, 0.95), relief);
-		col = col * shade * parchment;
+		float grain = fract(sin(dot(floor(UV * tex_size * 0.5), vec2(12.9898, 78.233))) * 43758.5453);
+		float grain_mod = 0.975 + grain * 0.05;
+		col = col * shade * parchment * grain_mod;
 	}
 
 	// Fog of War desaturation/dimming and targeting highlight flags from palette alpha.
@@ -161,12 +163,15 @@ void fragment() {
 			if (is_frame_edge) {
 				col = vec3(0.49, 0.39, 0.21); // Subtle brushed brass outer map frame rule.
 			} else if (is_coast) {
-				vec3 ink = is_land ? vec3(0.11, 0.09, 0.07) : vec3(0.42, 0.56, 0.64);
-				col = mix(col, ink, is_land ? 0.78 : 0.42);
+				if (is_land) {
+					col = mix(col, vec3(0.08, 0.06, 0.05), 0.84);
+				} else {
+					col = mix(col, vec3(0.24, 0.56, 0.66), 0.50);
+				}
 			} else if (is_nation_border_1) {
-				col = mix(col, vec3(0.09, 0.07, 0.06), 0.86);
+				col = mix(col, vec3(0.08, 0.06, 0.05), 0.88);
 			} else if (is_nation_border_2) {
-				col = mix(col, vec3(0.12, 0.09, 0.07), 0.52);
+				col = col * 0.78;
 			} else if (is_land && diff_1px) {
 				// Subtle internal province border.
 				col = mix(col, vec3(0.16, 0.13, 0.10), 0.36);
@@ -175,6 +180,11 @@ void fragment() {
 				float dash = step(0.5, fract((UV.x * tex_size.x + UV.y * tex_size.y) / 16.0));
 				col = mix(col, vec3(0.36, 0.52, 0.62), dash * 0.38);
 			}
+		} else if (is_sea && relief > 0.72) {
+			float shelf = smoothstep(0.72, 0.84, relief);
+			col = mix(col, vec3(0.14, 0.38, 0.46), shelf * 0.22);
+		} else if (is_land) {
+			col = min(col * 1.04, vec3(1.0));
 		}
 
 		// Hover lift.

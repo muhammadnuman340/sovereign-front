@@ -1,0 +1,130 @@
+{
+	"ideologies": {
+		"autocracy": {
+			"description": "Centralized military command cuts upkeep during crises.",
+			"id": "autocracy",
+			"modifiers": {
+				"alliance_acceptance": -10,
+				"manpower_regen_bonus": 0.1,
+				"upkeep_discount": 0.1,
+				"war_exhaustion_gain_mult": 0.85
+			},
+			"name": "Captaincy-General"
+		},
+		"coalition": {
+			"description": "State-rights leagues lift commerce and diplomatic ties.",
+			"id": "coalition",
+			"modifiers": {
+				"alliance_acceptance": 20,
+				"research_bonus": 0.08,
+				"tax_bonus": 0.12,
+				"war_exhaustion_gain_mult": 1.05
+			},
+			"name": "Planter Confederacy"
+		},
+		"empire": {
+			"description": "Imperial institutions sustain deep treasuries and steady reserves.",
+			"id": "empire",
+			"modifiers": {
+				"alliance_acceptance": 0,
+				"manpower_regen_bonus": 0.12,
+				"tax_bonus": 0.08,
+				"upkeep_discount": 0.05
+			},
+			"name": "Constitutional Empire"
+		},
+		"republic": {
+			"description": "Industrial charters boost tax receipts, science, and stability.",
+			"id": "republic",
+			"modifiers": {
+				"alliance_acceptance": 10,
+				"research_bonus": 0.12,
+				"stability_per_turn": 0.01,
+				"tax_bonus": 0.1
+			},
+			"name": "Federal Republic"
+		}
+	},
+	"policies": [
+		{
+			"cooldown_turns": 8,
+			"cost_stability": 0.0,
+			"cost_treasury": 55,
+			"description": "Dispatches and town rallies steadily lower war exhaustion.",
+			"duration_turns": 6,
+			"id": "propaganda_campaign",
+			"modifiers": {
+				"stability_per_turn": 0.015,
+				"war_exhaustion_per_turn": -0.04
+			},
+			"name": "War-Press Circulars"
+		},
+		{
+			"cooldown_turns": 8,
+			"cost_stability": 0.0,
+			"cost_treasury": 40,
+			"description": "Ease excise duties to restore calm and stability.",
+			"duration_turns": 5,
+			"id": "war_tax_relief",
+			"modifiers": {
+				"stability_per_turn": 0.03,
+				"tax_bonus": -0.1,
+				"unrest_per_turn": -0.08
+			},
+			"name": "Tariff Relief Act"
+		},
+		{
+			"cooldown_turns": 10,
+			"cost_stability": 0.06,
+			"cost_treasury": 50,
+			"description": "Call up draft cohorts across every loyal district.",
+			"duration_turns": 6,
+			"id": "mass_conscription",
+			"modifiers": {
+				"manpower_regen_bonus": 0.4,
+				"war_exhaustion_per_turn": 0.02
+			},
+			"name": "National Enrollment Act"
+		},
+		{
+			"cooldown_turns": 9,
+			"cost_stability": 0.04,
+			"cost_treasury": 65,
+			"description": "Station provost guards in occupied zones to halt partisans.",
+			"duration_turns": 6,
+			"id": "martial_law",
+			"modifiers": {
+				"prevent_partisans": 1.0,
+				"unrest_per_turn": -0.12
+			},
+			"name": "Suspension of Habeas Corpus"
+		},
+		{
+			"cooldown_turns": 10,
+			"cost_stability": 0.05,
+			"cost_treasury": 75,
+			"description": "Convert workshops to rifles and railcars for tax and research.",
+			"duration_turns": 6,
+			"id": "industrial_mobilization",
+			"modifiers": {
+				"research_bonus": 0.25,
+				"tax_bonus": 0.2
+			},
+			"name": "War Production Boards"
+		},
+		{
+			"cooldown_turns": 8,
+			"cost_stability": 0.0,
+			"cost_treasury": 45,
+			"description": "Fund envoys abroad to sway recognition and alliances.",
+			"duration_turns": 6,
+			"id": "diplomatic_corps",
+			"modifiers": {
+				"alliance_acceptance": 15,
+				"relations_per_turn": 3
+			},
+			"name": "European Legations"
+		}
+	],
+	"schema_version": "1.0.0"
+}

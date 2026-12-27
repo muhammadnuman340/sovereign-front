@@ -139,6 +139,13 @@ custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 size_flags_horizontal = 3
 
+[node name="ScenarioDesc" type="Label" parent="UI/SafeArea/MainRow/SetupPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.76, 0.8, 0.85, 1)
+theme_override_font_size = 11
+text = "Select a campaign or real-world theater map."
+autowrap_mode = 3
+
 [node name="NationCaption" type="Label" parent="UI/SafeArea/MainRow/SetupPanel/VBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.773, 0.627, 0.349, 1)

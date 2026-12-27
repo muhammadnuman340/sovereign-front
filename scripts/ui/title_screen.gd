@@ -15,6 +15,7 @@ extends Node
 
 @onready var _setup_panel: PanelContainer = $UI/SafeArea/MainRow/SetupPanel
 @onready var _scenario_opt: OptionButton = $UI/SafeArea/MainRow/SetupPanel/VBox/ScenarioRow/ScenarioOption
+@onready var _scenario_desc: Label = $UI/SafeArea/MainRow/SetupPanel/VBox/ScenarioDesc
 @onready var _nation_list: VBoxContainer = $UI/SafeArea/MainRow/SetupPanel/VBox/NationScroll/NationList
 @onready var _diff_casual_btn: Button = $UI/SafeArea/MainRow/SetupPanel/VBox/DiffRow/CasualBtn
 @onready var _diff_balanced_btn: Button = $UI/SafeArea/MainRow/SetupPanel/VBox/DiffRow/BalancedBtn
@@ -68,9 +69,12 @@ func _ready() -> void:
 
 func _parse_cli_flags() -> void:
 	var preview_scene: String = ""
+	var preview_scenario: String = ""
 	for arg: String in OS.get_cmdline_user_args():
 		if arg.begins_with("--preview-scene="):
 			preview_scene = arg.substr("--preview-scene=".length())
+		elif arg.begins_with("--preview-scenario="):
+			preview_scenario = arg.substr("--preview-scenario=".length()).strip_edges()
 		elif arg.begins_with("--capture-preview="):
 			_capture_path = arg.substr("--capture-preview=".length())
 			_capture_frames_left = 12
@@ -80,6 +84,12 @@ func _parse_cli_flags() -> void:
 	if preview_scene == "main":
 		get_tree().change_scene_to_file.call_deferred("res://scenes/Main.tscn")
 		return
+	if preview_scenario != "":
+		for i: int in range(_scenarios.size()):
+			if String(_scenarios[i].get("id", "")) == preview_scenario:
+				_scenario_opt.select(i)
+				_load_preview_scenario(i)
+				break
 	if _capture_path != "":
 		_setup_panel.visible = true
 
@@ -146,6 +156,8 @@ func _discover_and_populate_scenarios() -> void:
 		var label: String = String(sc.get("title", "Scenario"))
 		if String(sc.get("mod_id", "")) != "":
 			label += " [Mod]"
+		elif String(sc.get("id", "default")) != "default":
+			label += " [Real Map]"
 		_scenario_opt.add_item(label, i)
 
 	if not _mod_warnings.is_empty():
@@ -171,6 +183,12 @@ func _load_preview_scenario(index: int) -> void:
 	_preview_world.fog_of_war_enabled = false
 	FogEngine.compute_visibility(_preview_world, "")
 	_world_map.load_world(_preview_world, mods)
+
+	if _scenario_desc != null:
+		_scenario_desc.text = "%s  •  %s" % [
+			_preview_world.get_date_string(),
+			String(sc.get("description", ""))
+		]
 
 	if not _preview_world.nations.has(_selected_nation_id) and (not _preview_world.ordered_nation_ids.is_empty()):
 		_selected_nation_id = _preview_world.ordered_nation_ids[0]
