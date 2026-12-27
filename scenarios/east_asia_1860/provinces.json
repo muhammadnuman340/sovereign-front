@@ -1,0 +1,2921 @@
+{
+	"land_count": 100,
+	"map_height": 1024,
+	"map_width": 2048,
+	"provinces": [
+		{
+			"adjacent_sea_zones": [
+				102,
+				110
+			],
+			"base_manpower": 6,
+			"base_tax": 7,
+			"center_x": 1629.0,
+			"center_y": 175.0,
+			"id": 1,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Edo",
+			"neighbors": [
+				4,
+				5,
+				9,
+				102,
+				110
+			],
+			"supply_limit": 27,
+			"terrain": "urban"
+		},
+		{
+			"adjacent_sea_zones": [
+				103,
+				104
+			],
+			"base_manpower": 4,
+			"base_tax": 5,
+			"center_x": 1549.0,
+			"center_y": 199.0,
+			"id": 2,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Kyoto",
+			"neighbors": [
+				3,
+				4,
+				9,
+				103,
+				104
+			],
+			"supply_limit": 25,
+			"terrain": "urban"
+		},
+		{
+			"adjacent_sea_zones": [
+				103,
+				104
+			],
+			"base_manpower": 4,
+			"base_tax": 5,
+			"center_x": 1527.0,
+			"center_y": 201.0,
+			"id": 3,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Osaka",
+			"neighbors": [
+				2,
+				6,
+				103,
+				104
+			],
+			"supply_limit": 21,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [
+				102,
+				104
+			],
+			"base_manpower": 4,
+			"base_tax": 4,
+			"center_x": 1593.0,
+			"center_y": 197.0,
+			"id": 4,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Nagoya",
+			"neighbors": [
+				1,
+				2,
+				9,
+				102,
+				104
+			],
+			"supply_limit": 20,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [
+				102
+			],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 1671.0,
+			"center_y": 117.0,
+			"id": 5,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Sendai",
+			"neighbors": [
+				1,
+				10,
+				102
+			],
+			"supply_limit": 19,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [
+				103,
+				104
+			],
+			"base_manpower": 3,
+			"base_tax": 4,
+			"center_x": 1477.0,
+			"center_y": 203.0,
+			"id": 6,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Hiroshima",
+			"neighbors": [
+				3,
+				7,
+				103,
+				104
+			],
+			"supply_limit": 20,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [
+				104
+			],
+			"base_manpower": 3,
+			"base_tax": 4,
+			"center_x": 1423.0,
+			"center_y": 227.0,
+			"id": 7,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Nagasaki",
+			"neighbors": [
+				6,
+				8,
+				41,
+				104
+			],
+			"supply_limit": 20,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [
+				104,
+				107
+			],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 1431.0,
+			"center_y": 251.0,
+			"id": 8,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Kagoshima",
+			"neighbors": [
+				7,
+				104,
+				107
+			],
+			"supply_limit": 17,
+			"terrain": "mountains"
+		},
+		{
+			"adjacent_sea_zones": [
+				102,
+				103
+			],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 1573.0,
+			"center_y": 173.0,
+			"id": 9,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Kanazawa",
+			"neighbors": [
+				1,
+				2,
+				4,
+				102,
+				103
+			],
+			"supply_limit": 17,
+			"terrain": "mountains"
+		},
+		{
+			"adjacent_sea_zones": [
+				101,
+				102
+			],
+			"base_manpower": 2,
+			"base_tax": 3,
+			"center_x": 1687.0,
+			"center_y": 55.0,
+			"id": 10,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Sapporo",
+			"neighbors": [
+				5,
+				51,
+				52,
+				101,
+				102
+			],
+			"supply_limit": 19,
+			"terrain": "forest"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 7,
+			"base_tax": 7,
+			"center_x": 1061.0,
+			"center_y": 111.0,
+			"id": 11,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Peking",
+			"neighbors": [
+				12,
+				15,
+				16,
+				27,
+				49
+			],
+			"supply_limit": 25,
+			"terrain": "urban"
+		},
+		{
+			"adjacent_sea_zones": [
+				105
+			],
+			"base_manpower": 5,
+			"base_tax": 5,
+			"center_x": 1133.0,
+			"center_y": 93.0,
+			"id": 12,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Tianjin",
+			"neighbors": [
+				11,
+				13,
+				15,
+				49,
+				105
+			],
+			"supply_limit": 21,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [
+				105,
+				106
+			],
+			"base_manpower": 5,
+			"base_tax": 4,
+			"center_x": 1237.0,
+			"center_y": 69.0,
+			"id": 13,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Mukden",
+			"neighbors": [
+				12,
+				14,
+				40,
+				49,
+				105,
+				106
+			],
+			"supply_limit": 20,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 4,
+			"base_tax": 4,
+			"center_x": 1313.0,
+			"center_y": 49.0,
+			"id": 14,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Harbin",
+			"neighbors": [
+				13,
+				40,
+				44,
+				48
+			],
+			"supply_limit": 18,
+			"terrain": "forest"
+		},
+		{
+			"adjacent_sea_zones": [
+				105,
+				106
+			],
+			"base_manpower": 5,
+			"base_tax": 4,
+			"center_x": 1093.0,
+			"center_y": 183.0,
+			"id": 15,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Jinan",
+			"neighbors": [
+				11,
+				12,
+				16,
+				18,
+				29,
+				34,
+				105,
+				106
+			],
+			"supply_limit": 20,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 4,
+			"base_tax": 3,
+			"center_x": 991.0,
+			"center_y": 155.0,
+			"id": 16,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Taiyuan",
+			"neighbors": [
+				11,
+				15,
+				17,
+				18,
+				27
+			],
+			"supply_limit": 15,
+			"terrain": "mountains"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 4,
+			"base_tax": 4,
+			"center_x": 901.0,
+			"center_y": 213.0,
+			"id": 17,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Xian",
+			"neighbors": [
+				16,
+				18,
+				19,
+				21,
+				27,
+				28,
+				35,
+				38,
+				53
+			],
+			"supply_limit": 18,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 5,
+			"base_tax": 4,
+			"center_x": 1033.0,
+			"center_y": 203.0,
+			"id": 18,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Kaifeng",
+			"neighbors": [
+				15,
+				16,
+				17,
+				34,
+				35
+			],
+			"supply_limit": 18,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 721.0,
+			"center_y": 163.0,
+			"id": 19,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Lanzhou",
+			"neighbors": [
+				17,
+				20,
+				21,
+				26,
+				28,
+				50,
+				62
+			],
+			"supply_limit": 15,
+			"terrain": "mountains"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 5,
+			"base_tax": 5,
+			"center_x": 773.0,
+			"center_y": 285.0,
+			"id": 20,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Chengdu",
+			"neighbors": [
+				19,
+				21,
+				22,
+				62
+			],
+			"supply_limit": 19,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 4,
+			"base_tax": 4,
+			"center_x": 865.0,
+			"center_y": 307.0,
+			"id": 21,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Chongqing",
+			"neighbors": [
+				17,
+				19,
+				20,
+				22,
+				38,
+				75,
+				76
+			],
+			"supply_limit": 16,
+			"terrain": "mountains"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 4,
+			"base_tax": 3,
+			"center_x": 755.0,
+			"center_y": 381.0,
+			"id": 22,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Kunming",
+			"neighbors": [
+				20,
+				21,
+				62,
+				67,
+				72,
+				75
+			],
+			"supply_limit": 15,
+			"terrain": "mountains"
+		},
+		{
+			"adjacent_sea_zones": [
+				108,
+				111,
+				113
+			],
+			"base_manpower": 5,
+			"base_tax": 6,
+			"center_x": 1033.0,
+			"center_y": 399.0,
+			"id": 23,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Canton",
+			"neighbors": [
+				24,
+				36,
+				37,
+				38,
+				76,
+				78,
+				108,
+				111,
+				113
+			],
+			"supply_limit": 26,
+			"terrain": "urban"
+		},
+		{
+			"adjacent_sea_zones": [
+				108
+			],
+			"base_manpower": 4,
+			"base_tax": 4,
+			"center_x": 1129.0,
+			"center_y": 357.0,
+			"id": 24,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Fuzhou",
+			"neighbors": [
+				23,
+				25,
+				31,
+				36,
+				108
+			],
+			"supply_limit": 20,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [
+				107,
+				108
+			],
+			"base_manpower": 3,
+			"base_tax": 4,
+			"center_x": 1189.0,
+			"center_y": 405.0,
+			"id": 25,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Taipei",
+			"neighbors": [
+				24,
+				107,
+				108
+			],
+			"supply_limit": 20,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 2,
+			"base_tax": 2,
+			"center_x": 535.0,
+			"center_y": 125.0,
+			"id": 26,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Hami",
+			"neighbors": [
+				19,
+				50,
+				54,
+				55,
+				57,
+				59,
+				62
+			],
+			"supply_limit": 13,
+			"terrain": "desert"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 945.0,
+			"center_y": 87.0,
+			"id": 27,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Hohhot",
+			"neighbors": [
+				11,
+				16,
+				17,
+				49,
+				53
+			],
+			"supply_limit": 14,
+			"terrain": "desert"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 2,
+			"base_tax": 2,
+			"center_x": 841.0,
+			"center_y": 97.0,
+			"id": 28,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Urga",
+			"neighbors": [
+				17,
+				19,
+				50,
+				53
+			],
+			"supply_limit": 13,
+			"terrain": "desert"
+		},
+		{
+			"adjacent_sea_zones": [
+				106
+			],
+			"base_manpower": 6,
+			"base_tax": 6,
+			"center_x": 1143.0,
+			"center_y": 223.0,
+			"id": 29,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Nanking",
+			"neighbors": [
+				15,
+				30,
+				31,
+				34,
+				106
+			],
+			"supply_limit": 26,
+			"terrain": "urban"
+		},
+		{
+			"adjacent_sea_zones": [
+				106
+			],
+			"base_manpower": 5,
+			"base_tax": 5,
+			"center_x": 1179.0,
+			"center_y": 249.0,
+			"id": 30,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Suzhou",
+			"neighbors": [
+				29,
+				31,
+				32,
+				106
+			],
+			"supply_limit": 21,
+			"terrain": "marsh"
+		},
+		{
+			"adjacent_sea_zones": [
+				106,
+				108
+			],
+			"base_manpower": 4,
+			"base_tax": 5,
+			"center_x": 1157.0,
+			"center_y": 299.0,
+			"id": 31,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Hangzhou",
+			"neighbors": [
+				24,
+				29,
+				30,
+				33,
+				34,
+				36,
+				106,
+				108
+			],
+			"supply_limit": 21,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [
+				106
+			],
+			"base_manpower": 5,
+			"base_tax": 6,
+			"center_x": 1199.0,
+			"center_y": 257.0,
+			"id": 32,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Shanghai",
+			"neighbors": [
+				30,
+				106
+			],
+			"supply_limit": 26,
+			"terrain": "urban"
+		},
+		{
+			"adjacent_sea_zones": [
+				106,
+				107,
+				108
+			],
+			"base_manpower": 4,
+			"base_tax": 4,
+			"center_x": 1197.0,
+			"center_y": 299.0,
+			"id": 33,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Ningbo",
+			"neighbors": [
+				31,
+				106,
+				107,
+				108
+			],
+			"supply_limit": 20,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 4,
+			"base_tax": 4,
+			"center_x": 1091.0,
+			"center_y": 261.0,
+			"id": 34,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Hefei",
+			"neighbors": [
+				15,
+				18,
+				29,
+				31,
+				35,
+				36
+			],
+			"supply_limit": 18,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 5,
+			"base_tax": 5,
+			"center_x": 1031.0,
+			"center_y": 283.0,
+			"id": 35,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Wuhan",
+			"neighbors": [
+				17,
+				18,
+				34,
+				36,
+				37,
+				38
+			],
+			"supply_limit": 19,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 4,
+			"base_tax": 4,
+			"center_x": 1079.0,
+			"center_y": 325.0,
+			"id": 36,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Nanchang",
+			"neighbors": [
+				23,
+				24,
+				31,
+				34,
+				35,
+				37
+			],
+			"supply_limit": 18,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 4,
+			"base_tax": 4,
+			"center_x": 989.0,
+			"center_y": 331.0,
+			"id": 37,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Changsha",
+			"neighbors": [
+				23,
+				35,
+				36,
+				38
+			],
+			"supply_limit": 18,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [
+				113
+			],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 923.0,
+			"center_y": 379.0,
+			"id": 38,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Guilin",
+			"neighbors": [
+				17,
+				21,
+				23,
+				35,
+				37,
+				76,
+				113
+			],
+			"supply_limit": 17,
+			"terrain": "mountains"
+		},
+		{
+			"adjacent_sea_zones": [
+				104,
+				106
+			],
+			"base_manpower": 5,
+			"base_tax": 5,
+			"center_x": 1347.0,
+			"center_y": 159.0,
+			"id": 39,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Hanseong",
+			"neighbors": [
+				40,
+				42,
+				43,
+				44,
+				45,
+				104,
+				106
+			],
+			"supply_limit": 25,
+			"terrain": "urban"
+		},
+		{
+			"adjacent_sea_zones": [
+				106
+			],
+			"base_manpower": 4,
+			"base_tax": 3,
+			"center_x": 1299.0,
+			"center_y": 105.0,
+			"id": 40,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Pyongyang",
+			"neighbors": [
+				13,
+				14,
+				39,
+				44,
+				45,
+				106
+			],
+			"supply_limit": 19,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [
+				103,
+				104
+			],
+			"base_manpower": 3,
+			"base_tax": 4,
+			"center_x": 1385.0,
+			"center_y": 193.0,
+			"id": 41,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Busan",
+			"neighbors": [
+				7,
+				42,
+				43,
+				103,
+				104
+			],
+			"supply_limit": 20,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [
+				104
+			],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 1373.0,
+			"center_y": 177.0,
+			"id": 42,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Daegu",
+			"neighbors": [
+				39,
+				41,
+				43,
+				104
+			],
+			"supply_limit": 19,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [
+				104,
+				106,
+				107
+			],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 1335.0,
+			"center_y": 195.0,
+			"id": 43,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Gwangju",
+			"neighbors": [
+				39,
+				41,
+				42,
+				104,
+				106,
+				107
+			],
+			"supply_limit": 19,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [
+				103,
+				104
+			],
+			"base_manpower": 3,
+			"base_tax": 2,
+			"center_x": 1345.0,
+			"center_y": 95.0,
+			"id": 44,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Hamhung",
+			"neighbors": [
+				14,
+				39,
+				40,
+				46,
+				48,
+				103,
+				104
+			],
+			"supply_limit": 16,
+			"terrain": "mountains"
+		},
+		{
+			"adjacent_sea_zones": [
+				106
+			],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 1323.0,
+			"center_y": 143.0,
+			"id": 45,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Kaesong",
+			"neighbors": [
+				39,
+				40,
+				106
+			],
+			"supply_limit": 19,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [
+				102,
+				103
+			],
+			"base_manpower": 4,
+			"base_tax": 5,
+			"center_x": 1423.0,
+			"center_y": 45.0,
+			"id": 46,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Vladivostok",
+			"neighbors": [
+				44,
+				47,
+				48,
+				102,
+				103
+			],
+			"supply_limit": 21,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [
+				102
+			],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 1507.0,
+			"center_y": 37.0,
+			"id": 47,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Khabarovsk",
+			"neighbors": [
+				46,
+				102
+			],
+			"supply_limit": 19,
+			"terrain": "forest"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 1365.0,
+			"center_y": 43.0,
+			"id": 48,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Blagoveshchensk",
+			"neighbors": [
+				14,
+				44,
+				46
+			],
+			"supply_limit": 17,
+			"terrain": "forest"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 3,
+			"base_tax": 2,
+			"center_x": 1013.0,
+			"center_y": 53.0,
+			"id": 49,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Chita",
+			"neighbors": [
+				11,
+				12,
+				13,
+				27,
+				53
+			],
+			"supply_limit": 14,
+			"terrain": "mountains"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 717.0,
+			"center_y": 59.0,
+			"id": 50,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Irkutsk",
+			"neighbors": [
+				19,
+				26,
+				28
+			],
+			"supply_limit": 17,
+			"terrain": "forest"
+		},
+		{
+			"adjacent_sea_zones": [
+				101
+			],
+			"base_manpower": 2,
+			"base_tax": 2,
+			"center_x": 1715.0,
+			"center_y": 41.0,
+			"id": 51,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Sakhalin",
+			"neighbors": [
+				10,
+				52,
+				101
+			],
+			"supply_limit": 18,
+			"terrain": "forest"
+		},
+		{
+			"adjacent_sea_zones": [
+				102
+			],
+			"base_manpower": 2,
+			"base_tax": 2,
+			"center_x": 1693.0,
+			"center_y": 29.0,
+			"id": 52,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Nikolayevsk",
+			"neighbors": [
+				10,
+				51,
+				102
+			],
+			"supply_limit": 18,
+			"terrain": "forest"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 2,
+			"base_tax": 2,
+			"center_x": 895.0,
+			"center_y": 53.0,
+			"id": 53,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Ulan-Ude",
+			"neighbors": [
+				17,
+				27,
+				28,
+				49
+			],
+			"supply_limit": 14,
+			"terrain": "mountains"
+		},
+		{
+			"adjacent_sea_zones": [
+				121,
+				122
+			],
+			"base_manpower": 6,
+			"base_tax": 7,
+			"center_x": 397.0,
+			"center_y": 413.0,
+			"id": 54,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Calcutta",
+			"neighbors": [
+				26,
+				57,
+				58,
+				59,
+				121,
+				122
+			],
+			"supply_limit": 27,
+			"terrain": "urban"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 6,
+			"base_tax": 6,
+			"center_x": 147.0,
+			"center_y": 147.0,
+			"id": 55,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Delhi",
+			"neighbors": [
+				26,
+				56,
+				57
+			],
+			"supply_limit": 24,
+			"terrain": "urban"
+		},
+		{
+			"adjacent_sea_zones": [
+				122
+			],
+			"base_manpower": 5,
+			"base_tax": 5,
+			"center_x": 157.0,
+			"center_y": 411.0,
+			"id": 56,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Agra",
+			"neighbors": [
+				55,
+				57,
+				63,
+				122
+			],
+			"supply_limit": 21,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [
+				122
+			],
+			"base_manpower": 5,
+			"base_tax": 4,
+			"center_x": 321.0,
+			"center_y": 375.0,
+			"id": 57,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Patna",
+			"neighbors": [
+				26,
+				54,
+				55,
+				56,
+				63,
+				122
+			],
+			"supply_limit": 20,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [
+				121
+			],
+			"base_manpower": 5,
+			"base_tax": 5,
+			"center_x": 459.0,
+			"center_y": 401.0,
+			"id": 58,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Dhaka",
+			"neighbors": [
+				54,
+				59,
+				60,
+				121
+			],
+			"supply_limit": 21,
+			"terrain": "marsh"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 499.0,
+			"center_y": 285.0,
+			"id": 59,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Guwahati",
+			"neighbors": [
+				26,
+				54,
+				58,
+				60,
+				62
+			],
+			"supply_limit": 17,
+			"terrain": "forest"
+		},
+		{
+			"adjacent_sea_zones": [
+				121
+			],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 517.0,
+			"center_y": 427.0,
+			"id": 60,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Chittagong",
+			"neighbors": [
+				58,
+				59,
+				61,
+				62,
+				121
+			],
+			"supply_limit": 19,
+			"terrain": "forest"
+		},
+		{
+			"adjacent_sea_zones": [
+				120,
+				121
+			],
+			"base_manpower": 4,
+			"base_tax": 4,
+			"center_x": 589.0,
+			"center_y": 517.0,
+			"id": 61,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Rangoon",
+			"neighbors": [
+				60,
+				62,
+				67,
+				68,
+				91,
+				120,
+				121
+			],
+			"supply_limit": 20,
+			"terrain": "marsh"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 4,
+			"base_tax": 4,
+			"center_x": 605.0,
+			"center_y": 399.0,
+			"id": 62,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Mandalay",
+			"neighbors": [
+				19,
+				20,
+				22,
+				26,
+				59,
+				60,
+				61,
+				67
+			],
+			"supply_limit": 18,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [
+				122,
+				123
+			],
+			"base_manpower": 4,
+			"base_tax": 5,
+			"center_x": 143.0,
+			"center_y": 567.0,
+			"id": 63,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Madras",
+			"neighbors": [
+				56,
+				57,
+				122,
+				123
+			],
+			"supply_limit": 21,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [
+				114,
+				119
+			],
+			"base_manpower": 2,
+			"base_tax": 4,
+			"center_x": 733.0,
+			"center_y": 753.0,
+			"id": 64,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Penang",
+			"neighbors": [
+				65,
+				70,
+				114,
+				119
+			],
+			"supply_limit": 20,
+			"terrain": "forest"
+		},
+		{
+			"adjacent_sea_zones": [
+				114,
+				119
+			],
+			"base_manpower": 3,
+			"base_tax": 6,
+			"center_x": 753.0,
+			"center_y": 787.0,
+			"id": 65,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Singapore",
+			"neighbors": [
+				64,
+				94,
+				114,
+				119
+			],
+			"supply_limit": 26,
+			"terrain": "urban"
+		},
+		{
+			"adjacent_sea_zones": [
+				114,
+				120
+			],
+			"base_manpower": 4,
+			"base_tax": 5,
+			"center_x": 673.0,
+			"center_y": 603.0,
+			"id": 66,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Bangkok",
+			"neighbors": [
+				68,
+				69,
+				70,
+				114,
+				120
+			],
+			"supply_limit": 25,
+			"terrain": "urban"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 663.0,
+			"center_y": 497.0,
+			"id": 67,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Chiang Mai",
+			"neighbors": [
+				22,
+				61,
+				62,
+				68,
+				71,
+				72
+			],
+			"supply_limit": 15,
+			"terrain": "mountains"
+		},
+		{
+			"adjacent_sea_zones": [
+				120
+			],
+			"base_manpower": 3,
+			"base_tax": 4,
+			"center_x": 693.0,
+			"center_y": 557.0,
+			"id": 68,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Ayutthaya",
+			"neighbors": [
+				61,
+				66,
+				67,
+				69,
+				71,
+				120
+			],
+			"supply_limit": 20,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [
+				114
+			],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 761.0,
+			"center_y": 579.0,
+			"id": 69,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Korat",
+			"neighbors": [
+				66,
+				68,
+				71,
+				73,
+				79,
+				114
+			],
+			"supply_limit": 19,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [
+				114,
+				119,
+				120
+			],
+			"base_manpower": 2,
+			"base_tax": 3,
+			"center_x": 665.0,
+			"center_y": 679.0,
+			"id": 70,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Phuket",
+			"neighbors": [
+				64,
+				66,
+				114,
+				119,
+				120
+			],
+			"supply_limit": 19,
+			"terrain": "forest"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 753.0,
+			"center_y": 517.0,
+			"id": 71,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Vientiane",
+			"neighbors": [
+				67,
+				68,
+				69,
+				72,
+				79
+			],
+			"supply_limit": 17,
+			"terrain": "forest"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 2,
+			"base_tax": 2,
+			"center_x": 733.0,
+			"center_y": 463.0,
+			"id": 72,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Luang Prabang",
+			"neighbors": [
+				22,
+				67,
+				71,
+				75,
+				79
+			],
+			"supply_limit": 14,
+			"terrain": "mountains"
+		},
+		{
+			"adjacent_sea_zones": [
+				114
+			],
+			"base_manpower": 3,
+			"base_tax": 4,
+			"center_x": 797.0,
+			"center_y": 615.0,
+			"id": 73,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Phnom Penh",
+			"neighbors": [
+				69,
+				74,
+				77,
+				79,
+				80,
+				114
+			],
+			"supply_limit": 20,
+			"terrain": "marsh"
+		},
+		{
+			"adjacent_sea_zones": [
+				113
+			],
+			"base_manpower": 4,
+			"base_tax": 5,
+			"center_x": 853.0,
+			"center_y": 547.0,
+			"id": 74,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Hue",
+			"neighbors": [
+				73,
+				76,
+				77,
+				78,
+				79,
+				113
+			],
+			"supply_limit": 25,
+			"terrain": "urban"
+		},
+		{
+			"adjacent_sea_zones": [
+				113
+			],
+			"base_manpower": 4,
+			"base_tax": 5,
+			"center_x": 809.0,
+			"center_y": 441.0,
+			"id": 75,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Hanoi",
+			"neighbors": [
+				21,
+				22,
+				72,
+				76,
+				79,
+				113
+			],
+			"supply_limit": 21,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [
+				113
+			],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 869.0,
+			"center_y": 429.0,
+			"id": 76,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Haiphong",
+			"neighbors": [
+				21,
+				23,
+				38,
+				74,
+				75,
+				78,
+				113
+			],
+			"supply_limit": 19,
+			"terrain": "marsh"
+		},
+		{
+			"adjacent_sea_zones": [
+				112
+			],
+			"base_manpower": 4,
+			"base_tax": 5,
+			"center_x": 861.0,
+			"center_y": 621.0,
+			"id": 77,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Saigon",
+			"neighbors": [
+				73,
+				74,
+				78,
+				80,
+				112
+			],
+			"supply_limit": 21,
+			"terrain": "marsh"
+		},
+		{
+			"adjacent_sea_zones": [
+				112,
+				113
+			],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 893.0,
+			"center_y": 583.0,
+			"id": 78,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Da Nang",
+			"neighbors": [
+				23,
+				74,
+				76,
+				77,
+				112,
+				113
+			],
+			"supply_limit": 19,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [
+				113
+			],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 821.0,
+			"center_y": 517.0,
+			"id": 79,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Vinh",
+			"neighbors": [
+				69,
+				71,
+				72,
+				73,
+				74,
+				75,
+				113
+			],
+			"supply_limit": 19,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [
+				114
+			],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 825.0,
+			"center_y": 655.0,
+			"id": 80,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Can Tho",
+			"neighbors": [
+				73,
+				77,
+				114
+			],
+			"supply_limit": 19,
+			"terrain": "marsh"
+		},
+		{
+			"adjacent_sea_zones": [
+				108,
+				115
+			],
+			"base_manpower": 4,
+			"base_tax": 5,
+			"center_x": 1189.0,
+			"center_y": 559.0,
+			"id": 81,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Manila",
+			"neighbors": [
+				82,
+				83,
+				84,
+				85,
+				108,
+				115
+			],
+			"supply_limit": 25,
+			"terrain": "urban"
+		},
+		{
+			"adjacent_sea_zones": [
+				108,
+				111,
+				115
+			],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 1197.0,
+			"center_y": 521.0,
+			"id": 82,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Vigan",
+			"neighbors": [
+				81,
+				108,
+				111,
+				115
+			],
+			"supply_limit": 19,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [
+				115
+			],
+			"base_manpower": 2,
+			"base_tax": 3,
+			"center_x": 1247.0,
+			"center_y": 593.0,
+			"id": 83,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Legazpi",
+			"neighbors": [
+				81,
+				84,
+				85,
+				115
+			],
+			"supply_limit": 19,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [
+				115
+			],
+			"base_manpower": 2,
+			"base_tax": 3,
+			"center_x": 1235.0,
+			"center_y": 663.0,
+			"id": 84,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Cebu",
+			"neighbors": [
+				81,
+				83,
+				86,
+				115
+			],
+			"supply_limit": 19,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [
+				115
+			],
+			"base_manpower": 2,
+			"base_tax": 3,
+			"center_x": 1225.0,
+			"center_y": 635.0,
+			"id": 85,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Iloilo",
+			"neighbors": [
+				81,
+				83,
+				87,
+				115
+			],
+			"supply_limit": 19,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [
+				109,
+				110,
+				115,
+				116
+			],
+			"base_manpower": 2,
+			"base_tax": 3,
+			"center_x": 1293.0,
+			"center_y": 697.0,
+			"id": 86,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Davao",
+			"neighbors": [
+				84,
+				87,
+				100,
+				109,
+				110,
+				115,
+				116
+			],
+			"supply_limit": 19,
+			"terrain": "forest"
+		},
+		{
+			"adjacent_sea_zones": [
+				115,
+				116
+			],
+			"base_manpower": 2,
+			"base_tax": 2,
+			"center_x": 1249.0,
+			"center_y": 691.0,
+			"id": 87,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Zamboanga",
+			"neighbors": [
+				85,
+				86,
+				95,
+				115,
+				116
+			],
+			"supply_limit": 18,
+			"terrain": "forest"
+		},
+		{
+			"adjacent_sea_zones": [
+				118
+			],
+			"base_manpower": 4,
+			"base_tax": 6,
+			"center_x": 845.0,
+			"center_y": 959.0,
+			"id": 88,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Batavia",
+			"neighbors": [
+				90,
+				94,
+				97,
+				118
+			],
+			"supply_limit": 26,
+			"terrain": "urban"
+		},
+		{
+			"adjacent_sea_zones": [
+				118,
+				124
+			],
+			"base_manpower": 4,
+			"base_tax": 4,
+			"center_x": 949.0,
+			"center_y": 973.0,
+			"id": 89,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Surabaya",
+			"neighbors": [
+				90,
+				99,
+				118,
+				124
+			],
+			"supply_limit": 20,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [
+				118
+			],
+			"base_manpower": 3,
+			"base_tax": 4,
+			"center_x": 875.0,
+			"center_y": 967.0,
+			"id": 90,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Bandung",
+			"neighbors": [
+				88,
+				89,
+				118
+			],
+			"supply_limit": 18,
+			"terrain": "mountains"
+		},
+		{
+			"adjacent_sea_zones": [
+				119,
+				120
+			],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 603.0,
+			"center_y": 757.0,
+			"id": 91,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Aceh",
+			"neighbors": [
+				61,
+				92,
+				119,
+				120
+			],
+			"supply_limit": 19,
+			"terrain": "forest"
+		},
+		{
+			"adjacent_sea_zones": [
+				119,
+				120,
+				123
+			],
+			"base_manpower": 3,
+			"base_tax": 4,
+			"center_x": 669.0,
+			"center_y": 797.0,
+			"id": 92,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Medan",
+			"neighbors": [
+				91,
+				93,
+				119,
+				120,
+				123
+			],
+			"supply_limit": 20,
+			"terrain": "forest"
+		},
+		{
+			"adjacent_sea_zones": [
+				119,
+				123
+			],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 719.0,
+			"center_y": 839.0,
+			"id": 93,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Padang",
+			"neighbors": [
+				92,
+				94,
+				119,
+				123
+			],
+			"supply_limit": 17,
+			"terrain": "mountains"
+		},
+		{
+			"adjacent_sea_zones": [
+				118,
+				119,
+				123
+			],
+			"base_manpower": 3,
+			"base_tax": 4,
+			"center_x": 771.0,
+			"center_y": 891.0,
+			"id": 94,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Palembang",
+			"neighbors": [
+				65,
+				88,
+				93,
+				118,
+				119,
+				123
+			],
+			"supply_limit": 20,
+			"terrain": "marsh"
+		},
+		{
+			"adjacent_sea_zones": [
+				112,
+				115,
+				116
+			],
+			"base_manpower": 2,
+			"base_tax": 3,
+			"center_x": 1067.0,
+			"center_y": 783.0,
+			"id": 95,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Brunei",
+			"neighbors": [
+				87,
+				96,
+				98,
+				112,
+				115,
+				116
+			],
+			"supply_limit": 19,
+			"terrain": "forest"
+		},
+		{
+			"adjacent_sea_zones": [
+				112,
+				118
+			],
+			"base_manpower": 2,
+			"base_tax": 3,
+			"center_x": 993.0,
+			"center_y": 819.0,
+			"id": 96,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Kuching",
+			"neighbors": [
+				95,
+				97,
+				98,
+				112,
+				118
+			],
+			"supply_limit": 19,
+			"terrain": "forest"
+		},
+		{
+			"adjacent_sea_zones": [
+				118
+			],
+			"base_manpower": 2,
+			"base_tax": 3,
+			"center_x": 949.0,
+			"center_y": 863.0,
+			"id": 97,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Pontianak",
+			"neighbors": [
+				88,
+				96,
+				98,
+				118
+			],
+			"supply_limit": 19,
+			"terrain": "marsh"
+		},
+		{
+			"adjacent_sea_zones": [
+				116,
+				118
+			],
+			"base_manpower": 2,
+			"base_tax": 3,
+			"center_x": 1039.0,
+			"center_y": 863.0,
+			"id": 98,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Banjarmasin",
+			"neighbors": [
+				95,
+				96,
+				97,
+				116,
+				118
+			],
+			"supply_limit": 19,
+			"terrain": "marsh"
+		},
+		{
+			"adjacent_sea_zones": [
+				116,
+				117,
+				124
+			],
+			"base_manpower": 3,
+			"base_tax": 4,
+			"center_x": 1171.0,
+			"center_y": 873.0,
+			"id": 99,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Makassar",
+			"neighbors": [
+				89,
+				100,
+				116,
+				117,
+				124
+			],
+			"supply_limit": 20,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [
+				110,
+				116,
+				117,
+				124
+			],
+			"base_manpower": 2,
+			"base_tax": 3,
+			"center_x": 1661.0,
+			"center_y": 943.0,
+			"id": 100,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Manado",
+			"neighbors": [
+				86,
+				99,
+				110,
+				116,
+				117,
+				124
+			],
+			"supply_limit": 17,
+			"terrain": "mountains"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 1831.0,
+			"center_y": 119.0,
+			"id": 101,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Sea of Okhotsk",
+			"neighbors": [
+				10,
+				51,
+				102,
+				110
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 1559.0,
+			"center_y": 97.0,
+			"id": 102,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Northern Sea of Japan",
+			"neighbors": [
+				1,
+				4,
+				5,
+				9,
+				10,
+				46,
+				47,
+				52,
+				101,
+				103,
+				104,
+				110
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 1457.0,
+			"center_y": 125.0,
+			"id": 103,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Southern Sea of Japan",
+			"neighbors": [
+				2,
+				3,
+				6,
+				9,
+				41,
+				44,
+				46,
+				102,
+				104
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 1577.0,
+			"center_y": 257.0,
+			"id": 104,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Korea Strait",
+			"neighbors": [
+				2,
+				3,
+				4,
+				6,
+				7,
+				8,
+				39,
+				41,
+				42,
+				43,
+				44,
+				102,
+				103,
+				106,
+				107,
+				110
+			],
+			"supply_limit": 0,
+			"terrain": "strait"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 1161.0,
+			"center_y": 137.0,
+			"id": 105,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Bohai Sea",
+			"neighbors": [
+				12,
+				13,
+				15,
+				106
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 1249.0,
+			"center_y": 209.0,
+			"id": 106,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Yellow Sea",
+			"neighbors": [
+				13,
+				15,
+				29,
+				30,
+				31,
+				32,
+				33,
+				39,
+				40,
+				43,
+				45,
+				104,
+				105,
+				107
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 1309.0,
+			"center_y": 315.0,
+			"id": 107,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "East China Sea",
+			"neighbors": [
+				8,
+				25,
+				33,
+				43,
+				104,
+				106,
+				108,
+				109,
+				110
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 1135.0,
+			"center_y": 439.0,
+			"id": 108,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Taiwan Strait",
+			"neighbors": [
+				23,
+				24,
+				25,
+				31,
+				33,
+				81,
+				82,
+				107,
+				109,
+				111,
+				115
+			],
+			"supply_limit": 0,
+			"terrain": "strait"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 1467.0,
+			"center_y": 539.0,
+			"id": 109,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Philippine Sea",
+			"neighbors": [
+				86,
+				107,
+				108,
+				110,
+				111,
+				115,
+				116
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 1849.0,
+			"center_y": 389.0,
+			"id": 110,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Western Pacific",
+			"neighbors": [
+				1,
+				86,
+				100,
+				101,
+				102,
+				104,
+				107,
+				109,
+				116,
+				117
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 1063.0,
+			"center_y": 531.0,
+			"id": 111,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "South China Sea North",
+			"neighbors": [
+				23,
+				82,
+				108,
+				109,
+				112,
+				113,
+				115
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 965.0,
+			"center_y": 681.0,
+			"id": 112,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "South China Sea South",
+			"neighbors": [
+				77,
+				78,
+				95,
+				96,
+				111,
+				113,
+				114,
+				115,
+				118,
+				119
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 863.0,
+			"center_y": 491.0,
+			"id": 113,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Gulf of Tonkin",
+			"neighbors": [
+				23,
+				38,
+				74,
+				75,
+				76,
+				78,
+				79,
+				111,
+				112
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 739.0,
+			"center_y": 671.0,
+			"id": 114,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Gulf of Thailand",
+			"neighbors": [
+				64,
+				65,
+				66,
+				69,
+				70,
+				73,
+				80,
+				112,
+				119
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 1189.0,
+			"center_y": 677.0,
+			"id": 115,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Sulu Sea",
+			"neighbors": [
+				81,
+				82,
+				83,
+				84,
+				85,
+				86,
+				87,
+				95,
+				108,
+				109,
+				111,
+				112,
+				116
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 1245.0,
+			"center_y": 763.0,
+			"id": 116,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Celebes Sea",
+			"neighbors": [
+				86,
+				87,
+				95,
+				98,
+				99,
+				100,
+				109,
+				110,
+				115,
+				117,
+				118,
+				124
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 1709.0,
+			"center_y": 847.0,
+			"id": 117,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Banda Sea",
+			"neighbors": [
+				99,
+				100,
+				110,
+				116,
+				118,
+				124
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 911.0,
+			"center_y": 917.0,
+			"id": 118,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Java Sea",
+			"neighbors": [
+				88,
+				89,
+				90,
+				94,
+				96,
+				97,
+				98,
+				112,
+				116,
+				117,
+				119,
+				123,
+				124
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 833.0,
+			"center_y": 827.0,
+			"id": 119,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Strait of Malacca",
+			"neighbors": [
+				64,
+				65,
+				70,
+				91,
+				92,
+				93,
+				94,
+				112,
+				114,
+				118,
+				120
+			],
+			"supply_limit": 0,
+			"terrain": "strait"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 579.0,
+			"center_y": 651.0,
+			"id": 120,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Andaman Sea",
+			"neighbors": [
+				61,
+				66,
+				68,
+				70,
+				91,
+				92,
+				119,
+				121,
+				123
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 449.0,
+			"center_y": 561.0,
+			"id": 121,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Bay of Bengal East",
+			"neighbors": [
+				54,
+				58,
+				60,
+				61,
+				120,
+				122,
+				123
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 297.0,
+			"center_y": 647.0,
+			"id": 122,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Bay of Bengal West",
+			"neighbors": [
+				54,
+				56,
+				57,
+				63,
+				121,
+				123
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 485.0,
+			"center_y": 865.0,
+			"id": 123,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Eastern Indian Ocean",
+			"neighbors": [
+				63,
+				92,
+				93,
+				94,
+				118,
+				120,
+				121,
+				122
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 1133.0,
+			"center_y": 955.0,
+			"id": 124,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Timor Sea",
+			"neighbors": [
+				89,
+				99,
+				100,
+				116,
+				117,
+				118
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		}
+	],
+	"schema_version": "1.0.0",
+	"sea_count": 24
+}

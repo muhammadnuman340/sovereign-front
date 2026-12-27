@@ -1,0 +1,385 @@
+{
+	"active_occupations": [],
+	"name": "Storm Over Europe: 1936",
+	"nations": [
+		{
+			"adjective": "British",
+			"capital_id": 1,
+			"color_hex": "#C44545",
+			"flag_colors": [
+				"#1E3F66",
+				"#C44545",
+				"#F2EAD3"
+			],
+			"flag_pattern": "canton",
+			"id": "britain",
+			"ideology": "republic",
+			"manpower": 64000,
+			"name": "United Kingdom",
+			"starting_provinces": [
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				7,
+				8,
+				9
+			],
+			"treasury": 560
+		},
+		{
+			"adjective": "French",
+			"capital_id": 10,
+			"color_hex": "#3569B0",
+			"flag_colors": [
+				"#234A82",
+				"#EDE6D6",
+				"#B33636"
+			],
+			"flag_pattern": "tricolor_v",
+			"id": "france",
+			"ideology": "republic",
+			"manpower": 68000,
+			"name": "French Republic",
+			"starting_provinces": [
+				10,
+				11,
+				12,
+				13,
+				14,
+				15,
+				16,
+				17,
+				18,
+				19,
+				20,
+				21
+			],
+			"treasury": 540
+		},
+		{
+			"adjective": "German",
+			"capital_id": 22,
+			"color_hex": "#4E5863",
+			"flag_colors": [
+				"#1E2228",
+				"#EDE6D6",
+				"#A62E2E"
+			],
+			"flag_pattern": "tricolor_h",
+			"id": "germany",
+			"ideology": "autocracy",
+			"manpower": 78000,
+			"name": "German Reich",
+			"starting_provinces": [
+				22,
+				23,
+				24,
+				25,
+				26,
+				27,
+				28,
+				29,
+				30,
+				31,
+				32
+			],
+			"treasury": 580
+		},
+		{
+			"adjective": "Italian",
+			"capital_id": 33,
+			"color_hex": "#3F8C54",
+			"flag_colors": [
+				"#2E7A45",
+				"#EDE6D6",
+				"#B33636"
+			],
+			"flag_pattern": "tricolor_v",
+			"id": "italy",
+			"ideology": "autocracy",
+			"manpower": 58000,
+			"name": "Kingdom of Italy",
+			"starting_provinces": [
+				33,
+				34,
+				35,
+				36,
+				37,
+				38,
+				39,
+				40,
+				41
+			],
+			"treasury": 470
+		},
+		{
+			"adjective": "Soviet",
+			"capital_id": 42,
+			"color_hex": "#A32626",
+			"flag_colors": [
+				"#A32626",
+				"#7D1B1B",
+				"#E8C547"
+			],
+			"flag_pattern": "bicolor_star",
+			"id": "soviet",
+			"ideology": "empire",
+			"manpower": 92000,
+			"name": "Soviet Union",
+			"starting_provinces": [
+				42,
+				43,
+				44,
+				45,
+				46,
+				47,
+				48,
+				49,
+				50,
+				51,
+				52,
+				53,
+				54,
+				55,
+				56,
+				57
+			],
+			"treasury": 550
+		},
+		{
+			"adjective": "Polish",
+			"capital_id": 58,
+			"color_hex": "#D46A7E",
+			"flag_colors": [
+				"#F2EDE4",
+				"#C93B4B",
+				"#F2EDE4"
+			],
+			"flag_pattern": "tricolor_h",
+			"id": "poland",
+			"ideology": "republic",
+			"manpower": 54000,
+			"name": "Polish Republic",
+			"starting_provinces": [
+				58,
+				59,
+				60,
+				61,
+				62,
+				63,
+				64,
+				65
+			],
+			"treasury": 420
+		},
+		{
+			"adjective": "Iberian",
+			"capital_id": 66,
+			"color_hex": "#D9A436",
+			"flag_colors": [
+				"#B83333",
+				"#D9A436",
+				"#5E3A73"
+			],
+			"flag_pattern": "tricolor_h",
+			"id": "spain",
+			"ideology": "republic",
+			"manpower": 52000,
+			"name": "Iberian Republic",
+			"starting_provinces": [
+				66,
+				67,
+				68,
+				69,
+				70,
+				71,
+				72,
+				73
+			],
+			"treasury": 440
+		},
+		{
+			"adjective": "Turkish",
+			"capital_id": 74,
+			"color_hex": "#C86438",
+			"flag_colors": [
+				"#C86438",
+				"#912922",
+				"#F2EAD3"
+			],
+			"flag_pattern": "bicolor_star",
+			"id": "turkey",
+			"ideology": "republic",
+			"manpower": 56000,
+			"name": "Republic of Turkey",
+			"starting_provinces": [
+				74,
+				75,
+				76,
+				77,
+				78,
+				79,
+				80,
+				81,
+				82
+			],
+			"treasury": 430
+		},
+		{
+			"adjective": "Danubian",
+			"capital_id": 83,
+			"color_hex": "#6F5499",
+			"flag_colors": [
+				"#2D588A",
+				"#EDE6D6",
+				"#6F5499"
+			],
+			"flag_pattern": "tricolor_h",
+			"id": "balkans",
+			"ideology": "coalition",
+			"manpower": 55000,
+			"name": "Danubian Entente",
+			"starting_provinces": [
+				83,
+				84,
+				85,
+				86,
+				87,
+				88,
+				89,
+				90,
+				91,
+				92
+			],
+			"treasury": 410
+		},
+		{
+			"adjective": "Nordic",
+			"capital_id": 93,
+			"color_hex": "#2F7D9A",
+			"flag_colors": [
+				"#265F80",
+				"#E8C547",
+				"#EDE6D6"
+			],
+			"flag_pattern": "nordic_cross",
+			"id": "nordics",
+			"ideology": "coalition",
+			"manpower": 48000,
+			"name": "Nordic Union",
+			"starting_provinces": [
+				93,
+				94,
+				95,
+				96,
+				97,
+				98,
+				99,
+				100
+			],
+			"treasury": 460
+		}
+	],
+	"player_nation_id": "britain",
+	"scenario_id": "europe_1936",
+	"schema_version": "1.0.0",
+	"start_month": 1,
+	"start_turn": 1,
+	"start_year": 1936,
+	"starting_armies": {
+		"balkans": {
+			"border_regiments": 2,
+			"capital_regiments": 2
+		},
+		"britain": {
+			"border_regiments": 2,
+			"capital_regiments": 3
+		},
+		"france": {
+			"border_regiments": 2,
+			"capital_regiments": 3
+		},
+		"germany": {
+			"border_regiments": 2,
+			"capital_regiments": 3
+		},
+		"italy": {
+			"border_regiments": 2,
+			"capital_regiments": 2
+		},
+		"nordics": {
+			"border_regiments": 2,
+			"capital_regiments": 2
+		},
+		"poland": {
+			"border_regiments": 2,
+			"capital_regiments": 2
+		},
+		"soviet": {
+			"border_regiments": 2,
+			"capital_regiments": 3
+		},
+		"spain": {
+			"border_regiments": 2,
+			"capital_regiments": 2
+		},
+		"turkey": {
+			"border_regiments": 2,
+			"capital_regiments": 2
+		}
+	},
+	"starting_diplomacy": [
+		{
+			"a": "italy",
+			"b": "balkans",
+			"relations": -80,
+			"status": "AT_WAR"
+		},
+		{
+			"a": "germany",
+			"b": "poland",
+			"relations": -75,
+			"status": "TRUCE",
+			"truce_until_turn": 3
+		},
+		{
+			"a": "britain",
+			"b": "france",
+			"relations": 75,
+			"status": "ALLIED"
+		},
+		{
+			"a": "france",
+			"b": "poland",
+			"relations": 55,
+			"status": "ALLIED"
+		},
+		{
+			"a": "germany",
+			"b": "italy",
+			"relations": 60,
+			"status": "ALLIED"
+		},
+		{
+			"a": "germany",
+			"b": "france",
+			"relations": -70,
+			"status": "NEUTRAL"
+		},
+		{
+			"a": "germany",
+			"b": "soviet",
+			"relations": -25,
+			"status": "NON_AGGRESSION"
+		},
+		{
+			"a": "soviet",
+			"b": "poland",
+			"relations": -60,
+			"status": "NEUTRAL"
+		}
+	]
+}

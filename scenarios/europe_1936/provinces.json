@@ -1,0 +1,2900 @@
+{
+	"land_count": 100,
+	"map_height": 1024,
+	"map_width": 2048,
+	"provinces": [
+		{
+			"adjacent_sea_zones": [
+				105,
+				106
+			],
+			"base_manpower": 6,
+			"base_tax": 7,
+			"center_x": 385.0,
+			"center_y": 303.0,
+			"id": 1,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "London",
+			"neighbors": [
+				2,
+				3,
+				14,
+				105,
+				106
+			],
+			"supply_limit": 27,
+			"terrain": "urban"
+		},
+		{
+			"adjacent_sea_zones": [
+				102,
+				103,
+				105
+			],
+			"base_manpower": 4,
+			"base_tax": 5,
+			"center_x": 325.0,
+			"center_y": 297.0,
+			"id": 2,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Birmingham",
+			"neighbors": [
+				1,
+				3,
+				102,
+				103,
+				105
+			],
+			"supply_limit": 25,
+			"terrain": "urban"
+		},
+		{
+			"adjacent_sea_zones": [
+				102,
+				106
+			],
+			"base_manpower": 4,
+			"base_tax": 5,
+			"center_x": 323.0,
+			"center_y": 233.0,
+			"id": 3,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Manchester",
+			"neighbors": [
+				1,
+				2,
+				4,
+				102,
+				106
+			],
+			"supply_limit": 21,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [
+				102,
+				106,
+				107
+			],
+			"base_manpower": 3,
+			"base_tax": 4,
+			"center_x": 289.0,
+			"center_y": 199.0,
+			"id": 4,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Edinburgh",
+			"neighbors": [
+				3,
+				5,
+				102,
+				106,
+				107
+			],
+			"supply_limit": 20,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [
+				101,
+				102,
+				107
+			],
+			"base_manpower": 3,
+			"base_tax": 4,
+			"center_x": 225.0,
+			"center_y": 131.0,
+			"id": 5,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Glasgow",
+			"neighbors": [
+				4,
+				6,
+				101,
+				102,
+				107
+			],
+			"supply_limit": 20,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [
+				101,
+				102
+			],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 179.0,
+			"center_y": 219.0,
+			"id": 6,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Belfast",
+			"neighbors": [
+				5,
+				7,
+				101,
+				102
+			],
+			"supply_limit": 19,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [
+				101,
+				102,
+				103
+			],
+			"base_manpower": 3,
+			"base_tax": 4,
+			"center_x": 115.0,
+			"center_y": 269.0,
+			"id": 7,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Dublin",
+			"neighbors": [
+				6,
+				101,
+				102,
+				103
+			],
+			"supply_limit": 20,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [
+				112,
+				113
+			],
+			"base_manpower": 2,
+			"base_tax": 3,
+			"center_x": 209.0,
+			"center_y": 781.0,
+			"id": 8,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Gibraltar",
+			"neighbors": [
+				68,
+				69,
+				73,
+				112,
+				113
+			],
+			"supply_limit": 19,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [
+				116,
+				118,
+				121
+			],
+			"base_manpower": 1,
+			"base_tax": 2,
+			"center_x": 871.0,
+			"center_y": 805.0,
+			"id": 9,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Malta",
+			"neighbors": [
+				116,
+				118,
+				121
+			],
+			"supply_limit": 18,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [
+				105
+			],
+			"base_manpower": 6,
+			"base_tax": 7,
+			"center_x": 465.0,
+			"center_y": 429.0,
+			"id": 10,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Paris",
+			"neighbors": [
+				11,
+				13,
+				14,
+				16,
+				17,
+				18,
+				105
+			],
+			"supply_limit": 27,
+			"terrain": "urban"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 4,
+			"base_tax": 4,
+			"center_x": 547.0,
+			"center_y": 477.0,
+			"id": 11,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Lyon",
+			"neighbors": [
+				10,
+				12,
+				15,
+				17,
+				18,
+				32,
+				36
+			],
+			"supply_limit": 18,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [
+				115
+			],
+			"base_manpower": 4,
+			"base_tax": 5,
+			"center_x": 577.0,
+			"center_y": 551.0,
+			"id": 12,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Marseille",
+			"neighbors": [
+				11,
+				17,
+				36,
+				115
+			],
+			"supply_limit": 21,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [
+				104
+			],
+			"base_manpower": 3,
+			"base_tax": 4,
+			"center_x": 369.0,
+			"center_y": 457.0,
+			"id": 13,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Bordeaux",
+			"neighbors": [
+				10,
+				16,
+				17,
+				69,
+				70,
+				104
+			],
+			"supply_limit": 20,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [
+				105,
+				106
+			],
+			"base_manpower": 4,
+			"base_tax": 4,
+			"center_x": 489.0,
+			"center_y": 351.0,
+			"id": 14,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Lille",
+			"neighbors": [
+				1,
+				10,
+				18,
+				105,
+				106
+			],
+			"supply_limit": 20,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 4,
+			"base_tax": 4,
+			"center_x": 639.0,
+			"center_y": 405.0,
+			"id": 15,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Strasbourg",
+			"neighbors": [
+				11,
+				18,
+				23,
+				25,
+				26,
+				32
+			],
+			"supply_limit": 18,
+			"terrain": "forest"
+		},
+		{
+			"adjacent_sea_zones": [
+				103,
+				104,
+				105
+			],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 319.0,
+			"center_y": 427.0,
+			"id": 16,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Brest",
+			"neighbors": [
+				10,
+				13,
+				103,
+				104,
+				105
+			],
+			"supply_limit": 19,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [
+				115
+			],
+			"base_manpower": 3,
+			"base_tax": 4,
+			"center_x": 455.0,
+			"center_y": 543.0,
+			"id": 17,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Toulouse",
+			"neighbors": [
+				10,
+				11,
+				12,
+				13,
+				67,
+				69,
+				115
+			],
+			"supply_limit": 20,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [
+				106
+			],
+			"base_manpower": 4,
+			"base_tax": 5,
+			"center_x": 547.0,
+			"center_y": 349.0,
+			"id": 18,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Brussels",
+			"neighbors": [
+				10,
+				11,
+				14,
+				15,
+				19,
+				26,
+				106
+			],
+			"supply_limit": 25,
+			"terrain": "urban"
+		},
+		{
+			"adjacent_sea_zones": [
+				106
+			],
+			"base_manpower": 3,
+			"base_tax": 5,
+			"center_x": 579.0,
+			"center_y": 291.0,
+			"id": 19,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Amsterdam",
+			"neighbors": [
+				18,
+				26,
+				106
+			],
+			"supply_limit": 21,
+			"terrain": "marsh"
+		},
+		{
+			"adjacent_sea_zones": [
+				113,
+				114,
+				115
+			],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 491.0,
+			"center_y": 889.0,
+			"id": 20,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Algiers",
+			"neighbors": [
+				21,
+				41,
+				73,
+				113,
+				114,
+				115
+			],
+			"supply_limit": 16,
+			"terrain": "desert"
+		},
+		{
+			"adjacent_sea_zones": [
+				115,
+				116
+			],
+			"base_manpower": 2,
+			"base_tax": 3,
+			"center_x": 695.0,
+			"center_y": 825.0,
+			"id": 21,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Tunis",
+			"neighbors": [
+				20,
+				41,
+				115,
+				116
+			],
+			"supply_limit": 16,
+			"terrain": "desert"
+		},
+		{
+			"adjacent_sea_zones": [
+				109
+			],
+			"base_manpower": 6,
+			"base_tax": 7,
+			"center_x": 829.0,
+			"center_y": 269.0,
+			"id": 22,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Berlin",
+			"neighbors": [
+				24,
+				27,
+				31,
+				61,
+				109
+			],
+			"supply_limit": 27,
+			"terrain": "urban"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 4,
+			"base_tax": 5,
+			"center_x": 773.0,
+			"center_y": 417.0,
+			"id": 23,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Munich",
+			"neighbors": [
+				15,
+				25,
+				27,
+				31,
+				32,
+				34,
+				35
+			],
+			"supply_limit": 19,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [
+				106,
+				108,
+				109
+			],
+			"base_manpower": 4,
+			"base_tax": 5,
+			"center_x": 717.0,
+			"center_y": 269.0,
+			"id": 24,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Hamburg",
+			"neighbors": [
+				22,
+				25,
+				26,
+				27,
+				95,
+				106,
+				108,
+				109
+			],
+			"supply_limit": 21,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 4,
+			"base_tax": 5,
+			"center_x": 695.0,
+			"center_y": 353.0,
+			"id": 25,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Frankfurt",
+			"neighbors": [
+				15,
+				23,
+				24,
+				26,
+				27
+			],
+			"supply_limit": 19,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [
+				106
+			],
+			"base_manpower": 4,
+			"base_tax": 5,
+			"center_x": 621.0,
+			"center_y": 323.0,
+			"id": 26,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Cologne",
+			"neighbors": [
+				15,
+				18,
+				19,
+				24,
+				25,
+				106
+			],
+			"supply_limit": 25,
+			"terrain": "urban"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 4,
+			"base_tax": 4,
+			"center_x": 797.0,
+			"center_y": 333.0,
+			"id": 27,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Leipzig",
+			"neighbors": [
+				22,
+				23,
+				24,
+				25,
+				31
+			],
+			"supply_limit": 18,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 4,
+			"base_tax": 4,
+			"center_x": 973.0,
+			"center_y": 345.0,
+			"id": 28,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Breslau",
+			"neighbors": [
+				30,
+				31,
+				59,
+				61,
+				62
+			],
+			"supply_limit": 18,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [
+				110
+			],
+			"base_manpower": 3,
+			"base_tax": 4,
+			"center_x": 1077.0,
+			"center_y": 233.0,
+			"id": 29,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Konigsberg",
+			"neighbors": [
+				55,
+				58,
+				60,
+				62,
+				65,
+				110
+			],
+			"supply_limit": 20,
+			"terrain": "forest"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 4,
+			"base_tax": 5,
+			"center_x": 937.0,
+			"center_y": 415.0,
+			"id": 30,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Vienna",
+			"neighbors": [
+				28,
+				31,
+				85,
+				88
+			],
+			"supply_limit": 23,
+			"terrain": "urban"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 4,
+			"base_tax": 5,
+			"center_x": 873.0,
+			"center_y": 363.0,
+			"id": 31,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Prague",
+			"neighbors": [
+				22,
+				23,
+				27,
+				28,
+				30,
+				35,
+				61,
+				88
+			],
+			"supply_limit": 19,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 3,
+			"base_tax": 4,
+			"center_x": 677.0,
+			"center_y": 449.0,
+			"id": 32,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Zurich",
+			"neighbors": [
+				11,
+				15,
+				23,
+				34,
+				36
+			],
+			"supply_limit": 16,
+			"terrain": "mountains"
+		},
+		{
+			"adjacent_sea_zones": [
+				116,
+				117
+			],
+			"base_manpower": 5,
+			"base_tax": 6,
+			"center_x": 809.0,
+			"center_y": 599.0,
+			"id": 33,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Rome",
+			"neighbors": [
+				37,
+				38,
+				116,
+				117
+			],
+			"supply_limit": 26,
+			"terrain": "urban"
+		},
+		{
+			"adjacent_sea_zones": [
+				115
+			],
+			"base_manpower": 4,
+			"base_tax": 5,
+			"center_x": 709.0,
+			"center_y": 505.0,
+			"id": 34,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Milan",
+			"neighbors": [
+				23,
+				32,
+				35,
+				36,
+				37,
+				115
+			],
+			"supply_limit": 25,
+			"terrain": "urban"
+		},
+		{
+			"adjacent_sea_zones": [
+				117
+			],
+			"base_manpower": 3,
+			"base_tax": 4,
+			"center_x": 793.0,
+			"center_y": 487.0,
+			"id": 35,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Venice",
+			"neighbors": [
+				23,
+				31,
+				34,
+				37,
+				88,
+				117
+			],
+			"supply_limit": 20,
+			"terrain": "marsh"
+		},
+		{
+			"adjacent_sea_zones": [
+				115
+			],
+			"base_manpower": 3,
+			"base_tax": 4,
+			"center_x": 631.0,
+			"center_y": 517.0,
+			"id": 36,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Turin",
+			"neighbors": [
+				11,
+				12,
+				32,
+				34,
+				115
+			],
+			"supply_limit": 18,
+			"terrain": "mountains"
+		},
+		{
+			"adjacent_sea_zones": [
+				115,
+				116,
+				117
+			],
+			"base_manpower": 3,
+			"base_tax": 4,
+			"center_x": 769.0,
+			"center_y": 559.0,
+			"id": 37,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Florence",
+			"neighbors": [
+				33,
+				34,
+				35,
+				40,
+				115,
+				116,
+				117
+			],
+			"supply_limit": 20,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [
+				116,
+				117,
+				118
+			],
+			"base_manpower": 4,
+			"base_tax": 4,
+			"center_x": 901.0,
+			"center_y": 645.0,
+			"id": 38,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Naples",
+			"neighbors": [
+				33,
+				39,
+				116,
+				117,
+				118
+			],
+			"supply_limit": 20,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [
+				116,
+				118
+			],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 877.0,
+			"center_y": 753.0,
+			"id": 39,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Sicily",
+			"neighbors": [
+				38,
+				116,
+				118
+			],
+			"supply_limit": 19,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [
+				115,
+				116
+			],
+			"base_manpower": 2,
+			"base_tax": 2,
+			"center_x": 695.0,
+			"center_y": 661.0,
+			"id": 40,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Sardinia",
+			"neighbors": [
+				37,
+				115,
+				116
+			],
+			"supply_limit": 18,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [
+				116,
+				121
+			],
+			"base_manpower": 2,
+			"base_tax": 3,
+			"center_x": 743.0,
+			"center_y": 937.0,
+			"id": 41,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Tripoli",
+			"neighbors": [
+				20,
+				21,
+				82,
+				116,
+				121
+			],
+			"supply_limit": 16,
+			"terrain": "desert"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 7,
+			"base_tax": 7,
+			"center_x": 1643.0,
+			"center_y": 135.0,
+			"id": 42,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Moscow",
+			"neighbors": [
+				43,
+				46,
+				52,
+				53,
+				54
+			],
+			"supply_limit": 25,
+			"terrain": "urban"
+		},
+		{
+			"adjacent_sea_zones": [
+				111
+			],
+			"base_manpower": 5,
+			"base_tax": 6,
+			"center_x": 1429.0,
+			"center_y": 81.0,
+			"id": 43,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Leningrad",
+			"neighbors": [
+				42,
+				45,
+				46,
+				56,
+				96,
+				111
+			],
+			"supply_limit": 22,
+			"terrain": "marsh"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 5,
+			"base_tax": 5,
+			"center_x": 1401.0,
+			"center_y": 335.0,
+			"id": 44,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Kiev",
+			"neighbors": [
+				45,
+				46,
+				47,
+				48,
+				53,
+				63
+			],
+			"supply_limit": 19,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 4,
+			"base_tax": 4,
+			"center_x": 1329.0,
+			"center_y": 243.0,
+			"id": 45,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Minsk",
+			"neighbors": [
+				43,
+				44,
+				46,
+				55,
+				56,
+				63,
+				64
+			],
+			"supply_limit": 18,
+			"terrain": "forest"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 4,
+			"base_tax": 3,
+			"center_x": 1467.0,
+			"center_y": 211.0,
+			"id": 46,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Smolensk",
+			"neighbors": [
+				42,
+				43,
+				44,
+				45,
+				53
+			],
+			"supply_limit": 17,
+			"terrain": "forest"
+		},
+		{
+			"adjacent_sea_zones": [
+				124
+			],
+			"base_manpower": 4,
+			"base_tax": 4,
+			"center_x": 1581.0,
+			"center_y": 405.0,
+			"id": 47,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Kharkov",
+			"neighbors": [
+				44,
+				48,
+				49,
+				50,
+				52,
+				53,
+				124
+			],
+			"supply_limit": 20,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [
+				122
+			],
+			"base_manpower": 4,
+			"base_tax": 4,
+			"center_x": 1361.0,
+			"center_y": 467.0,
+			"id": 48,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Odessa",
+			"neighbors": [
+				44,
+				47,
+				49,
+				63,
+				84,
+				122
+			],
+			"supply_limit": 20,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [
+				122,
+				124
+			],
+			"base_manpower": 3,
+			"base_tax": 4,
+			"center_x": 1537.0,
+			"center_y": 465.0,
+			"id": 49,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Sevastopol",
+			"neighbors": [
+				47,
+				48,
+				122,
+				124
+			],
+			"supply_limit": 20,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [
+				123,
+				124
+			],
+			"base_manpower": 4,
+			"base_tax": 4,
+			"center_x": 1741.0,
+			"center_y": 497.0,
+			"id": 50,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Rostov",
+			"neighbors": [
+				47,
+				51,
+				52,
+				57,
+				79,
+				123,
+				124
+			],
+			"supply_limit": 20,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 5,
+			"base_tax": 5,
+			"center_x": 1909.0,
+			"center_y": 395.0,
+			"id": 51,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Stalingrad",
+			"neighbors": [
+				50,
+				52,
+				54,
+				57
+			],
+			"supply_limit": 19,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 4,
+			"base_tax": 3,
+			"center_x": 1747.0,
+			"center_y": 297.0,
+			"id": 52,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Voronezh",
+			"neighbors": [
+				42,
+				47,
+				50,
+				51,
+				53,
+				54
+			],
+			"supply_limit": 17,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 4,
+			"base_tax": 3,
+			"center_x": 1567.0,
+			"center_y": 281.0,
+			"id": 53,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Kursk",
+			"neighbors": [
+				42,
+				44,
+				46,
+				47,
+				52
+			],
+			"supply_limit": 17,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 4,
+			"base_tax": 4,
+			"center_x": 1875.0,
+			"center_y": 149.0,
+			"id": 54,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Gorky",
+			"neighbors": [
+				42,
+				51,
+				52
+			],
+			"supply_limit": 18,
+			"terrain": "forest"
+		},
+		{
+			"adjacent_sea_zones": [
+				110,
+				111
+			],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 1223.0,
+			"center_y": 147.0,
+			"id": 55,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Riga",
+			"neighbors": [
+				29,
+				45,
+				56,
+				64,
+				65,
+				100,
+				110,
+				111
+			],
+			"supply_limit": 19,
+			"terrain": "forest"
+		},
+		{
+			"adjacent_sea_zones": [
+				111
+			],
+			"base_manpower": 2,
+			"base_tax": 3,
+			"center_x": 1245.0,
+			"center_y": 89.0,
+			"id": 56,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Tallinn",
+			"neighbors": [
+				43,
+				45,
+				55,
+				100,
+				111
+			],
+			"supply_limit": 19,
+			"terrain": "forest"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 1923.0,
+			"center_y": 635.0,
+			"id": 57,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Tbilisi",
+			"neighbors": [
+				50,
+				51,
+				79,
+				80
+			],
+			"supply_limit": 15,
+			"terrain": "mountains"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 5,
+			"base_tax": 5,
+			"center_x": 1113.0,
+			"center_y": 297.0,
+			"id": 58,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Warsaw",
+			"neighbors": [
+				29,
+				59,
+				62,
+				63,
+				65
+			],
+			"supply_limit": 23,
+			"terrain": "urban"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 4,
+			"base_tax": 4,
+			"center_x": 1057.0,
+			"center_y": 371.0,
+			"id": 59,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Krakow",
+			"neighbors": [
+				28,
+				58,
+				62,
+				63,
+				85,
+				92
+			],
+			"supply_limit": 18,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [
+				109,
+				110
+			],
+			"base_manpower": 3,
+			"base_tax": 4,
+			"center_x": 999.0,
+			"center_y": 243.0,
+			"id": 60,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Danzig",
+			"neighbors": [
+				29,
+				61,
+				62,
+				93,
+				109,
+				110
+			],
+			"supply_limit": 20,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [
+				109
+			],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 941.0,
+			"center_y": 271.0,
+			"id": 61,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Poznan",
+			"neighbors": [
+				22,
+				28,
+				31,
+				60,
+				62,
+				109
+			],
+			"supply_limit": 19,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 4,
+			"base_tax": 3,
+			"center_x": 1029.0,
+			"center_y": 305.0,
+			"id": 62,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Lodz",
+			"neighbors": [
+				28,
+				29,
+				58,
+				59,
+				60,
+				61
+			],
+			"supply_limit": 17,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 1207.0,
+			"center_y": 357.0,
+			"id": 63,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Lwow",
+			"neighbors": [
+				44,
+				45,
+				48,
+				58,
+				59,
+				64,
+				65,
+				84,
+				92
+			],
+			"supply_limit": 17,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 1247.0,
+			"center_y": 217.0,
+			"id": 64,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Wilno",
+			"neighbors": [
+				45,
+				55,
+				63,
+				65
+			],
+			"supply_limit": 17,
+			"terrain": "forest"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 2,
+			"base_tax": 2,
+			"center_x": 1173.0,
+			"center_y": 215.0,
+			"id": 65,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Kaunas",
+			"neighbors": [
+				29,
+				55,
+				58,
+				63,
+				64
+			],
+			"supply_limit": 16,
+			"terrain": "forest"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 5,
+			"base_tax": 5,
+			"center_x": 255.0,
+			"center_y": 673.0,
+			"id": 66,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Madrid",
+			"neighbors": [
+				68,
+				69,
+				70,
+				72
+			],
+			"supply_limit": 23,
+			"terrain": "urban"
+		},
+		{
+			"adjacent_sea_zones": [
+				114,
+				115
+			],
+			"base_manpower": 4,
+			"base_tax": 5,
+			"center_x": 461.0,
+			"center_y": 611.0,
+			"id": 67,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Barcelona",
+			"neighbors": [
+				17,
+				69,
+				114,
+				115
+			],
+			"supply_limit": 21,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [
+				112
+			],
+			"base_manpower": 3,
+			"base_tax": 4,
+			"center_x": 193.0,
+			"center_y": 731.0,
+			"id": 68,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Seville",
+			"neighbors": [
+				8,
+				66,
+				69,
+				71,
+				72,
+				112
+			],
+			"supply_limit": 20,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [
+				113,
+				114
+			],
+			"base_manpower": 3,
+			"base_tax": 4,
+			"center_x": 343.0,
+			"center_y": 709.0,
+			"id": 69,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Valencia",
+			"neighbors": [
+				8,
+				13,
+				17,
+				66,
+				67,
+				68,
+				70,
+				113,
+				114
+			],
+			"supply_limit": 20,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [
+				104
+			],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 289.0,
+			"center_y": 597.0,
+			"id": 70,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Bilbao",
+			"neighbors": [
+				13,
+				66,
+				69,
+				72,
+				104
+			],
+			"supply_limit": 17,
+			"terrain": "mountains"
+		},
+		{
+			"adjacent_sea_zones": [
+				112
+			],
+			"base_manpower": 3,
+			"base_tax": 4,
+			"center_x": 115.0,
+			"center_y": 719.0,
+			"id": 71,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Lisbon",
+			"neighbors": [
+				68,
+				72,
+				112
+			],
+			"supply_limit": 20,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [
+				104,
+				112
+			],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 147.0,
+			"center_y": 619.0,
+			"id": 72,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Porto",
+			"neighbors": [
+				66,
+				68,
+				70,
+				71,
+				104,
+				112
+			],
+			"supply_limit": 19,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [
+				112,
+				113
+			],
+			"base_manpower": 2,
+			"base_tax": 3,
+			"center_x": 211.0,
+			"center_y": 907.0,
+			"id": 73,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Casablanca",
+			"neighbors": [
+				8,
+				20,
+				112,
+				113
+			],
+			"supply_limit": 16,
+			"terrain": "desert"
+		},
+		{
+			"adjacent_sea_zones": [
+				122,
+				123
+			],
+			"base_manpower": 5,
+			"base_tax": 5,
+			"center_x": 1491.0,
+			"center_y": 691.0,
+			"id": 74,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Ankara",
+			"neighbors": [
+				75,
+				76,
+				77,
+				78,
+				122,
+				123
+			],
+			"supply_limit": 21,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [
+				119,
+				122
+			],
+			"base_manpower": 4,
+			"base_tax": 5,
+			"center_x": 1387.0,
+			"center_y": 667.0,
+			"id": 75,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Istanbul",
+			"neighbors": [
+				74,
+				76,
+				84,
+				90,
+				119,
+				122
+			],
+			"supply_limit": 25,
+			"terrain": "urban"
+		},
+		{
+			"adjacent_sea_zones": [
+				119,
+				120
+			],
+			"base_manpower": 3,
+			"base_tax": 4,
+			"center_x": 1333.0,
+			"center_y": 719.0,
+			"id": 76,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Izmir",
+			"neighbors": [
+				74,
+				75,
+				77,
+				87,
+				90,
+				91,
+				119,
+				120
+			],
+			"supply_limit": 20,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [
+				120
+			],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 1619.0,
+			"center_y": 743.0,
+			"id": 77,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Adana",
+			"neighbors": [
+				74,
+				76,
+				78,
+				80,
+				120
+			],
+			"supply_limit": 19,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [
+				123
+			],
+			"base_manpower": 3,
+			"base_tax": 2,
+			"center_x": 1677.0,
+			"center_y": 695.0,
+			"id": 78,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Trabzon",
+			"neighbors": [
+				74,
+				77,
+				79,
+				80,
+				123
+			],
+			"supply_limit": 16,
+			"terrain": "mountains"
+		},
+		{
+			"adjacent_sea_zones": [
+				123
+			],
+			"base_manpower": 3,
+			"base_tax": 2,
+			"center_x": 1793.0,
+			"center_y": 683.0,
+			"id": 79,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Erzurum",
+			"neighbors": [
+				50,
+				57,
+				78,
+				80,
+				123
+			],
+			"supply_limit": 16,
+			"terrain": "mountains"
+		},
+		{
+			"adjacent_sea_zones": [
+				120
+			],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 1661.0,
+			"center_y": 901.0,
+			"id": 80,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Damascus",
+			"neighbors": [
+				57,
+				77,
+				78,
+				79,
+				81,
+				120
+			],
+			"supply_limit": 16,
+			"terrain": "desert"
+		},
+		{
+			"adjacent_sea_zones": [
+				120
+			],
+			"base_manpower": 4,
+			"base_tax": 5,
+			"center_x": 1441.0,
+			"center_y": 973.0,
+			"id": 81,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Cairo",
+			"neighbors": [
+				80,
+				82,
+				120
+			],
+			"supply_limit": 25,
+			"terrain": "urban"
+		},
+		{
+			"adjacent_sea_zones": [
+				120,
+				121
+			],
+			"base_manpower": 3,
+			"base_tax": 4,
+			"center_x": 1119.0,
+			"center_y": 949.0,
+			"id": 82,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Alexandria",
+			"neighbors": [
+				41,
+				81,
+				120,
+				121
+			],
+			"supply_limit": 20,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 4,
+			"base_tax": 4,
+			"center_x": 1089.0,
+			"center_y": 527.0,
+			"id": 83,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Belgrade",
+			"neighbors": [
+				85,
+				86,
+				89,
+				90,
+				92
+			],
+			"supply_limit": 18,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [
+				122
+			],
+			"base_manpower": 4,
+			"base_tax": 4,
+			"center_x": 1273.0,
+			"center_y": 533.0,
+			"id": 84,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Bucharest",
+			"neighbors": [
+				48,
+				63,
+				75,
+				86,
+				90,
+				92,
+				122
+			],
+			"supply_limit": 20,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 4,
+			"base_tax": 4,
+			"center_x": 1031.0,
+			"center_y": 447.0,
+			"id": 85,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Budapest",
+			"neighbors": [
+				30,
+				59,
+				83,
+				88,
+				89,
+				92
+			],
+			"supply_limit": 18,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 1167.0,
+			"center_y": 575.0,
+			"id": 86,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Sofia",
+			"neighbors": [
+				83,
+				84,
+				90,
+				92
+			],
+			"supply_limit": 15,
+			"terrain": "mountains"
+		},
+		{
+			"adjacent_sea_zones": [
+				118,
+				119
+			],
+			"base_manpower": 3,
+			"base_tax": 4,
+			"center_x": 1133.0,
+			"center_y": 751.0,
+			"id": 87,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Athens",
+			"neighbors": [
+				76,
+				90,
+				91,
+				118,
+				119
+			],
+			"supply_limit": 20,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [
+				117
+			],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 921.0,
+			"center_y": 503.0,
+			"id": 88,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Zagreb",
+			"neighbors": [
+				30,
+				31,
+				35,
+				85,
+				89,
+				117
+			],
+			"supply_limit": 19,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [
+				117,
+				118
+			],
+			"base_manpower": 3,
+			"base_tax": 2,
+			"center_x": 993.0,
+			"center_y": 543.0,
+			"id": 89,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Sarajevo",
+			"neighbors": [
+				83,
+				85,
+				88,
+				90,
+				117,
+				118
+			],
+			"supply_limit": 16,
+			"terrain": "mountains"
+		},
+		{
+			"adjacent_sea_zones": [
+				118,
+				119
+			],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 1099.0,
+			"center_y": 665.0,
+			"id": 90,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Salonika",
+			"neighbors": [
+				75,
+				76,
+				83,
+				84,
+				86,
+				87,
+				89,
+				118,
+				119
+			],
+			"supply_limit": 19,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [
+				119
+			],
+			"base_manpower": 2,
+			"base_tax": 2,
+			"center_x": 1219.0,
+			"center_y": 827.0,
+			"id": 91,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Crete",
+			"neighbors": [
+				76,
+				87,
+				119
+			],
+			"supply_limit": 18,
+			"terrain": "hills"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 1177.0,
+			"center_y": 471.0,
+			"id": 92,
+			"is_coastal": false,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Cluj",
+			"neighbors": [
+				59,
+				63,
+				83,
+				84,
+				85,
+				86
+			],
+			"supply_limit": 15,
+			"terrain": "mountains"
+		},
+		{
+			"adjacent_sea_zones": [
+				110
+			],
+			"base_manpower": 4,
+			"base_tax": 5,
+			"center_x": 915.0,
+			"center_y": 73.0,
+			"id": 93,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Stockholm",
+			"neighbors": [
+				60,
+				94,
+				97,
+				99,
+				100,
+				110
+			],
+			"supply_limit": 21,
+			"terrain": "forest"
+		},
+		{
+			"adjacent_sea_zones": [
+				108
+			],
+			"base_manpower": 3,
+			"base_tax": 4,
+			"center_x": 695.0,
+			"center_y": 55.0,
+			"id": 94,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Oslo",
+			"neighbors": [
+				93,
+				97,
+				98,
+				108
+			],
+			"supply_limit": 18,
+			"terrain": "mountains"
+		},
+		{
+			"adjacent_sea_zones": [
+				108,
+				109
+			],
+			"base_manpower": 3,
+			"base_tax": 4,
+			"center_x": 787.0,
+			"center_y": 195.0,
+			"id": 95,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": true,
+			"name": "Copenhagen",
+			"neighbors": [
+				24,
+				99,
+				108,
+				109
+			],
+			"supply_limit": 20,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [
+				111
+			],
+			"base_manpower": 3,
+			"base_tax": 4,
+			"center_x": 1195.0,
+			"center_y": 35.0,
+			"id": 96,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Helsinki",
+			"neighbors": [
+				43,
+				100,
+				111
+			],
+			"supply_limit": 20,
+			"terrain": "forest"
+		},
+		{
+			"adjacent_sea_zones": [
+				108
+			],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 813.0,
+			"center_y": 109.0,
+			"id": 97,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Gothenburg",
+			"neighbors": [
+				93,
+				94,
+				99,
+				108
+			],
+			"supply_limit": 19,
+			"terrain": "forest"
+		},
+		{
+			"adjacent_sea_zones": [
+				106,
+				107,
+				108
+			],
+			"base_manpower": 2,
+			"base_tax": 2,
+			"center_x": 627.0,
+			"center_y": 57.0,
+			"id": 98,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Bergen",
+			"neighbors": [
+				94,
+				106,
+				107,
+				108
+			],
+			"supply_limit": 16,
+			"terrain": "mountains"
+		},
+		{
+			"adjacent_sea_zones": [
+				108,
+				109,
+				110
+			],
+			"base_manpower": 3,
+			"base_tax": 3,
+			"center_x": 849.0,
+			"center_y": 165.0,
+			"id": 99,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Malmo",
+			"neighbors": [
+				93,
+				95,
+				97,
+				108,
+				109,
+				110
+			],
+			"supply_limit": 19,
+			"terrain": "plains"
+		},
+		{
+			"adjacent_sea_zones": [
+				110,
+				111
+			],
+			"base_manpower": 2,
+			"base_tax": 2,
+			"center_x": 1159.0,
+			"center_y": 35.0,
+			"id": 100,
+			"is_coastal": true,
+			"is_sea": false,
+			"is_vp": false,
+			"name": "Turku",
+			"neighbors": [
+				55,
+				56,
+				93,
+				96,
+				110,
+				111
+			],
+			"supply_limit": 18,
+			"terrain": "forest"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 93.0,
+			"center_y": 93.0,
+			"id": 101,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "North Atlantic",
+			"neighbors": [
+				5,
+				6,
+				7,
+				102,
+				103,
+				107
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 211.0,
+			"center_y": 249.0,
+			"id": 102,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Irish Sea",
+			"neighbors": [
+				2,
+				3,
+				4,
+				5,
+				6,
+				7,
+				101,
+				103
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 135.0,
+			"center_y": 395.0,
+			"id": 103,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Celtic Sea",
+			"neighbors": [
+				2,
+				7,
+				16,
+				101,
+				102,
+				104,
+				105
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 217.0,
+			"center_y": 489.0,
+			"id": 104,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Bay of Biscay",
+			"neighbors": [
+				13,
+				16,
+				70,
+				72,
+				103,
+				112
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 283.0,
+			"center_y": 369.0,
+			"id": 105,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "English Channel",
+			"neighbors": [
+				1,
+				2,
+				10,
+				14,
+				16,
+				103,
+				106
+			],
+			"supply_limit": 0,
+			"terrain": "strait"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 509.0,
+			"center_y": 199.0,
+			"id": 106,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "North Sea",
+			"neighbors": [
+				1,
+				3,
+				4,
+				14,
+				18,
+				19,
+				24,
+				26,
+				98,
+				105,
+				107,
+				108
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 381.0,
+			"center_y": 91.0,
+			"id": 107,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Norwegian Sea",
+			"neighbors": [
+				4,
+				5,
+				98,
+				101,
+				106
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 639.0,
+			"center_y": 143.0,
+			"id": 108,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Skagerrak",
+			"neighbors": [
+				24,
+				94,
+				95,
+				97,
+				98,
+				99,
+				106,
+				109
+			],
+			"supply_limit": 0,
+			"terrain": "strait"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 867.0,
+			"center_y": 217.0,
+			"id": 109,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Western Baltic",
+			"neighbors": [
+				22,
+				24,
+				60,
+				61,
+				95,
+				99,
+				108,
+				110
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 1037.0,
+			"center_y": 171.0,
+			"id": 110,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Eastern Baltic",
+			"neighbors": [
+				29,
+				55,
+				60,
+				93,
+				99,
+				100,
+				109,
+				111
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 1135.0,
+			"center_y": 65.0,
+			"id": 111,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Gulf of Finland",
+			"neighbors": [
+				43,
+				55,
+				56,
+				96,
+				100,
+				110
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 85.0,
+			"center_y": 833.0,
+			"id": 112,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Strait of Gibraltar",
+			"neighbors": [
+				8,
+				68,
+				71,
+				72,
+				73,
+				104,
+				113
+			],
+			"supply_limit": 0,
+			"terrain": "strait"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 345.0,
+			"center_y": 785.0,
+			"id": 113,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Alboran Sea",
+			"neighbors": [
+				8,
+				20,
+				69,
+				73,
+				112,
+				114
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 469.0,
+			"center_y": 737.0,
+			"id": 114,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Balearic Sea",
+			"neighbors": [
+				20,
+				67,
+				69,
+				113,
+				115
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 587.0,
+			"center_y": 655.0,
+			"id": 115,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Gulf of Lion",
+			"neighbors": [
+				12,
+				17,
+				20,
+				21,
+				34,
+				36,
+				37,
+				40,
+				67,
+				114,
+				116
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 785.0,
+			"center_y": 685.0,
+			"id": 116,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Tyrrhenian Sea",
+			"neighbors": [
+				9,
+				21,
+				33,
+				37,
+				38,
+				39,
+				40,
+				41,
+				115,
+				118,
+				121
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 877.0,
+			"center_y": 569.0,
+			"id": 117,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Adriatic Sea",
+			"neighbors": [
+				33,
+				35,
+				37,
+				38,
+				88,
+				89,
+				118
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 1009.0,
+			"center_y": 757.0,
+			"id": 118,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Ionian Sea",
+			"neighbors": [
+				9,
+				38,
+				39,
+				87,
+				89,
+				90,
+				116,
+				117,
+				119,
+				121
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 1167.0,
+			"center_y": 843.0,
+			"id": 119,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Aegean Sea",
+			"neighbors": [
+				75,
+				76,
+				87,
+				90,
+				91,
+				118,
+				120,
+				121,
+				122
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 1353.0,
+			"center_y": 869.0,
+			"id": 120,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Levantine Sea",
+			"neighbors": [
+				76,
+				77,
+				80,
+				81,
+				82,
+				119,
+				121
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 971.0,
+			"center_y": 881.0,
+			"id": 121,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Libyan Sea",
+			"neighbors": [
+				9,
+				41,
+				82,
+				116,
+				118,
+				119,
+				120
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 1433.0,
+			"center_y": 555.0,
+			"id": 122,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Western Black Sea",
+			"neighbors": [
+				48,
+				49,
+				74,
+				75,
+				84,
+				119,
+				123,
+				124
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 1637.0,
+			"center_y": 583.0,
+			"id": 123,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Eastern Black Sea",
+			"neighbors": [
+				50,
+				74,
+				78,
+				79,
+				122,
+				124
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		},
+		{
+			"adjacent_sea_zones": [],
+			"base_manpower": 0,
+			"base_tax": 0,
+			"center_x": 1635.0,
+			"center_y": 485.0,
+			"id": 124,
+			"is_coastal": false,
+			"is_sea": true,
+			"is_vp": false,
+			"name": "Sea of Azov",
+			"neighbors": [
+				47,
+				49,
+				50,
+				122,
+				123
+			],
+			"supply_limit": 0,
+			"terrain": "sea"
+		}
+	],
+	"schema_version": "1.0.0",
+	"sea_count": 24
+}

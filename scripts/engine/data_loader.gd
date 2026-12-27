@@ -6,7 +6,7 @@ extends RefCounted
 const MODS_ROOT: String = "user://mods"
 const SCENARIOS_ROOT: String = "res://scenarios"
 const DATA_ROOT: String = "res://data"
-const BUILTIN_SCENARIO_FALLBACKS: Array[String] = ["gunpowder_empires_1526"]
+const BUILTIN_SCENARIO_FALLBACKS: Array[String] = ["east_asia_1860", "europe_1936", "gunpowder_empires_1526"]
 
 
 static func resolve_asset_path(
